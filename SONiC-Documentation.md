@@ -1,3 +1,4 @@
 * [Getting Started Guide] (https://github.com/Azure/SONiC/blob/gh-pages/quickstart.md)
 * [Architecture](https://github.com/Azure/SONiC/blob/gh-pages/architecture.docx)
+* [Guide to SONiC Network Adaptation Service (NAS)](https://github.com/Azure/sonic-nas-manifest/wiki)
 * [How to Build SONiC](https://github.com/Azure/sonic-buildimage)
