@@ -3,3 +3,5 @@
 * [Guide to SONiC Network Adaptation Service (NAS)](https://github.com/Azure/sonic-nas-manifest/wiki)
 * [How to Build SONiC](https://github.com/Azure/sonic-buildimage)
 * [[Sonic Developers Guide]]
+* [[Reporting Issues]]
+* [[Troubleshooting guide]]
