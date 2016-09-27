@@ -1,10 +1,10 @@
 # Standard Branches
-## master
+## Master
 This branch is always intended to be stable.  Pull requests to master are expected to come from finished features branches which have been shown to implement and pass all defined tests.   
 ## Release
 This branch which only accepts bug fixes.  Official builds of the repository are based off these branches
 
-## feature
+## Feature
 Feature branches are where development occurs prior to submitting a pull request to master.  Feature branches show exist on forked copies of the project repository.  Forked repositories should periodically rebase (weekly) with master.   
 
 # Development Workflow
