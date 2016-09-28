@@ -13,3 +13,6 @@ Feature branches are where development occurs prior to submitting a pull request
 See the [contributors guide](https://github.com/Azure/SONiC/blob/gh-pages/CONTRIBUTING.md) for information about how to contribute.
 
 We're following basic GitHub Flow. If you have no idea what we're talking about, check out [GitHub's official guide](https://guides.github.com/introduction/flow/). Note that merge is only performed by the repository maintainer.
+
+# Developer HOWTO Guides
+[[ HOWTO Reset syncd docker ]]
