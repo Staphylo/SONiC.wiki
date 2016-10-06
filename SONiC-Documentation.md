@@ -6,3 +6,4 @@
 * [[Sonic Developers Guide]]
 * [[Reporting Issues]]
 * [[Troubleshooting guide]]
+* [[Arch, Design and Test plan guidelines]] 
