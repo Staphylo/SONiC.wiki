@@ -18,8 +18,7 @@ should be **admin**:
 Create certificates
 -------------------
 
-**NOTE:** Should be performed once. Server FQDN (common name) should be
-`<server>`:
+**NOTE:** Should be performed once. Server FQDN (common name) should be `<server>` hostname:
 
 `$ mkdir -p /docker/certs`  
 `$ openssl req -newkey rsa:4096 -nodes -sha256 -keyout /docker/certs/domain.key -x509 -days 365 -out /docker/certs/domain.crt`
@@ -30,7 +29,7 @@ Boot ONIE image
 -   Connect to device with serial console
 -   Reboot device
 -   In GRUB menu choose ONIE
--   If image with different OS is installed (OpenSwitch, MLNX OS) choose
+-   If image with different OS is installed choose
     ONIE Uninstall OS.
 -   Choose ONIE Rescue
 -   When boot finished copy SONIC image to device:
