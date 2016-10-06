@@ -10,7 +10,7 @@ Arch spec should contain the following
 * UI types to support
 
 # Arch spec review
-Prior to spec review session the spec should be available for community to review to be able to provide feedback.
+Prior to spec review session the spec should be available for community to be able to provide feedback.
 
 Spec review should be scheduled and published. Till finalized it can be via mails.
 
