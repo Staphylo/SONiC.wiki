@@ -5,14 +5,10 @@ A design document should be provided in .md format (http://markdownpad.com)
 Design document should contain the following 
 * DB schema
 * Flows and SAI APIs
-
-  Includes all configuration flows, system events, etc covering all UIs required to be supported.
-
-  Includes interactions with other modules.
-
-  Detailed description of SAI API and the parameters to be used. 
- 
-  Flows should be in UML format.
+  1. Includes all configuration flows, system events, etc covering all UIs required to be supported.
+  1. Includes interactions with other modules.
+  1. Detailed description of SAI API and the parameters to be used. 
+  1. Flows should be in UML format.
 * Debug dump and relevant logs
 * Memory consumption
 * Performance
