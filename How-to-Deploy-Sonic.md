@@ -1,4 +1,4 @@
-Staff required for deploy
+Stuff required for deploy
 -------------------------
 
 -   Clone sonic-mgmt repo from github.
