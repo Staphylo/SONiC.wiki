@@ -1,3 +1,3 @@
-[[Arch spec guidelines]]
-[[Design guidelines]]
-[[Test plan guidelines]]
+* [[Arch spec guidelines]]
+* [[Design guidelines]]
+* [[Test plan guidelines]]
