@@ -97,12 +97,11 @@ Push images to docker registry on SERVER
 
 -   Push each docker image from **sonic-buildimage/target/** directory
     to registry:
-
-`& docker load -i `<image>  
-`& docker images | grep docker-database | grep latest`  
-`& `<image>`                               latest              `<CONTAINER_ID>`        25 hours ago        223.2 MB`  
-`& docker tag -f `<image>`  SERVER:5000/`<image>  
-`& docker push SERVER:5000/`<image>
+```
+& docker load -i <image>  
+& docker tag -f <image> SERVER:5000/<image>  
+`& docker push SERVER:5000/<image>
+```
 
 Add device info to Ansible config files
 ---------------------------------------
