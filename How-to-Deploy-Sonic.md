@@ -4,7 +4,6 @@ Stuff required for deploy
 -   Clone sonic-mgmt repo from github.
 ```
 $ git clone https://github.com/Azure/sonic-mgmt
-$ git checkout develop
 ```
 
 Create authentication info
