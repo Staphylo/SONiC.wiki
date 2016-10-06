@@ -51,7 +51,7 @@ Copy certificate to device
 -   Copy certificate:
 
 `$ scp <user>@<server>:/docker/certs/domain.crt .`  
-`$ mkdir -p /etc/docker/certs.d/<server>:5000/`  
+`$ sudo mkdir -p /etc/docker/certs.d/<server>:5000/`  
 `$ sudo cp domain.crt /etc/docker/certs.d/<server>:5000/ca.crt`
 
 Make docker registry private insecure
@@ -60,6 +60,7 @@ Make docker registry private insecure
 -   On `<server>` and on each device add **DOCKER\_OPTS="${DOCKER\_OPTS}
     --insecure-registry \<server\>:5000"** option to
     **/etc/default/docker** file.
+-   Restart docker
 
 Run docker registry on \<server\>
 -----------------------------
