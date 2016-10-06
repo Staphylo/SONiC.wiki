@@ -2,14 +2,15 @@ Staff required for deploy
 -------------------------
 
 -   Clone sonic-mgmt repo from github.
-
-`$ git clone `[`https://github.com/Azure/sonic-mgmt`]  
-`$ git checkout develop`
+```
+$ git clone https://github.com/Azure/sonic-mgmt
+$ git checkout develop
+```
 
 Create authentication info
 --------------------------
 
-**NOTE:** Should be performed once on SERVER. Username and password
+**NOTE:** Should be performed once on `<server>`. Username and password
 should be **admin**:
 
 `$ mkdir -p /docker/auth`  
@@ -19,7 +20,7 @@ Create certificates
 -------------------
 
 **NOTE:** Should be performed once. Server FQDN (common name) should be
-SERVER:
+`<server>`:
 
 `$ mkdir -p /docker/certs`  
 `$ openssl req -newkey rsa:4096 -nodes -sha256 -keyout /docker/certs/domain.key -x509 -days 365 -out /docker/certs/domain.crt`
@@ -35,7 +36,7 @@ Boot ONIE image
 -   Choose ONIE Rescue
 -   When boot finished copy SONIC image to device:
 
-`$ scp USER@SERVER:PATH_TO_IMAGE/sonic-generic.bin .`
+`$ scp <user>@<server>:<path_to_image>/sonic-generic.bin .`
 
 -   Run install
 
@@ -47,25 +48,25 @@ Copy certificate to device
 
 -   Login to device:
 
-`$ ssh admin@DEVICE`
+`$ ssh admin@<switch>`
 
 -   Copy certificate:
 
-`$ scp USER@SERVER:/docker/certs/domain.crt .`  
-`$ mkdir -p /etc/docker/certs.d/SERVER:5000/`  
-`$ sudo cp domain.crt /etc/docker/certs.d/SERVER:5000/ca.crt`
+`$ scp <user>@<server>:/docker/certs/domain.crt .`  
+`$ mkdir -p /etc/docker/certs.d/<server>:5000/`  
+`$ sudo cp domain.crt /etc/docker/certs.d/<server>:5000/ca.crt`
 
 Make docker registry private insecure
 -------------------------------------
 
--   On SERVER and on each device add **DOCKER\_OPTS="${DOCKER\_OPTS}
-    --insecure-registry arc-build-server:5000"** option to
+-   On `<server>` and on each device add **DOCKER\_OPTS="${DOCKER\_OPTS}
+    --insecure-registry \<server\>:5000"** option to
     **/etc/default/docker** file.
 
-Run docker registry on SERVER
+Run docker registry on \<server\>
 -----------------------------
 
--   Verify that docker registry is running on SERVER:
+-   Verify that docker registry is running on \<server\>:
 
 `$ docker ps | grep registry`  
 `$ 0ccf0f2f9047        registry:2          "/entrypoint.sh /etc/"   23 hours ago        Up 23 hours         0.0.0.0:5000->5000/tcp   registry`
@@ -88,19 +89,19 @@ Run docker registry on SERVER
 `$ docker rm registry`  
 `$ # Run docker registry again`
 
-Push images to docker registry on SERVER
+Push images to docker registry on <server>
 ----------------------------------------
 
 -   Login to docker registry:
 
-`$ docker login SERVER:5000`
+`$ docker login <server>:5000`
 
 -   Push each docker image from **sonic-buildimage/target/** directory
     to registry:
 ```
 & docker load -i <image>  
-& docker tag -f <image> SERVER:5000/<image>  
-`& docker push SERVER:5000/<image>
+& docker tag -f <image> <server>:5000/<image>  
+& docker push <server>:5000/<image>
 ```
 
 Add device info to Ansible config files
@@ -108,6 +109,4 @@ Add device info to Ansible config files
 
 -   Add device you want to use to **sonic-mgmt/ansible/inventory** file:
 
-`$ switch`<number>`  ansible_host=SWITCH_NAME  sonic_version=v2  sonic_hwsku=HW`
-
-  [`https://github.com/Azure/sonic-mgmt`]: https://github.com/Azure/sonic-mgmt
+`$ switch`<number>`  ansible_host=<switch_hostname>  sonic_version=v2  sonic_hwsku=HW`
