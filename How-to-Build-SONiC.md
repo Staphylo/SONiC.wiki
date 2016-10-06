@@ -1,13 +1,11 @@
 Stuff required for build
 ------------------------
 
--   Clone sonic-build-tools repo from github **NOTE:** Internal mirror
-    should be used to store patches
+-   Clone sonic-build-tools repo from github
 
 `$ git clone https://github.com/Azure/sonic-build-tools`
 
--   Clone sonic-buildimage repo from github **NOTE:** Internal mirror
-    should be used to store patches
+-   Clone sonic-buildimage repo from github
 
 ```
 $ git clone https://github.com/Azure/sonic-buildimage
