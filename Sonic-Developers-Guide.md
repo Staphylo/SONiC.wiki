@@ -16,3 +16,4 @@ We're following basic GitHub Flow. If you have no idea what we're talking about,
 
 # Developer HOWTO Guides
 [[ HOWTO Reset syncd docker ]]
+[[ HOWTO compile and run sai server docker ]]
