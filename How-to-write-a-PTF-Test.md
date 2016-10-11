@@ -2,25 +2,25 @@
 	https://github.com/p4lang/ptf
 	
 ### Example packet construction, verification, sending code:
-		ptf/src/ptf/testutils.py
-		-Scapy- packet manipulation program is used to construct packets
-		-Scapy supports many protocols, type ls() in scapy interactive shell to see a list of protocols
+ptf/src/ptf/testutils.py
+-Scapy- packet manipulation program is used to construct packets
+-Scapy supports many protocols, type ls() in scapy interactive shell to see a list of protocols
 		
 ### PTF Setup for SONiC:
-		1) Have a directory with ptf tests to run
-		2) Have a run script outside the ptf test directory
-			i. ptf --test-dir <name of dir with tests> --platform remote -t "parameter1='abc';parameter2=7"
-			ii. --qlen allows users to specify number of packets that the ingress queue will hold (default is 100, will drop after max)
-			iii. -t allows users to specify test input parameters (ip addresses, vlan ids, etc)
-			iv. remote platform is used to provide support for testing ports on a different host
-			v. All the tests inside the directory will be run with run script above
+1) Have a directory with ptf tests to run
+2) Have a run script outside the ptf test directory
+  i. ptf --test-dir <name of dir with tests> --platform remote -t "parameter1='abc';parameter2=7"
+  ii. --qlen allows users to specify number of packets that the ingress queue will hold (default is 100, will drop after max)
+  iii. -t allows users to specify test input parameters (ip addresses, vlan ids, etc)
+  iv. remote platform is used to provide support for testing ports on a different host
+  v. All the tests inside the directory will be run with run script above
 	
-	Adding new protocol support:
-		-ensure /usr/lib/python2.7/dist-utils/ptf/packet.py imports and defines the protocol you want to use
-		-add new import and define the protocol you want to add (maintain the structure of import and define)
-			-example:
-				 import scapy.layers.l2 
-				 Ether = scapy.layers.l2.Ether
+Adding new protocol support:
+-ensure /usr/lib/python2.7/dist-utils/ptf/packet.py imports and defines the protocol you want to use
+-add new import and define the protocol you want to add (maintain the structure of import and define)
+-example:
+  import scapy.layers.l2 
+  Ether = scapy.layers.l2.Ether
 	
 ### verify_packet() function:
 -will poll specific or all interfaces (depends on which function is called) until expected packet is matched or until polling timer expires
