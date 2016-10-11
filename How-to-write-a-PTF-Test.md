@@ -46,4 +46,11 @@ ptf/src/ptf/testutils.py
 
 ### Adding protocol construction support to testutils.py
 
-If you would like to add a protocol to the testutils.py then make a generic function header which allows most if not all the fields in the packet to be passed in as parameters. For some complex protocols it may be okay to set some fields as hardcoded values or options that are limited (ex: dhcp discover/offer/request/ack). 
+If you would like to add a protocol to the testutils.py then make a generic function header which allows most if not all the fields in the packet to be passed in as parameters. For some complex protocols it may be okay to set some fields as hardcoded values or options that are limited (ex: ptf/src/testutils.py  --> dhcp discover/offer/request/ack functions). 
+
+### Questions for PTF Setup 
+* What does the network topology look like? One server with multiple docker ptf containers?
+* Is each PTF container connected to one switch?
+* Are there fan out switches between server and switches?
+* Will each docker ptf container be on a seperate vlan?
+* Will docker ptf containers be deployed via ansible?
