@@ -11,13 +11,13 @@ ptf/src/ptf/testutils.py
 1) Have a directory with ptf tests to run
 
 2) Have a run script outside the ptf test directory
-  i. ptf --test-dir <name of dir with tests> --platform remote -t "parameter1='abc';parameter2=7"
-  ii. --qlen allows users to specify number of packets that the ingress queue will hold (default is 100, will drop after max)
-  iii. -t allows users to specify test input parameters (ip addresses, vlan ids, etc)
-  iv. remote platform is used to provide support for testing ports on a different host
-  v. All the tests inside the directory will be run with run script above
+*  ptf --test-dir <name of dir with tests> --platform remote -t "parameter1='abc';parameter2=7"
+* --qlen allows users to specify number of packets that the ingress queue will hold (default is 100, will drop after max)
+* -t allows users to specify test input parameters (ip addresses, vlan ids, etc)
+* remote platform is used to provide support for testing ports on a different host
+* All the tests inside the directory will be run with run script above
 	
-Adding new protocol support:
+### Adding new protocol support:
 
 -ensure /usr/lib/python2.7/dist-utils/ptf/packet.py imports and defines the protocol you want to use
 
