@@ -17,7 +17,9 @@ ptf/src/ptf/testutils.py
 	
 Adding new protocol support:
 -ensure /usr/lib/python2.7/dist-utils/ptf/packet.py imports and defines the protocol you want to use
+
 -add new import and define the protocol you want to add (maintain the structure of import and define)
+
 -example:
   import scapy.layers.l2 
   Ether = scapy.layers.l2.Ether
