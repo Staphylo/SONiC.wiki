@@ -23,14 +23,14 @@
 				 Ether = scapy.layers.l2.Ether
 	
 ### verify_packet() function:
-		-will poll specific or all interfaces (depends on which function is called) until expected packet is matched or until polling timer expires
-		-can use the filter feature to only look for specific types of protocols, for example IPv4 only
-		-does a bit by bit comparison of the received packet with the expected packet
-		-in some cases some fields of the packet may vary or not be known (eth_src, specific fields such as time elapsed inside packet header)
-			-use the mask feature to mask out specific bits or headers inside the packet
-			-some well-known header fields are supported by default such as eth_src, udp_chksum, ip_chksum
-			-others such as "dhcp lease-time" may not be supported and will have to be masked out manually by using the (Mask.set_do_not_care()) 
-				-users must specify a bit offset and number of bits to mask out
+-will poll specific or all interfaces (depends on which function is called) until expected packet is matched or until polling timer expires
+-can use the filter feature to only look for specific types of protocols, for example IPv4 only
+-does a bit by bit comparison of the received packet with the expected packet
+-in some cases some fields of the packet may vary or not be known (eth_src, specific fields such as time elapsed inside packet header)
+-use the mask feature to mask out specific bits or headers inside the packet
+-some well-known header fields are supported by default such as eth_src, udp_chksum, ip_chksum
+-others such as "dhcp lease-time" may not be supported and will have to be masked out manually by using the (Mask.set_do_not_care()) 
+-users must specify a bit offset and number of bits to mask out
 
 ### Adding protocol construction support to testutils.py
 
