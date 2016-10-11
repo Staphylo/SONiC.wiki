@@ -1,5 +1,5 @@
 ### GitHub Repo for PTF:
-	https://github.com/p4lang/ptf
+https://github.com/p4lang/ptf
 	
 ### Example packet construction, verification, sending code:
 ptf/src/ptf/testutils.py
@@ -7,7 +7,9 @@ ptf/src/ptf/testutils.py
 -Scapy supports many protocols, type ls() in scapy interactive shell to see a list of protocols
 		
 ### PTF Setup for SONiC:
+
 1) Have a directory with ptf tests to run
+
 2) Have a run script outside the ptf test directory
   i. ptf --test-dir <name of dir with tests> --platform remote -t "parameter1='abc';parameter2=7"
   ii. --qlen allows users to specify number of packets that the ingress queue will hold (default is 100, will drop after max)
@@ -16,6 +18,7 @@ ptf/src/ptf/testutils.py
   v. All the tests inside the directory will be run with run script above
 	
 Adding new protocol support:
+
 -ensure /usr/lib/python2.7/dist-utils/ptf/packet.py imports and defines the protocol you want to use
 
 -add new import and define the protocol you want to add (maintain the structure of import and define)
@@ -43,4 +46,4 @@ Adding new protocol support:
 
 ### Adding protocol construction support to testutils.py
 
-If you would like to add a protocol to the testutils.py then make a generic function header which allows most if not all the fields in the packet to be passed in as parameters. For some complex protocols it may be okay to set some fields are hardcoded values or options to limit (ex: dhcp discover/offer/request/ack). 
+If you would like to add a protocol to the testutils.py then make a generic function header which allows most if not all the fields in the packet to be passed in as parameters. For some complex protocols it may be okay to set some fields as hardcoded values or options that are limited (ex: dhcp discover/offer/request/ack). 
