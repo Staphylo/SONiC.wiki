@@ -11,7 +11,7 @@ sudo dpkg -i thrift/thrift-compiler_*.deb
 sudo dpkg -i thrift/libthrift-0.9.2_*.deb
 sudo dpkg -i thrift/libthrift-dev_*.deb
  
-#saimlnx-build-v2
+##saimlnx-build-v2
 sudo dpkg -i lib/*.deb
  
 cd test/saithrift/ctypesgen
