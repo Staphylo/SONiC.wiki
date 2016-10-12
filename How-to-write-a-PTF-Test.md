@@ -37,7 +37,7 @@ ptf/src/ptf/testutils.py
 
 - some well-known header fields are supported by default such as eth_src, udp_chksum, ip_chksum
 
-- others such as "dhcp lease-time" may not be supported and will have to be masked out manually by using the (Mask.set_do_not_care()) 
+- others such as "dhcp lease-time" may not be supported and will have to be masked out manually by using (Mask.set_do_not_care()) 
 
 - users must specify a bit offset and number of bits to mask out
 
