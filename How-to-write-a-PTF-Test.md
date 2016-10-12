@@ -24,8 +24,10 @@ ptf/src/ptf/testutils.py
 -if protcol is currently supported then add new import and define the protocol you want to add (maintain the structure of import and define)
 
 -example:
-  import scapy.layers.l2 
-  Ether = scapy.layers.l2.Ether
+
+import scapy.layers.l2 
+
+Ether = scapy.layers.l2.Ether
 	
 ### verify_packet() function:
 - will poll specific or all interfaces (depends on which function is called) until expected packet is matched or until polling timer expires
