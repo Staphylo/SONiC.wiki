@@ -52,5 +52,5 @@ If you would like to add a protocol to the testutils.py then make a generic func
 * What does the network topology look like? One server with multiple docker PTF containers?
 * Is each PTF container connected to one switch?
 * Are there fan out switches between server and switches?
-* Will each docker PTF container be on a seperate vlan?
+* Will each docker PTF container be on a separate vlan?
 * Will docker PTF containers be deployed via ansible?
