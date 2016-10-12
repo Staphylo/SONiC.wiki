@@ -38,7 +38,7 @@ ptf/src/ptf/testutils.py
 
 - use the mask feature to mask out specific bits or headers inside the packet
 
--some well-known header fields are supported by default such as eth_src, udp_chksum, ip_chksum
+- some well-known header fields are supported by default such as eth_src, udp_chksum, ip_chksum
 
 - others such as "dhcp lease-time" may not be supported and will have to be masked out manually by using the (Mask.set_do_not_care()) 
 
