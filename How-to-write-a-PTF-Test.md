@@ -1,7 +1,7 @@
 ### GitHub Repo for PTF
 https://github.com/p4lang/ptf
 	
-### Example packet construction, verification, sending code:
+### Example packet construction, verification, sending code
 ptf/src/ptf/testutils.py
 -Scapy- packet manipulation program is used to construct packets
 -Scapy supports many protocols, type ls() in scapy interactive shell to see a list of protocols
