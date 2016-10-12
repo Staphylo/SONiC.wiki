@@ -19,11 +19,11 @@ ptf/src/ptf/testutils.py
 	
 ### Adding new protocol support:
 
--ensure /usr/lib/python2.7/dist-utils/ptf/packet.py imports and defines the protocol you want to use
+* ensure /usr/lib/python2.7/dist-utils/ptf/packet.py imports and defines the protocol you want to use
 
--if protcol is currently supported then add new import and define the protocol you want to add (maintain the structure of import and define)
+* if protcol is currently supported then add new import and define the protocol you want to add (maintain the structure of import and define)
 
--example:
+* example:
 
 import scapy.layers.l2 
 
