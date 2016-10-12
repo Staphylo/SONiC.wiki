@@ -8,9 +8,9 @@ ptf/src/ptf/testutils.py
 		
 ### PTF Setup for SONiC:
 
-1) Have a directory with ptf tests to run
+1) Have a directory with PTF tests to run
 
-2) Have a run script outside the ptf test directory
+2) Have a run script outside the PTF test directory
 *  ptf --test-dir <name of dir with tests> --platform remote -t "parameter1='abc';parameter2=7"
 * --qlen allows users to specify number of packets that the ingress queue will hold (default is 100, will drop after max)
 * -t allows users to specify test input parameters (ip addresses, vlan ids, etc)
@@ -49,8 +49,8 @@ ptf/src/ptf/testutils.py
 If you would like to add a protocol to the testutils.py then make a generic function header which allows most if not all the fields in the packet to be passed in as parameters. For some complex protocols it may be okay to set some fields as hardcoded values or options that are limited (ex: ptf/src/testutils.py  --> dhcp discover/offer/request/ack functions). 
 
 ### Questions for PTF Setup 
-* What does the network topology look like? One server with multiple docker ptf containers?
+* What does the network topology look like? One server with multiple docker PTF containers?
 * Is each PTF container connected to one switch?
 * Are there fan out switches between server and switches?
-* Will each docker ptf container be on a seperate vlan?
-* Will docker ptf containers be deployed via ansible?
+* Will each docker PTF container be on a seperate vlan?
+* Will docker PTF containers be deployed via ansible?
