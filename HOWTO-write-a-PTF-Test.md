@@ -41,6 +41,11 @@ ptf/src/ptf/testutils.py
 
 - users must specify a bit offset and number of bits to mask out
 
+### Other verifiy functions
+It is preferred to use verify_packets function as it check that no other unexpected packet has arrived
+unless --ralax flag is added to the running line.
+For other cases please see other verify functions in the test_utils.py that is the ptf git under src\ptf
+
 ### Adding protocol construction support to testutils.py
 
 To add a protocol to the testutils.py then make a generic function header which allows most if not all the fields in the packet to be passed in as parameters. For some complex protocols it may be okay to hardcode some values (ex: ptf/src/testutils.py  --> dhcp discover/offer/request/ack functions). 
