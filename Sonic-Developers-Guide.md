@@ -19,4 +19,4 @@ We're following basic GitHub Flow. If you have no idea what we're talking about,
 
 [[ HOWTO compile and run sai server docker ]]
 
-[[How to write a PTF Test]]
+[[HOWTO write a PTF Test]]
