@@ -1,3 +1,7 @@
+SAI version used in SONiCV2
+------------------------
+-   https://github.com/opencomputeproject/SAI/tree/v0.9.4
+
 Stuff required for build
 ------------------------
 
