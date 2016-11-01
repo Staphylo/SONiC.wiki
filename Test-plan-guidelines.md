@@ -1,0 +1,1 @@
+See [How to test SONiC](https://github.com/Azure/SONiC/wiki/How-to-Test-SONiC) for more information
