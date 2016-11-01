@@ -69,6 +69,7 @@ This information will be used to:
 An example of content for route_info.txt:
 
 192.168.0.0/32,ARISTA01T2:ARISTA02T2:ARISTA03T2
+
 20C0:A8C7:0:F1::/64,ARISTA01T2:ARISTA02T2
 
 Test cases
