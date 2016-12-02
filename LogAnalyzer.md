@@ -203,6 +203,52 @@ If LogAnalyzer returns non-0 value
 - the script will back up all test files and logs from DUT to a directory which will have same name as runID (see definition of the start marker).
 - the content of log.analysis.summary.log will be printed to the console, following output of PTF test.
 
+#### Sample 
+##### command line
+python /tmp/loganalyzer.py --action analyze --run_id fib.2016-12-01.22-16-24 --out_dir /tmp/test_results -m test_match_messages.txt,common_match.txt
+
+##### file test_match_messages.txt
+s, "removeNeighbor: Neighbor is still referenced"
+
+##### file common_match.txt
+
+r, "\.ERR", "\.WARN", "crash"
+
+r, "kernel:.*Oops", "kernel:.*hung", "kernel.*oom\s"
+
+r, "kernel:.*scheduling", "kernel:.*atomic", "kernel:.*panic"
+
+r, "kernel:.*\serr", "kernel:.*allocation", "kernel:.*kill",
+
+r, "kernel:.*kmemleak.*","kernel:.* Err:"
+
+s, "ERR"
+
+#### Sample output 
+
+Result file:
+
+-----------Matches found in file:/var/log/syslog-----------
+
+Dec  2 00:10:15 str-msn2700-04 ERR orchagent: :- removeNeighbor: Neighbor is still referenced ip:10.0.0.31
+
+Dec  2 00:10:16 str-msn2700-04 ERR orchagent: :- removeNeighbor: Neighbor is still referenced ip:10.0.0.31
+
+Dec  2 00:10:17 str-msn2700-04 ERR orchagent: :- removeNeighbor: Neighbor is still referenced ip:10.0.0.31
+
+Dec  2 00:10:18 str-msn2700-04 ERR orchagent: :- removeNeighbor: Neighbor is still referenced ip:10.0.0.31
+
+Matches:4
+Total matches:4
+
+
+Summary file:
+
+LOG ANALYSIS SUMMARY
+
+FILE:    /var/log/syslog    MATCHES    4
+
+TOTAL MATCHES:    4
 
 ###Scale / Performance
 -------------------
