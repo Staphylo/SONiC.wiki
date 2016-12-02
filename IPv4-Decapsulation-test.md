@@ -97,5 +97,5 @@ As a results the de-capsulated packet gets routed back to the interface where it
 * `ECN and DSCP will be randomized, for the overlay and the underlay.`
 
 7.Confirm that the packet that comes back to the traffic generator still has the following two IP headers:
-i. `inner IP header [S:1.1.1.1,D:2.2.2.0]`
-ii. `inner IP header [S:4.4.4.4,D:4.4.4.3]`
+* `inner IP header [S:1.1.1.1,D:2.2.2.0]`
+* `inner IP header [S:4.4.4.4,D:4.4.4.3]`
