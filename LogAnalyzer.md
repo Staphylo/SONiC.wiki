@@ -203,9 +203,50 @@ If LogAnalyzer returns non-0 value
 - the script will back up all test files and logs from DUT to a directory which will have same name as runID (see definition of the start marker).
 - the content of log.analysis.summary.log will be printed to the console, following output of PTF test.
 
-#### Sample 
+### Usage
+loganalyzer input parameters:
+--help                           Print usage<br />
+
+--verbose                        Print verbose output during the run<br />
+
+--action                         init|analyze - action to perform.<br />
+                                 init - initialize analysis by placing start-marker<br />
+                                 to all log files specified in --logs parameter.<br />
+                                 analyze - perform log analysis of files specified in --logs parameter.<br />
+
+--out_dir path                   Directory path where to place output files,<br />
+                                 must be present when --action == analyze<br />
+
+--logs path{,path}               List of full paths to log files to be analyzed.<br />
+                                 Implicetly system log file will be also processed<br />
+
+--run_id string                  String passed to loganalyzer, uniquely identifying<br />
+                                 analysis session. Used to construct start/end markers.<br />
+
+--match_files_in path{,path}     List of paths to files containing strings. A string from log file<br />
+                                 matching any string from match_files_in will be collected and<br />
+                                 reported. Must be present when action == analyze.<br />
+                                 By default syslog will be always analyzed and should be passed by match_files_in.<br />
+
+--ignore_files_in path{,path}    List of paths to files containing string.<br />
+                                 A string from log file matching any string from these<br />
+                                 files will be ignored during analysis. Must be present<br />
+                                 when action == analyze.<br />
+
+### Sample 
 ##### command line
-python /tmp/loganalyzer.py --action analyze --run_id fib.2016-12-01.22-16-24 --out_dir /tmp/test_results -m test_match_messages.txt,common_match.txt
+
+python /tmp/loganalyzer.py --action init --run_id fib.2016-12-01.22-16-24
+This command will write a start marker in syslog:
+Dec  2 00:10:14 str-msn2700-04 INFO start-LogAnalyzer-fib.2016-12-02.00-10-09
+
+
+python /tmp/loganalyzer.py --action analyze --run_id fib.2016-12-01.22-16-24 --out_dir /tmp/test_results --match_files_in test_match_messages.txt,common_match.txt
+
+This command will write end-marker in syslog and perform analysis.
+Dec  2 00:10:18 str-msn2700-04 INFO end-LogAnalyzer-fib.2016-12-02.00-10-09
+
+Strings between the start and end marker will be analyzed, see below for produced output.
 
 ##### file test_match_messages.txt
 s, "removeNeighbor: Neighbor is still referenced"
