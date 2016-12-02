@@ -74,9 +74,9 @@ The objective is to validate that each route has been added to the switch and is
 Test description
 
 1. From the PTF docker, craft a double encapsulated IP packet as follows:
-* outer IP header [S:2.2.2.0,D:1.1.1.1]
-* inner IP header [S:1.1.1.1,D:2.2.2.0]
-* ECN and DSCP will be randomized, for the overlay and the underlay.
+* `outer IP header [S:2.2.2.0,D:1.1.1.1]`
+* `inner IP header [S:1.1.1.1,D:2.2.2.0]`
+* `ECN and DSCP will be randomized, for the overlay and the underlay.`
 
 2.When the double encapsulated packet arrives at the Sonic it gets de-capsulated by the tunnel interface.
 As a results the de-capsulated packet gets routed back to the interface where it came from. Confirm this on the capture on the PTF. Verify the ECN 2-bits in the de-capsulated packet is the same as the outer packet sent out. Verify the DSCP 6-bits in the de-capsulated packet is the same as the outer packet DSCP. Verify the TTL in the de-capsulated packet is the same as the previous inner header or minus - 1.
@@ -84,18 +84,18 @@ As a results the de-capsulated packet gets routed back to the interface where it
 3. Verify the Sonic does not see the encapsulated packet. the IP-in-IP packet should not go to CPU, the packet should not be seen on the DUT.
 
 4.Repeat steps 1 through 4 with another IP encapsulated packet, like this:
-* outer IP header [S:2.2.2.0,D:3.3.3.3]
-* inner IP header [S:3.3.3.3,D:2.2.2.0]
-* ECN and DSCP will be randomized, for the overlay and the underlay.
+* `outer IP header [S:2.2.2.0,D:3.3.3.3]`
+* `inner IP header [S:3.3.3.3,D:2.2.2.0]`
+* `ECN and DSCP will be randomized, for the overlay and the underlay.`
 
 5.Confirm that the packet that comes back to PTF Docker decapsulated.
 
 6.Repeat steps 1 through 3 with a triple IP encapsulated packet, like this:
-* outer IP header [S:2.2.2.0,D:1.1.1.1]
-* inner IP header [S:1.1.1.1,D:2.2.2.0]
-* inner IP header [S:4.4.4.4,D:4.4.4.3]
-* ECN and DSCP will be randomized, for the overlay and the underlay.
+* `outer IP header [S:2.2.2.0,D:1.1.1.1]`
+* `inner IP header [S:1.1.1.1,D:2.2.2.0]`
+* `inner IP header [S:4.4.4.4,D:4.4.4.3]`
+* `ECN and DSCP will be randomized, for the overlay and the underlay.`
 
 7.Confirm that the packet that comes back to the traffic generator still has the following two IP headers:
-i. inner IP header [S:1.1.1.1,D:2.2.2.0]
-ii. inner IP header [S:4.4.4.4,D:4.4.4.3]
+i. `inner IP header [S:1.1.1.1,D:2.2.2.0]`
+ii. `inner IP header [S:4.4.4.4,D:4.4.4.3]`
