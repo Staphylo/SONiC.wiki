@@ -1,6 +1,3 @@
-#__SONiC Test Plan___
-
-
 **Related documents**
 
 N/A
