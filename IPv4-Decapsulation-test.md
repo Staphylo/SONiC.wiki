@@ -9,7 +9,7 @@ N/A
 This test case is aimed at testing the DUTs ability to do de-capsulation of IP encapsulated packets, and verify that each decapsulated packet is with the right properties in each field, and forward with the corresponding underlay destination IP to the correct route.
 The test assumes all routes and decapsulation are set prior by to test, so no configuration is required to be done by the test itself, and the test will correspond only to the right IPs that is configured in the test.
 
-The validation to the routes and the decapsulation is done by sending packets with the corresponding IPs both, in the overlay and underlay.
+The validation to the routes and the decapsulation is done by sending packets with the corresponding IPs both, in the overlay and underlay. If the test fails, it is the test responsibility to provide all the debug information which can be retrieved in order to shade more light to the failure for offline debug as much as possible.
 
 ###Scope
 ---------
@@ -43,7 +43,7 @@ The setup tests assume to have single SONiC (DUT) connected to a switch connecte
 
 There will be 32 BGP peers connected to the switch. Each peer will have 2 BGP sessions open with the switch: single IPV4 connection and single IPV6 connection. The peers will advertise routes that switch needs to become aware of.
 
-PTF host needs to be connected to a port through which it will send packets to the switch and needs to have connection via ports through which the switch will send forward received packet back to the host for validation.
+PTF host needs to be connected to a port through which it will send packets to the switch and needs to have a connection via ports through which the switch will send forward received packet back to the host for validation.
 
 ###Configuration scripts
 ---------------------
@@ -74,9 +74,9 @@ The objective is to validate that each route has been added to the switch and is
 Test description
 
 1. From the PTF docker, craft a double encapsulated IP packet as follows:
-i. outer IP header [S:2.2.2.0,D:1.1.1.1]
-ii. inner IP header [S:1.1.1.1,D:2.2.2.0]
-ECN and DSCP will be randomize, for the overlay and the underlay.
+* outer IP header [S:2.2.2.0,D:1.1.1.1]
+* inner IP header [S:1.1.1.1,D:2.2.2.0]
+* ECN and DSCP will be randomized, for the overlay and the underlay.
 
 2.When the double encapsulated packet arrives at the Sonic it gets de-capsulated by the tunnel interface.
 As a results the de-capsulated packet gets routed back to the interface where it came from. Confirm this on the capture on the PTF. Verify the ECN 2-bits in the de-capsulated packet is the same as the outer packet sent out. Verify the DSCP 6-bits in the de-capsulated packet is the same as the outer packet DSCP. Verify the TTL in the de-capsulated packet is the same as the previous inner header or minus - 1.
@@ -84,17 +84,17 @@ As a results the de-capsulated packet gets routed back to the interface where it
 3. Verify the Sonic does not see the encapsulated packet. the IP-in-IP packet should not go to CPU, the packet should not be seen on the DUT.
 
 4.Repeat steps 1 through 4 with another IP encapsulated packet, like this:
-i. outer IP header [S:2.2.2.0,D:3.3.3.3]
-ii. inner IP header [S:3.3.3.3,D:2.2.2.0]
-ECN and DSCP will be randomize, for the overlay and the underlay.
+* outer IP header [S:2.2.2.0,D:3.3.3.3]
+* inner IP header [S:3.3.3.3,D:2.2.2.0]
+* ECN and DSCP will be randomized, for the overlay and the underlay.
 
 5.Confirm that the packet that comes back to PTF Docker decapsulated.
 
 6.Repeat steps 1 through 3 with a triple IP encapsulated packet, like this:
-i. outer ip header [S:2.2.2.0,D:1.1.1.1]
-ii. inner ip header [S:1.1.1.1,D:2.2.2.0]
-iii. inner ip header [S:4.4.4.4,D:4.4.4.3]
-ECN and DSCP will be randomize, for the overlay and the underlay.
+* outer IP header [S:2.2.2.0,D:1.1.1.1]
+* inner IP header [S:1.1.1.1,D:2.2.2.0]
+* inner IP header [S:4.4.4.4,D:4.4.4.3]
+* ECN and DSCP will be randomized, for the overlay and the underlay.
 
 7.Confirm that the packet that comes back to the traffic generator still has the following two IP headers:
 i. inner IP header [S:1.1.1.1,D:2.2.2.0]
