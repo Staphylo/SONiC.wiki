@@ -76,6 +76,7 @@ Test description
 1. From the PTF docker, craft a double encapsulated IP packet as follows:
 i. outer IP header [S:2.2.2.0,D:1.1.1.1]
 ii. inner IP header [S:1.1.1.1,D:2.2.2.0]
+ECN and DSCP will be randomize, for the overlay and the underlay.
 
 2.When the double encapsulated packet arrives at the Sonic it gets de-capsulated by the tunnel interface.
 As a results the de-capsulated packet gets routed back to the interface where it came from. Confirm this on the capture on the PTF. Verify the ECN 2-bits in the de-capsulated packet is the same as the outer packet sent out. Verify the DSCP 6-bits in the de-capsulated packet is the same as the outer packet DSCP. Verify the TTL in the de-capsulated packet is the same as the previous inner header or minus - 1.
@@ -85,6 +86,7 @@ As a results the de-capsulated packet gets routed back to the interface where it
 4.Repeat steps 1 through 4 with another IP encapsulated packet, like this:
 i. outer IP header [S:2.2.2.0,D:3.3.3.3]
 ii. inner IP header [S:3.3.3.3,D:2.2.2.0]
+ECN and DSCP will be randomize, for the overlay and the underlay.
 
 5.Confirm that the packet that comes back to PTF Docker decapsulated.
 
@@ -92,6 +94,7 @@ ii. inner IP header [S:3.3.3.3,D:2.2.2.0]
 i. outer ip header [S:2.2.2.0,D:1.1.1.1]
 ii. inner ip header [S:1.1.1.1,D:2.2.2.0]
 iii. inner ip header [S:4.4.4.4,D:4.4.4.3]
+ECN and DSCP will be randomize, for the overlay and the underlay.
 
 7.Confirm that the packet that comes back to the traffic generator still has the following two IP headers:
 i. inner IP header [S:1.1.1.1,D:2.2.2.0]
