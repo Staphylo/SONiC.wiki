@@ -86,7 +86,7 @@ The objective is to validate decapsulation ability and each route has been added
 
 2. Verify the Sonic does not see the encapsulated packet. the IP-in-IP packet should not go to CPU, the packet should not be seen on the DUT.
 
-3. Confirm that the packet that comes back to PTF Docker decapsulated from the destination port. and the L3 header fields will look like this :+1: 
+3. Confirm that the packet that comes back to PTF Docker decapsulated from the destination port. and the L3 header fields will look like this : 
  * `IP header [S:1.1.1.1,D:2.2.2.0]`
  * `TTL = TTL_outer - 1`
  * `ECN = ECN_outer`
