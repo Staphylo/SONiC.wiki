@@ -79,6 +79,7 @@ IP Route IPv4: 2.2.2.0/32 -> dst_port
 ####Test description
 
 1. From the PTF docker, craft  and sent through the source port a double encapsulated IP packet as follows:
+
 * `outer IP header [S:2.2.2.0,D:1.1.1.1]`
 * `inner IP header [S:1.1.1.1,D:2.2.2.0]`
 * `ECN and DSCP will be randomized, for the overlay and the underlay.`
@@ -87,6 +88,7 @@ IP Route IPv4: 2.2.2.0/32 -> dst_port
 2. Verify the Sonic does not see the encapsulated packet. the IP-in-IP packet should not go to CPU, the packet should not be seen on the DUT.
 
 3.Confirm that the packet that comes back to PTF Docker decapsulated from the destination port. and the L3 header fields will look like this :
+
 * `IP header [S:1.1.1.1,D:2.2.2.0]`
 * `TTL = TTL_outer - 1`
 * `ECN = ECN_outer`
@@ -103,6 +105,7 @@ IP Route IPv4: 2.2.2.0/32 -> dst_port
 
 ####Test description
 1. From the PTF docker, craft  and sent through the source port a double encapsulated IP packet as follows:
+
 * `outer IP header [S:2.2.2.0,D:3.3.3.3]`
 * `inner IP header [S:3.3.3.3,D:2.2.2.0]`
 * `ECN and DSCP will be randomized, for the overlay and the underlay.`
@@ -115,10 +118,12 @@ IP Route IPv4: 2.2.2.0/32 -> dst_port
 2. Verify the Sonic does not see the encapsulated packet. the IP-in-IP packet should not go to CPU, the packet should not be seen on the DUT.
 
 3.Confirm that the packet that comes back to PTF Docker decapsulated from the destination port. and the L3 header fields will look like this :
+
 * `IP header [S:3.3.3.3,D:2.2.2.0]`
 * `TTL = TTL_outer - 1`
 * `ECN = ECN_outer`
 * `DSCP = DSCP_outer `
+
 ### Test case \#3
 ####Test objective
 
@@ -131,6 +136,7 @@ IP Route IPv4: 2.2.2.0/32 -> dst_port
 ####Test description
 1. From the PTF docker, craft a triple encapsulated IP packet as follows:
 Repeat steps 1 through 3 with a triple IP encapsulated packet, like this:
+
 * `outer IP header [S:2.2.2.0,D:1.1.1.1]`
 * `inner IP header [S:1.1.1.1,D:2.2.2.0]`
 * `inner IP header [S:4.4.4.4,D:4.4.4.3]`
@@ -143,6 +149,7 @@ Repeat steps 1 through 3 with a triple IP encapsulated packet, like this:
 2. Verify the Sonic does not see the encapsulated packet. the IP-in-IP packet should not go to CPU, the packet should not be seen on the DUT.
 
 3.Confirm that the packet that comes back to PTF Docker decapsulated from the destination port. and the L3 header fields will look like this :
+
 * `outer IP header [S:1.1.1.1,D:2.2.2.0]`
 * `inner IP header [S:4.4.4.4,D:4.4.4.3]`
 * `TTL = TTL_outer - 1`
