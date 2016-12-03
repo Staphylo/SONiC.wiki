@@ -143,12 +143,12 @@ Repeat steps 1 through 3 with a triple IP encapsulated packet, like this:
 2. Verify the Sonic does not see the encapsulated packet. the IP-in-IP packet should not go to CPU, the packet should not be seen on the DUT.
 
 3. Confirm that the packet that comes back to PTF Docker decapsulated from the destination port. and the L3 header fields will look like this :
- * `outer IP headers`
+ * outer IP headers
    - `IPs [S:1.1.1.1,D:2.2.2.0]`
     - `TTL = TTL_outer - 1`
     - `ECN = ECN_outer`
     - `DSCP = DSCP_outer `
- * `inner IP headers`
+ * inner IP headers
    - `IPs [S:4.4.4.4,D:4.4.4.3]`
     - `TTL = TTL_inner2`
     - `ECN = ECN_inner2`
