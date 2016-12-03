@@ -18,14 +18,13 @@ The scope if this test plan is only the PTF test.
 The Setup will be configured to have IPv4 routes and decapsulation commands
 
 
-
 ###Related **DUT** CLI commands
 ----------------------------
 No CLI commands will be needed for this test.
 
 ###Related DUT configuration files
 -----------------------------------
-No DUT configuration test files are needed on the test switch.
+//TODO
 
 ###Related SAI APIs
 ----------------
