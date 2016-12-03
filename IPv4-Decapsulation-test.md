@@ -145,11 +145,11 @@ Repeat steps 1 through 3 with a triple IP encapsulated packet, like this:
 3. Confirm that the packet that comes back to PTF Docker decapsulated from the destination port. and the L3 header fields will look like this :
  * `outer IP headers`
    - `IPs [S:1.1.1.1,D:2.2.2.0]`
-   - `TTL = TTL_outer - 1`
-   - `ECN = ECN_outer`
-   - `DSCP = DSCP_outer `
+    - `TTL = TTL_outer - 1`
+    - `ECN = ECN_outer`
+    - `DSCP = DSCP_outer `
  * `inner IP headers`
    - `IPs [S:4.4.4.4,D:4.4.4.3]`
-   - `TTL = TTL_inner2`
-   - `ECN = ECN_inner2`
-   - `DSCP = DSCP_inner2 `
+    - `TTL = TTL_inner2`
+    - `ECN = ECN_inner2`
+    - `DSCP = DSCP_inner2 `
