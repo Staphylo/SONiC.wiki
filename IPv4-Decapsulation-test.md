@@ -132,20 +132,24 @@ The objective is to validate decapsulation ability with triple encapsulated pack
 Repeat steps 1 through 3 with a triple IP encapsulated packet, like this:
 
  * `outer IP header [S:2.2.2.0,D:1.1.1.1]`
- * `inner IP header [S:1.1.1.1,D:2.2.2.0]`
- * `inner IP header [S:4.4.4.4,D:4.4.4.3]`
+ * `inner1 IP header [S:1.1.1.1,D:2.2.2.0]`
+ * `inner2 IP header [S:4.4.4.4,D:4.4.4.3]`
  * `ECN and DSCP will be randomized, for the overlay and the underlay.`
- * `ECN_overlay != ECN_underlay`
- * `DSCP_overlay != DSCP_underlay`
- * `TTL_overlay != TTL_underlay`
- * `all other fields will be PTF default`
+ * `ECN_outer    != ECN_inner1`
+ * `DSCP_outer  != DSCP_inner1`
+ * `TTL_outer     != TTL_inner1`
+ * `all other fields will be PTF default for simple_tcp_packet function`
 
 2. Verify the Sonic does not see the encapsulated packet. the IP-in-IP packet should not go to CPU, the packet should not be seen on the DUT.
 
 3. Confirm that the packet that comes back to PTF Docker decapsulated from the destination port. and the L3 header fields will look like this :
- * `outer IP header [S:1.1.1.1,D:2.2.2.0]`
- * `inner IP header [S:4.4.4.4,D:4.4.4.3]`
- * `TTL = TTL_outer - 1`
- * `ECN = ECN_outer`
- * `DSCP = DSCP_outer `
-
+ * `outer IP headers
+  - `IPs [S:1.1.1.1,D:2.2.2.0]`
+  - `TTL = TTL_outer - 1`
+  - `ECN = ECN_outer`
+  -`DSCP = DSCP_outer `
+ * `inner IP headers
+  - `IPs [S:4.4.4.4,D:4.4.4.3]`
+  - `TTL = TTL_inner2`
+  - `ECN = ECN_inner2`
+  -`DSCP = DSCP_inner2 `
