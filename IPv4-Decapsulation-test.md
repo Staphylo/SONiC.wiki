@@ -31,6 +31,12 @@ No CLI commands will be needed for this test.
 The test is targeting a running SONIC system with fully functioning configuration.
 The purpose of the test is not to test specific SAI API, but functional testing of routes, making sure that routes pre-configured on SONIC start-up function properly. 
 
+### D.U.T Requirment
+--------------------
+The D.U.T must connect with 2 differnt ports to the PTF docker.
+port 0 will be the source port,
+And port 1 will be the destination port.
+
 ##Test structure 
 ===============
 
