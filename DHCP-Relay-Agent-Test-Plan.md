@@ -12,8 +12,9 @@ PTF Test
 
 acquire_address()
 * broadcasts dhcp discover
-* relay agent forwards to all X number of dhcp servers configured
-* current implementation tests with 32 dhcp servers, 1 real server is configured, 31 servers are simulated by setting route to forward all x.x.x.x/24 ips to the one real dhcp server
+* relay agent forwards to all X number of dhcp servers configured (32 by default)
+* current implementation tests with 32 dhcp servers, 1 real server is configured, 31 servers are simulated (172.16.199.1-24)
+* ip route in switch for 172.16.199.0/24 forwards to real dhcp server
 * packet count is verified on the actual dhcp server, as well as packet contents
 * dhcp offer, request, and ack are forwarded in similar fashion
 
