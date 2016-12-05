@@ -4,7 +4,7 @@ This test is aimed at confirming some of the features in the isc-dhcp-relay impl
 
 PTF Test
 * Basic DHCP packet construction functions have been added to p4/ptf/testutils (dhcp discover, offer, request, ack)
-* PTF test simulates a client acquiring an a lease
+* PTF test simulates a client acquiring a lease
 * aquire_address tests new client coming online and acquiring an ip address via dhcp relay agent
 * verify_discover_count ensures dhcp relay agent forwarding works for up to 32 configured dhcp servers
 * verify_option82 ensures that option 82 headers are inserted into dhcp packets
