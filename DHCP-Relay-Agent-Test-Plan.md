@@ -35,4 +35,4 @@ How To Run Test
 Temporary Pre-Conditions 
 * isc-dhcp-relay agent running on switch
 * dhcp-relay-agent docker continer will be available from internal registry soon
-* test will be updated to download dhcp relay agent docker
+* test will be updated to download dhcp relay agent docker as part of test deployment
