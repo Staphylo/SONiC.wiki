@@ -28,3 +28,6 @@ verify_option82()
 release_address()
 * send dhcp release packet from client
 * verify that /var/lib/dhcp/dhcp.leases file is updated with lease released
+
+How to Test
+* ansible-playbook -i str --limit <switch running relay> test.yml -vvvv --tags=relay -e "ptf_host=<ip of ptf container>" --vault-password-file <path to vault> 
