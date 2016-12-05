@@ -31,3 +31,8 @@ release_address()
 
 How to Test
 * ansible-playbook -i str --limit **[switch running relay agent]** test.yml -vvvv --tags=relay -e "ptf_host=**[ip of ptf container]**" --vault-password-file **[path to vault]**
+
+Temporary Pre-Conditions 
+* isc-dhcp-relay agent running on switch
+* dhcp-relay-agent docker continer will be available from internal registry soon
+* test will be updated to download dhcp relay agent docker
