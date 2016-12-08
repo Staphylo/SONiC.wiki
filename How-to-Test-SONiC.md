@@ -1,5 +1,5 @@
 #Automated Test
-The [sonic-mgmt repository] (https://github.com/Azure/sonic-mgmt/tree/master/ansible/roles/test/tasks) contains automated tests for sonic.  
+The [sonic-mgmt repository] (https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md) contains automated tests for sonic.  
 
 #Test plans
 Some tests have documented test plans
