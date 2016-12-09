@@ -1,5 +1,3 @@
-Currently there are two independent stacks - OS10 and ACS. 
-
 * [Getting Started Guide] (https://github.com/Azure/SONiC/blob/gh-pages/quickstart.md)
 * [Architecture](https://github.com/Azure/SONiC/blob/gh-pages/architecture.md)
 * [How to Build SONiC](https://github.com/Azure/sonic-buildimage)
