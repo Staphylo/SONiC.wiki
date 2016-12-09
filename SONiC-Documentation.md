@@ -7,4 +7,4 @@
 * [[Reporting Issues]]
 * [[Troubleshooting guide]]
 * [[Arch, Design and Test plan guidelines]] 
- <!--- * [Guide to SONiC Network Adaptation Service (NAS)](https://github.com/Azure/sonic-nas-manifest/wiki) ---> 
+* [Guide to SONiC Network Adaptation Service (NAS)](https://github.com/Azure/sonic-nas-manifest/wiki)
