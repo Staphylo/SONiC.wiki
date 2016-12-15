@@ -30,11 +30,9 @@ The purpose of the test is not to test specific SAI API, but functional testing 
 ##Setup configuration
 -------------------
 8 lags per switch from the DUT to 8 EOS devices. Each of the lag contains 2 members and the min-links is set to 2.
-Each of the LAGs will need to be configured using the JSON input file, passed to teamsyncd.
-
 BGP sessions: 16 front panel ports north bound towards spine devices, 16 front panel ports combine each two to have 8 lags south bound towards TORs.
-
 All TORs advertise 6 routes and all spine routers advertise 6402 routes. It is similar to the test environment set up for leaf devices without lags.
+
 See related issue - https://github.com/Azure/SONiC/issues/30
 
 
