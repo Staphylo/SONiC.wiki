@@ -113,6 +113,12 @@ JSON file settings:
 * What are commands?
 * How to address the case of different fanout switches in different labs? Each lab can have arbitrary switch used as fanout.
 
+[**WORKITEM**] [**proposal**]
+* Different labs can use different types of switches for fanout switch. 
+* Introduce Ansible variable similar to 'sonic_hwsku' e.g. 'fanout_hwsku'. 
+* For each fanout_hwsku introduce Ansible/j2 scripts for configuring fanout switch. 
+* In LAG test Ansible script invoke appropries fanout scripts based on the value of fanout_hwsku.
+
 ### Setup of VMs
 -------------------
 
