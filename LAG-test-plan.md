@@ -1,5 +1,25 @@
 ## [DRAFT, UNDER DEVELOPMENT]
 
+- [Overview](###Overview)
+- [Test structure](#test-structure)
+	- [Setup configuration](#setup-configuration)
+	- [Ansible infrastructure changes](#ansible-infrastructure-changes)
+		- [Minigraph file](#minigraph-file)
+			- [LAG related minigraph data](#lag-related-minigraph-data)
+			- [LAG information file](#lag-information-file)
+			- [Scripts for generating LAG configuration on SONIC](#scripts-for-generating-lag-configuration-on-sonic)
+			- [Ansible scripts to setup and run LAG test](#ansible-scripts-to-setup-and-run-lag-test)
+				- [lag.common.yml](#lagcommonyml)
+				- [lag.yml](#lagyml)
+- [PTF Test](#ptf-test) 
+	- [Input files for PTF test](#input-files-for-ptf-test)
+	- [Validation of traffic](#validation-of-traffic)
+	- [Test cases](#test-cases)
+		- [Test case \#1 - Verify TCP traffic](#test-case-1---verify-tcp-traffic)
+		- [Test case \#2 - min-link verification](#test-case-2---min-link-verification)
+		- [Test case \#3 - LACP verification](#test-case-3---lacp-verification)
+	
+
 **Related documents**
 
 N/A
@@ -226,7 +246,7 @@ Verify traffic between legs evenly distributed. Traffic is forwarded by SONIC DU
 [**TODO**][**CLARIFY**] - Do we need to, and *how*, to test traffic *incoming* to DUT switch, i.e. TCP traffic sent from VM peers to the DUT?
 
 
-### Test case \#2
+### Test case \#2 - min-link verification
 #### Test objective
 
 Verify min-link functionality.
@@ -252,7 +272,7 @@ Verify min-link functionality.
   - [**workitem**] Ansible will need to perform this, then call LAGTest, and pass a information to it indicating 'VM port_i is up'
 
 
-### Test case \#3
+### Test case \#3 - LACP verification
 #### Test objective
 Verify LACP packet slow/fast modes.
 
