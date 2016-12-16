@@ -107,9 +107,9 @@ We'll introduce lag.yml playbook, which will perform setups specific for each te
 lag.yml will
  
 - Generate BGP route_info.txt file with information about all BGP routes - see /test/files/template/fib.j2
-- Generate [lag_info.txt](#LAG-information-file) once and pass to each test run.
+- Generate [lag_info.txt](#lag-information-file) once and pass to each test run.
 - perform test-case-specific setup 
-	- and invoke [lag.common.yml](#lag.common.yml)
+	- and invoke [lag.common.yml](#lagcommonyml)
 
 Examples of test-case-specific setups:
 
@@ -182,7 +182,7 @@ vEOS VMs will be setup during testbed setup with proper LAG layout.
 ## Input files for PTF test
 --------------------------
 
-PTF test will be provided with a text input files describing the LAG layout and BGP routes on the DUT switch, [lag_info.txt](#LAG-information-file) and route_info.txt. Please see [Ansible infrastructure changes](#Ansible-infrastructure-changes) section for description of both files.
+PTF test will be provided with a text input files describing the LAG layout and BGP routes on the DUT switch, [lag_info.txt](#lag-information-file) and route_info.txt. Please see [Ansible infrastructure changes](#Ansible-infrastructure-changes) section for description of both files.
 
 
 Data in the files will be used to 
@@ -210,7 +210,7 @@ PTF test will sent traffic for both IPV4 and IPV6 routes.
 ----------
 
 The test assumes there is a mechanism to validate logs on the DUT where we should be able to analyze /var/log/syslog for error and warning messages related to the current test. 
-In case such messages are detected, the test is considered failed. See lognalyzer related comments in [lag.common.yml section](#lag.common.yml)
+In case such messages are detected, the test is considered failed. See lognalyzer related comments in [lag.common.yml section](#lagcommonyml)
 
 
 ### Test case \#1 - Verify TCP traffic
@@ -240,7 +240,7 @@ Verify min-link functionality.
 ####Test description
 [**workitem**]
 1. Admin down one interface on DUT switch and verify that on both end the lag interface is down.
-  - [lag.yml](#lag.yml) will pass --dut-port-down-cnt=val to lag_test.py which indicates how many LAG member ports to shutdown on DUT.
+  - [lag.yml](#lagyml) will pass --dut-port-down-cnt=val to lag_test.py which indicates how many LAG member ports to shutdown on DUT.
 	  - lag_test.py will make saithrift call to shutdown the port
 	  - **note** syncd will need to be ran with -r option, i.e. in 'saiserver' mode.
 2. Bring back the link again and verify that the lag interface is back to normal.
