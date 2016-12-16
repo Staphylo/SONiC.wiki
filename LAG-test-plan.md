@@ -118,7 +118,7 @@ Examples of test-case-specific setups:
 - change LACP rate on vEOS VM (by running Arista commands, TBD).
 - change LACP rate on SONIC DUT (by pushing json teamd configuration)
 
-For test case specific setups refer to corresponding test-case section in [Test cases](#Test cases) section.
+For test case specific setups refer to corresponding test-case section in [Test cases](#test-cases) section.
 
 ### Setup of DUT switch
 Setup of SONIC DUT will be done by Ansible scripts. During setup Ansible will push json file containing configuration for LAG. Data will be consumed by teamd.
@@ -182,16 +182,17 @@ vEOS VMs will be setup during testbed setup with proper LAG layout.
 ## Input files for PTF test
 --------------------------
 
-PTF test will be provided with a text input files describing the LAG layout and BGP routes on the DUT switch, [lag_info.txt](#lag-information-file) and route_info.txt. Please see [Ansible infrastructure changes](#Ansible-infrastructure-changes) section for description of both files.
+PTF test will be provided with a text input files describing the LAG layout and BGP routes on the DUT switch, [lag_info.txt](#lag-information-file) and route_info.txt. Please see [Ansible infrastructure changes](#ansible-infrastructure-changes) section for description of both files.
 
 
 Data in the files will be used to 
 * generate traffic (using route_info.txt)
-* properly validate traffic is passing through valid LAGs/ physicalports.(using lag_info.txt and route_info.txt)
+* properly validate traffic is passing through valid LAGs/ physicalports.(using 
+* .txt and route_info.txt)
 
 ##Validation of traffic
 Each LAG will be mentioned in route_info.txt, as member of ECMP group.
-For each port we'll have port-to-lag mapping, see [lag_info.txt example](#lag_info.txt-example)
+For each port we'll have port-to-lag mapping, see [lag_info.txt example](#lag_infotxt-example)
 
 ### Traffic validation
 
