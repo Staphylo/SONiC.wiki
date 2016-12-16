@@ -1,6 +1,6 @@
 ## [DRAFT, UNDER DEVELOPMENT]
 
-- [Overview](###Overview)
+- [Overview](#overview)
 - [Test structure](#test-structure)
 	- [Setup configuration](#setup-configuration)
 	- [Ansible infrastructure changes](#ansible-infrastructure-changes)
