@@ -1,4 +1,4 @@
-SAI version used in SONiCV2
+SAI version used in SONiC-V2
 ------------------------
 -   https://github.com/opencomputeproject/SAI/tree/v0.9.4
 
