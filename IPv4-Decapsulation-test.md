@@ -112,7 +112,7 @@ The objective is to validate decapsulation ability with triple encapsulated pack
 1. From the PTF docker, craft  and sent through all the ports a triple encapsulated IP packets as follows:
 
  * `outer IP header [S:2.2.2.0,D:1.1.1.1]`
- * `inner1 IP header [S:1.1.1.1,D:_**Preconfigured IP**]`
+ * `inner1 IP header [S:1.1.1.1,D:`_**Preconfigured IP**`]`
  * `inner2 IP header [S:4.4.4.4,D:4.4.4.3]`
  * `ECN and DSCP will be randomized, for the overlay and the underlay.`
  * `ECN_outer    != ECN_inner1`
@@ -124,7 +124,7 @@ The objective is to validate decapsulation ability with triple encapsulated pack
 
 3. Confirm that the packet that comes back to PTF Docker decapsulated from the destination port. and the L3 header fields will look like this :
  * outer IP headers
-   - `IPs [S:1.1.1.1,D:_**Preconfigured IP**]`
+   - `IPs [S:1.1.1.1,D:`_**Preconfigured IP**`]`
     - `TTL = TTL_outer - 1`
     - `ECN = ECN_outer`
     - `DSCP = DSCP_outer `
