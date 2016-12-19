@@ -24,7 +24,7 @@ No CLI commands will be needed for this test.
 
 ###Related DUT configuration files
 -----------------------------------
-Will add a JSON SWSS configuration file, that will set decapsulations rules.  
+Will add a JSON SWSS configuration file, that will set decapsulations rules for IP 1.1.1.1.  
 
 ###Related SAI APIs
 ----------------
@@ -51,7 +51,7 @@ PTF host needs to be connected to a port through which it will send packets to t
 ###Configuration scripts
 ---------------------
 The peers and SONIC (DUT) will be deployed by an Ansible script. As part of the deployment, the script will generate the routes and decapsulation commands.
-Before
+
 
 
 Test cases
@@ -78,13 +78,13 @@ The objective is to validate decapsulation ability and each route has been added
 
 #### Test configurations 
  - IP decap IPv4: 1.1.1.1
- - IP Route IPv4: <Preconfigured IP> -> dst_port
+ - IP Route IPv4 that will taken from the system configuration: _**Preconfigured IP** -> dst_port_
 
 #### Test description
 
 1. From the PTF docker, craft  and sent through all the ports a double encapsulated IP packets as follows:
  * `outer IP header [S:2.2.2.0,D:1.1.1.1]`
- * `inner IP header [S:1.1.1.1,D:<Preconfigured IP>]`
+ * `inner IP header [S:1.1.1.1,D:_**Preconfigured IP**]`
  * `ECN and DSCP will be randomized, for the overlay and the underlay.`
  * `ECN_outer    != ECN_inner1`
  * `DSCP_outer  != DSCP_inner1`
@@ -93,7 +93,7 @@ The objective is to validate decapsulation ability and each route has been added
 2. Verify the Sonic does not see the encapsulated packet. the IP-in-IP packet should not go to CPU, the packet should not be seen on the DUT.
 
 3. Confirm that the packet that comes back to PTF Docker decapsulated from the destination port. and the L3 header fields will look like this : 
- * `IP header [S:1.1.1.1,D:<Preconfigured IP>]`
+ * `IP header [S:1.1.1.1,D:_**Preconfigured IP**]`
  * `TTL = TTL_outer - 1`
  * `ECN = ECN_outer`
  * `DSCP = DSCP_outer `
@@ -106,13 +106,13 @@ The objective is to validate decapsulation ability with triple encapsulated pack
 
 #### Test configurations 
  - IP decap IPv4: 1.1.1.1
- - IP Route IPv4: <Preconfigured IP> -> dst_port
+ - IP Route IPv4 that will taken from the system configuration: _**Preconfigured IP** -> dst_port_
 
 ####Test description
 1. From the PTF docker, craft  and sent through all the ports a triple encapsulated IP packets as follows:
 
  * `outer IP header [S:2.2.2.0,D:1.1.1.1]`
- * `inner1 IP header [S:1.1.1.1,D:<Preconfigured IP>]`
+ * `inner1 IP header [S:1.1.1.1,D:_**Preconfigured IP**]`
  * `inner2 IP header [S:4.4.4.4,D:4.4.4.3]`
  * `ECN and DSCP will be randomized, for the overlay and the underlay.`
  * `ECN_outer    != ECN_inner1`
@@ -124,7 +124,7 @@ The objective is to validate decapsulation ability with triple encapsulated pack
 
 3. Confirm that the packet that comes back to PTF Docker decapsulated from the destination port. and the L3 header fields will look like this :
  * outer IP headers
-   - `IPs [S:1.1.1.1,D:<Preconfigured IP>]`
+   - `IPs [S:1.1.1.1,D:_**Preconfigured IP**]`
     - `TTL = TTL_outer - 1`
     - `ECN = ECN_outer`
     - `DSCP = DSCP_outer `
