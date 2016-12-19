@@ -51,6 +51,7 @@ PTF host needs to be connected to a port through which it will send packets to t
 ###Configuration scripts
 ---------------------
 The peers and SONIC (DUT) will be deployed by an Ansible script. As part of the deployment, the script will generate the routes and decapsulation commands.
+In addition to the configurations script, a J2 script will be need to run to export the route IP that leads to the destination port and will be set as _**Preconfigured IP** and will be used by the PTF test to create the packets
 
 
 
@@ -84,7 +85,7 @@ The objective is to validate decapsulation ability and each route has been added
 
 1. From the PTF docker, craft  and sent through all the ports a double encapsulated IP packets as follows:
  * `outer IP header [S:2.2.2.0,D:1.1.1.1]`
- * `inner IP header [S:1.1.1.1,D:_**Preconfigured IP**]`
+ * `inner IP header [S:1.1.1.1,D:`_**Preconfigured IP**`]`
  * `ECN and DSCP will be randomized, for the overlay and the underlay.`
  * `ECN_outer    != ECN_inner1`
  * `DSCP_outer  != DSCP_inner1`
@@ -93,7 +94,7 @@ The objective is to validate decapsulation ability and each route has been added
 2. Verify the Sonic does not see the encapsulated packet. the IP-in-IP packet should not go to CPU, the packet should not be seen on the DUT.
 
 3. Confirm that the packet that comes back to PTF Docker decapsulated from the destination port. and the L3 header fields will look like this : 
- * `IP header [S:1.1.1.1,D:_**Preconfigured IP**]`
+ * `IP header [S:1.1.1.1,D:`_**Preconfigured IP**`]`
  * `TTL = TTL_outer - 1`
  * `ECN = ECN_outer`
  * `DSCP = DSCP_outer `
