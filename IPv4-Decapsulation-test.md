@@ -1,7 +1,7 @@
 **Related documents**
 
-N/A
-
+[Tests readme](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
+[Test system readme](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md)
 ##Overview
 ***
 
@@ -29,8 +29,7 @@ Will add a JSON SWSS configuration file, that will set decapsulations rules for 
 
 ###Related SAI APIs
 ----------------
-The test is targeting a running SONIC system with fully functioning configuration.
-The purpose of the test is not to test specific SAI API, but functional testing of routes, making sure that routes pre-configured on SONIC start-up function properly. 
+N/A
 
 ### D.U.T Requirement
 --------------------
