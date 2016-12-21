@@ -1,8 +1,9 @@
 **Related documents**
 
-*[Tests readme](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
-*[Test system readme](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md)
-*[swss-schema](https://github.com/Azure/sonic-swss/blob/master/doc/swss-schema.md)
+* [Tests readme](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
+* [Test system readme](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md)
+* [swss-schema](https://github.com/Azure/sonic-swss/blob/master/doc/swss-schema.md)
+
 ##Overview
 ***
 
