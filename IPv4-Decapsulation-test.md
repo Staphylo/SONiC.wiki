@@ -14,7 +14,7 @@ The validation to the routes and the decapsulation is done by sending packets wi
 
 ###Scope
 ---------
-The scope if this test plan is only the PTF test. 
+The scope if this test plan is only the Ansible test, including the PTF test and the necessary configuration. 
 
 ###Scale / Performance
 -------------------
