@@ -100,7 +100,7 @@ The objective is to validate decapsulation ability and each route has been added
  * `all other fields will be PTF default for simple_tcp_packet function`
 2. Verify the Sonic does not see the encapsulated packet. the IP-in-IP packet should not go to CPU, the packet should not be seen on the DUT.
 
-3. Confirm that the packet that comes back to PTF Docker decapsulated from the destination port. and the L3 header fields will look like this : 
+3. Confirm that the packet that comes back to PTF Docker through port 0, decapsulated from the destination port. and the L3 header fields will look like this : 
  * `IP header [S:1.1.1.1,D:`**host port0 IP**`]`
  * `TTL = TTL_outer - 1`
  * `ECN = ECN_outer`
@@ -130,7 +130,7 @@ The objective is to validate decapsulation ability with triple encapsulated pack
 
 2. Verify the Sonic does not see the encapsulated packet. the IP-in-IP packet should not go to CPU, the packet should not be seen on the DUT.
 
-3. Confirm that the packet that comes back to PTF Docker decapsulated from the destination port. and the L3 header fields will look like this:
+3. Confirm that the packet that comes back to PTF Docker through port 0, decapsulated from the destination port. and the L3 header fields will look like this:
  * outer IP headers
    - `IPs [S:1.1.1.1,D:`**host port0 IP**`]`
     - `TTL = TTL_outer - 1`
