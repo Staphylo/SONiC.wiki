@@ -5,3 +5,4 @@ The [sonic-mgmt repository] (https://github.com/Azure/sonic-mgmt/blob/master/ans
 Some tests have documented test plans
 * [[FIB Scale Test Plan]]
 * [[IPv4 Decapsulation test]]
+* [[LAG test plan]]
