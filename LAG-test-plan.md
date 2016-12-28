@@ -1,7 +1,5 @@
 ## [DRAFT, UNDER DEVELOPMENT]
 
-[LG] why test are in wiki? shouldn't it be in https://github.com/Azure/sonic-mgmt? 
-[answer] Darren requested while ago to put test plans in wiki.
 
 - [Overview](#overview)
 - [Test structure](#test-structure)
@@ -188,8 +186,6 @@ JSON file settings:
 * min-link will be set == 2, which means if 1 or both of ports become nonoperational - the whole LAG will be non-operational as well.
 * fast_rate will be set to false always.
 
-[LG] in the demo as well as in the emails it was mentioned this configuration linke from the json file will be moved and we will be with slow rate always. What changed?
-[answer] this section basicaly describes that - slow rate will be used.
 
 ### Setup of fanout switch
 
@@ -228,9 +224,7 @@ For each route (src_ip):
 - traffic distributed evenly between LAG member ports - by keeping packet counters in PTF test for each port
 - traffic is distributed evenly between LAGs - by keeping counters in PTF for each LAG
 
-[LG] Are you planning to have counters in the PTF test, can you elaborate how you will maintain them? do we have any counters support on LAG that can be ready from the SONiC and be used by the test for compare?
-
-[answer]The PTF test will keep per-port counter variables for counting packets arriving on different ports. The counters for LAG member ports will be used to compare for event traffic distribution.
+The PTF test will keep per-port counter variables for counting packets arriving on different ports. The counters for LAG member ports will be used to compare for event traffic distribution.
 SONIC doesn't have LAG counters.
 
 
@@ -279,7 +273,6 @@ For each LAG interface following steps will be done:
 
 [LG] how do you verify the LAG status? Are you planning to run traffic test at least on few routes via this LAG and expect them all the fail?
 [answer] yes, send packets, make sure don't arrive.
-Is your suggestion
 
 2. Bring back the link again and verify that the lag interface is back to normal. 
 [LG] how do you verify the LAG status? Are you planning to run traffic test at least on few routes via this LAG and expect them all the pass?
