@@ -62,10 +62,9 @@ DUT configuration is done via minigraph. See more information below
 - Each of the lag contains 2 members and the min-links is set to 2.
 - BGP sessions: 
 	- 16 front panel ports north bound towards spine devices
-	- 16 front panel ports combine each two to have 8 LAGs south bound towards TORs.
+	- 16 front panel ports combine each two to have 8 LAGs south bound towards spines.
 - All TORs advertise 6 routes and all spine routers advertise 6402 routes. It is similar to the test environment set up for leaf devices without lags.
 
-See related [issue on github](https://github.com/Azure/SONiC/issues/30)
 
 ## Ansible infrastructure changes
 
@@ -265,23 +264,30 @@ Verify min-link functionality.
 
 1. Admin down one interface on DUT switch and verify that on both end the lag interface is down.
 For each LAG interface following steps will be done:
-  - [lag.yml](#lagyml) constructs json file to put 1 member port of the LAG to 'down' state.
-  - [lag.yml](#lagyml) passes --lag-index=val to lag_test.py indicating which LAG has member port shutdown on DUT.
-  - lag_test.py will send packets and validate that no packets arrive via specified LAG.
-[LG] don't we have a way to do port admin down/up via SONiC CLI / DB? i would recommend to do it as i am not sure how this flow will work if you have mismatch between DB and SAI REDIS. 
-[answer] I think it can be done on sonic startup, I'm double checking with Shuotian if it can be done after sonic startup, during run-time. I changed the steps to use CLI.
-
-[LG] how do you verify the LAG status? Are you planning to run traffic test at least on few routes via this LAG and expect them all the fail?
-[answer] yes, send packets, make sure don't arrive.
-
-2. Bring back the link again and verify that the lag interface is back to normal. 
-[LG] how do you verify the LAG status? Are you planning to run traffic test at least on few routes via this LAG and expect them all the pass?
-[answer] by sending traffic and checking packets arrive.
-  - On cleanup ansible will push json configuration to DUT to change port state to 'up'
-3. Shutdown one interface on VM and verify lag on both end is down.
-  Ansible will need to perform this, by pushing json config to DUT, then call LAGTest, and pass a information to it indicating 'VM port_i is down' [LG] same as above regarding validation
-4. Bring back the link on VM and verify that the lag interface is back to normal.
-  - Ansible will push teamd json config to DUT, then call LAGTest, and pass a information to it indicating 'VM port_i is up' [LG] same as above regarding validation
+  - [lag.yml](#lagyml) uses ifconfig command to put 1 member port of the LAG to 'down' state on DUT.
+	  - ansible will invoke interface_facts.py to validate corresponding LAG on DUT went down. 
+  - [lag.yml](#lagyml) passes --lag-down-index to PTF lag_test.py indicating which LAG has member port shutdown on DUT.
+  - lag_test.py will send packets to all other LAGs (except lag-down-index) and validate
+	  - packets arrive on those LAGs 
+	  - packets are spread evenly between LAGs
+	  - packets are spread evenly between port-members of the LAGs.
+2. Bring back the port again and verify that the lag interface is back to normal. 
+  - ansible will call ifconfig to bring port 'up'.
+  - ansible will invoke interface_facts.py to validate corresponding LAG on DUT changed to UP.
+  - send packets for routes which have given LAG as their ECMP member and validate packets are arriving.
+3. Shutdown one interface on fanout switch and verify LAG on VM and DUT on both ends went down.	 
+	- [**clarify**][**how**] lag.yml runs commands on fanout switch to shutdown port.
+		- [**clarify**] which port on fanout shuold be put down for given LAG index?
+	- [**clarify**][**how**] lag.yml runs commands to check LAG went down on the VM.		
+	- [lag.yml](#lagyml) invokes interface_facts.py to check LAG went down on DUT.
+	- [lag.yml](#lagyml) repeats steps in section (1) to validate traffic evenly flows through other LAGs and their members 
+4. Bring back port fanout switch and verify that the LAG interface is back to normal.
+  - [lag.yml](#lagyml) runs commands fanout switch to bring port to 'UP' state.
+	  - [**clarify**] What is mapping between port on fanout to LAG port on DUT?
+  - [lag.yml](#lagyml) [**clarify**][**how**] runs commands on VM to check LAG state is 'up'
+  - [lag.yml](#lagyml) runs ifconfig on DUT to make sure corresponding LAG changed state to 'up'.
+	  - [**clarify**][**todo**] what is the mapping between VM and the LAG_index on DUT? This is needed to know which LAG on DUT to validate.
+  - [lag.yml](#lagyml) will repeat steps as in section (2) to run traffic and validate LAG is back to normal operation.
 
 ### Test case \#3 - LACP verification
 #### Test objective
@@ -289,43 +295,25 @@ Verify LACP packet slow mode.
 
 In Slow mode, the rate is - 1 packet/30 seconds.
 
-#### Test configurations 
-
-[LG] this test plan is not clear. IMO the requirements suggested we validate only that packets are received in the rate they are configured, so no configuration change is required. If this is not the case any more then we need to verify each of the configuration and make sure configuration is returned to the testbed rate definition.
-[answer] clarified, only 'slow' will be used.
-
 ####Test description
 
-**Validate LACP packets incoming to the DUT** 
-[LG] do you want to validate the behavior of teamd? if so, how the rate configuration is relevant to this one? What kind of packet do you plan to send to DUT to trigger it and what is the expectation?
-[answer] I think one thing we want to validate is make sure arriving LACP packet is trapped to the CPU on DUT.
-Let me please clarify the other questions with Shuotian and update.
+The purpose of this test is to make sure that the LACP rate is correctly negotiated and set on both ends of the LAG.
 
+Following are pre-conditions for the test case:
 
--  Set LACP mode to slow.
--  Send LACP packets to DUT. 
--  Configure DUT to trap LACP packets to CPU.
--  PTF test sends LACP packets to DUT.
--  On the switch packets are trapped to CPU, captured by ptf_nn and forwarded back to the PTF host.
--  PTF host will count the timing and amount of packets.
+- The DUT switch is always started with the LACP rate set to 'slow'.
+- The VMs are always set with rate 'fast' on startup.
+- After startup all VMs will negotiate LACP rate with DUT and set their own rate to 'slow'.
 
-**Validate LACP packet sent by DUT**
+The validation will be implemented as Ansible instructions in lag.yml, without invoking PTF:
 
-After temsyncd is configured with json file, the DUT will start emitting LACP packets according to fast_rate(==false) setting.
-LACP packet will be received PTF test which will measure the timing of each LACP packet received from the DUT and validate that time interval corresponds to fast_rate.
-[LG] Could it be that teamd does not send the packets exactly on the same time? what is the time diff assumes to be legal in the test?
-[answer] the timing should be 'slow', i.e. 1 pakcet per 30 seconds. To validate this, PTF test will need to record time intervals for each arriving LACP packet and compare to 30 second.
-If the questions is - what is valid deviation from 30 second interval - we should decide and agree with MS team.
+1. Ansible playbook connects to each VM.
+2. Ansible playbook validates that each VM has LACP rate set to 'slow'.
+3. Ansible connects to DUT and validates LACP rate is set to 'slow'.
+
+[**workitem**] Clarify what are the commands to access the VMs and check for LACP rate setting.
 
 ## Open Questions
-### Port speeds
-In general we need to test LAG with 40G/50G/100G speeds.
-Port speed will be set during test bed setup, and will not change.
-This means we will have 3 different testbed setups for each port speed.
-All ports will have same speed in a given testbed setup.
-
-[LG] having 3 different testbed for that is almost not possible, why not having the port speed as part of the test and rerun the test 3 times on the same testbed?
-[anwser] This is what MS team replied to me. Shuotian had mentioned after setting speed at testbed creation they can't change it, I don't remember the reason in detail. I'll clarify one more time and update.
 
 ### Tests affected by LAG testbed setup
 
