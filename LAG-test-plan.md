@@ -93,25 +93,26 @@ This information will be consumed by teamd.j2 template introduced in [LAG testbe
 see [Setup of DUT switch](#setup-of-dut-switch) for details on teamd json.
 
 ####LAG information file
-To properly validate LAGs for traffic flow, PTF test will need to have data describing LAG configuration:
+To properly validate traffic flow, PTF test will need to have know:
 
-- [front panel port index: LAG_port index, to which PF port belongs to]
+- route ip prefix
+- list of LAGs which are members of ECMP group for given route
+- member ports of a LAG
 
-#####lag_info.txt example
 
-    0:0 // physical port 0 is member of LAG port 0
-    1:0 // physical port 1 is member of LAG port 0
-    2:1 // physical port 2 is member of LAG port 1
-    3:1 // physical port 3 is member of LAG port 1
+#####route_info.txt example
 
-Ansible test setup script for LAG will generate lag_info.txt file containing information mentioned above.
+    1.1.1.1 [0,1],[2,3] // ECMP members are LAG0, LAG1. LAG0 with members p0,p1, LAG1 with members p2,p3
+	2.2.2.2 [2,3],[3,4] // ECMP members are LAG1, LAG2. LAG1 with members p2,p3, LAG2 with members p3,p4
+   
+
+Ansible test setup script for LAG will generate route_info.txt file containing information mentioned above.
 When invoking LAG PTF test, Ansible script will pass this file to the test.
 
 #### Scripts for generating LAG configuration on SONIC
 
-j2 to generate port-to-LAG mapping.
-There will be new lag.test.info.j2 script which will iterate over minigraph_facts and generate lag_info.txt.
-lag.test.info.j2 will be invoked by Ansible playbook which will setup and start LAG PTF test.
+There will be lag.j2 script which will iterate over minigraph_facts and generate route_info.txt described above.
+lag.j2 will be invoked by Ansible playbook which will setup and start LAG PTF test.
 
 #### Ansible scripts to setup and run LAG test
 
@@ -122,7 +123,7 @@ We'll introduce lag.common.yml ansible playbook to setup and run LAG test case.
 In high level description, the script will perform following steps:
 
 1. Run lognanalyzer 'init' phase
-2. Run LAGTest and pass to it route_info.txt lag_info.txt
+2. Run LAGTest and pass to it route_info.txt
 3. Run loganalyzer 'analyze' phase
 
 ##### lag.yml
@@ -132,7 +133,7 @@ We'll introduce lag.yml playbook, which will perform setups specific for each te
 lag.yml will:
  
 - Generate BGP route_info.txt file with information about all BGP routes - see /test/files/template/fib.j2
-- Generate [lag_info.txt](#lag-information-file) once and pass to each test run.
+- Generate [route_info.txt](#lag-information-file) once and pass to each test run.
 - perform test-case-specific setup 
 	- and invoke [lag.common.yml](#lagcommonyml)
 
@@ -203,22 +204,22 @@ vEOS VMs will be setup during testbed setup with proper LAG layout.
 ## Input files for PTF test
 --------------------------
 
-PTF test will be provided with a text input files describing the LAG layout and BGP routes on the DUT switch, [lag_info.txt](#lag-information-file) and route_info.txt. Please see [Ansible infrastructure changes](#ansible-infrastructure-changes) section for description of both files.
+PTF test will be provided with a text input files describing the LAG layout and BGP routes on the DUT switch, [route_info.txt](#lag-information-file) and route_info.txt. Please see [Ansible infrastructure changes](#ansible-infrastructure-changes) section for description of both files.
 
 Data in the files will be used to 
 * generate traffic (using route_info.txt)
-* properly validate traffic is passing through valid LAGs  physical ports.(using lag_info.txt and route_info.txt)
+* properly validate traffic is passing through valid LAGs  physical ports.(using route_info.txt)
 
 ##Validation of traffic
 Each LAG will be mentioned in route_info.txt, as member of ECMP group.
-For each port we'll have port-to-lag mapping, see [lag_info.txt example](#lag_infotxt-example)
+For each port we'll have port-to-lag mapping, see [route_info.txt example](#route_infotxt-example)
 
 ### Traffic validation
 
 For each route (src_ip):
 
 - validate that physical port through which packet was received belongs to one of the LAG ports, mentioned as ECMP members in the route_info.txt for given src__ip.
-	1. using lag_info.txt find mapping from port index to LAG index
+	1. using data from route_info.txt find mapping from physical port index to LAG index
 	2. using route_info.txt check LAG index is in the ECMP group for the src__ip 
 - traffic distributed evenly between LAG member ports - by keeping packet counters in PTF test for each port
 - traffic is distributed evenly between LAGs - by keeping counters in PTF for each LAG
@@ -262,8 +263,11 @@ Verify min-link functionality.
 
 ####Test description
 
-1. Admin down one interface on DUT switch and verify that on both end the lag interface is down.
-For each LAG interface following steps will be done:
+##### Admin down one interface at a time on DUT switch and verify that on both end the lag interface is down.
+
+For each LAG interface on DUT:
+
+1. Bring down LAG port on DUT 
   - [lag.yml](#lagyml) uses ifconfig command to put 1 member port of the LAG to 'down' state on DUT.
 	  - ansible will invoke interface_facts.py to validate corresponding LAG on DUT went down. 
   - [lag.yml](#lagyml) passes --lag-down-index to PTF lag_test.py indicating which LAG has member port shutdown on DUT.
@@ -271,23 +275,42 @@ For each LAG interface following steps will be done:
 	  - packets arrive on those LAGs 
 	  - packets are spread evenly between LAGs
 	  - packets are spread evenly between port-members of the LAGs.
-2. Bring back the port again and verify that the lag interface is back to normal. 
-  - ansible will call ifconfig to bring port 'up'.
+2. Bring back 'up' the LAG port on DUT and verify that the LAG interface is back to normal. 
+  - ansible will call ifconfig to bring port 'up' on DUT.
   - ansible will invoke interface_facts.py to validate corresponding LAG on DUT changed to UP.
-  - send packets for routes which have given LAG as their ECMP member and validate packets are arriving.
-3. Shutdown one interface on fanout switch and verify LAG on VM and DUT on both ends went down.	 
+  - PTF test sends packets for routes which have given LAG as their ECMP member and validate packets are arriving.
+
+##### Shutdown each LAG interface on fanout and VM.
+
+To simulate the real production environment we'll shutdown the EOS interface which simulates the halt of sending LACP packets on one of the LAG members; then shutdown the fanout switch interface simulates the carrier down events.
+Combine them together we can better simulate the scenario in the production that the neighbor device ‘shutdown’ command.
+
+Following steps will be performed for each LAG port:
+
+######Shutdown LAG from fantout swtich and VMs and validate no traffic flows.
+
+1. Shutdown the EOS interface
+	- [**clarify**][**how**] lag.yml runs commands on VM to shutdown port.
+		- [**clarify**] What is mapping betweetn LAG-port on DUT and EOS (VM)? Which port(s) to shutdown on VM for given LAG port on DUT?
+2. Shutdown the fanout switch interface
 	- [**clarify**][**how**] lag.yml runs commands on fanout switch to shutdown port.
-		- [**clarify**] which port on fanout shuold be put down for given LAG index?
-	- [**clarify**][**how**] lag.yml runs commands to check LAG went down on the VM.		
+		- [**clarify**] What is mapping betweetn LAG-port on DUT and port(s) on fanout switch?
+3. Verify the LAG port is down on DUT
 	- [lag.yml](#lagyml) invokes interface_facts.py to check LAG went down on DUT.
-	- [lag.yml](#lagyml) repeats steps in section (1) to validate traffic evenly flows through other LAGs and their members 
-4. Bring back port fanout switch and verify that the LAG interface is back to normal.
-  - [lag.yml](#lagyml) runs commands fanout switch to bring port to 'UP' state.
-	  - [**clarify**] What is mapping between port on fanout to LAG port on DUT?
-  - [lag.yml](#lagyml) [**clarify**][**how**] runs commands on VM to check LAG state is 'up'
-  - [lag.yml](#lagyml) runs ifconfig on DUT to make sure corresponding LAG changed state to 'up'.
-	  - [**clarify**][**todo**] what is the mapping between VM and the LAG_index on DUT? This is needed to know which LAG on DUT to validate.
-  - [lag.yml](#lagyml) will repeat steps as in section (2) to run traffic and validate LAG is back to normal operation.
+4. Verify that the traffic will be distributed to the rest of the 'up' LAGs
+	- PTF test will run traffic, count received packets and perform comparisons on counters to check traffic evenly distributed among LAGs which are 'up'
+
+######Bring the LAG 'up' again and validate the traffic flows through it.
+
+1. Bring 'up' the fanout switch interface 
+	- [**clarify**][**how**] lag.yml runs commands on fanout switch to bring 'up' the port.
+2. Bring 'up' the VM interface
+	- [**clarify**][**how**] lag.yml runs commands on VM to bring the port up.
+3. Verify LAG interface is 'up' on DUT
+	- [lag.yml](#lagyml) invokes interface_facts.py to check LAG went down on DUT.
+4. Verify traffic flows evenly through all LAGs, including the LAG which was made 'up'
+	- PTF test will run traffic, count received packets and perform comparisons on counters to check traffic evenly distributed among LAGs which are 'up'  
+
 
 ### Test case \#3 - LACP verification
 #### Test objective
