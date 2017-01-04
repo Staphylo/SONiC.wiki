@@ -3,6 +3,7 @@ The [sonic-mgmt repository] (https://github.com/Azure/sonic-mgmt/blob/master/ans
 
 #Test plans
 Some tests have documented test plans
+* [[LogAnalyzer]]
 * [[FIB Scale Test Plan]]
 * [[IPv4 Decapsulation test]]
 * [[LAG test plan]]
