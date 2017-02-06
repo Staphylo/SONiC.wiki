@@ -4,8 +4,6 @@
 - [Overview](#overview)
 
 **Related documents**
-[Teamd documentation](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/ch-Configure_Network_Teaming.html)
-N/A
 
 ##Overview
 The purpose to test functionality of ACL rules on the SONIC switch DUT with and without LAGs configured, closely resembling production environment.
