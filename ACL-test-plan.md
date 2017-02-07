@@ -112,18 +112,17 @@ acl_test_rules.j2 will contain ACL rules needed for the test
 
 ACL Rules:
 
-Rule#1. match src ip, action: drop
-
-2. match dst ip, action: drop
-3. match l4_src_port, action: drop
-4. match l4_dst_port, action: drop
-5. match ether type, action: drop
-6. match ip protocol, action: drop
-7. match tcp flags, action: drop
-8. match ip type, action: drop
-9. match source ports range, action: drop
-10. match destination ports range, action: drop
-11-12. check priority: match some src ip, action: drop + match the same ip (higher prio), action: forward
+**Rule#1:** match src ip, action: drop  
+**Rule#2:** match dst ip, action: drop  
+**Rule#3:** match l4_src_port, action: drop  
+**Rule#4:** match l4_dst_port, action: drop  
+**Rule#5:** match ether type, action: drop  
+**Rule#6:** match ip protocol, action: drop  
+**Rule#7:** match tcp flags, action: drop  
+**Rule#8:** match ip type, action: drop  
+**Rule#9:** match source ports range, action: drop  
+**Rule#10:** match destination ports range, action: drop  
+**Rules#11-12:** check priority: match some src ip, action: drop + match the same ip (higher prio), action: forward  
 
 /if needed additionally match src ip/
 
