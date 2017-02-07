@@ -3,8 +3,10 @@
 
 - [Overview](#overview)
     - [Scope](#scope)
-
-**Related documents**
+- [Setup configuration](#setup-configuration)
+- [PTF Test](#ptf-test)
+    - [Input files for PTF test](#input-files-for-ptf-test)
+- [Test cases](#test-cases)
 
 ##Overview
 The purpose is to test functionality of ACL rules on the SONIC switch DUT with and without LAGs configured, closely resembling production environment.
@@ -17,9 +19,6 @@ The test is targeting a running SONIC system with fully functioning configuratio
 The purpose of the test is not to test specific SAI API, but functional testing of ACL on SONIC system, making sure that traffic flows correctly, according to BGP routes advertised by BGP peers of SONIC switch, and the LAG configuration.
 
 NOTE: ACL+LAG test will be able to run **only** in the testbed specifically created for LAG.
-
-###Scale / Performance
--------------------
 
 ###Related **DUT** CLI commands
 ----------------------------
@@ -46,6 +45,7 @@ acl_testbed.yml will:
 - Run ACL test or ACL+LAG test (tag: acltb_test)
 
 ACL test consists of a number of subtests, and each of them will include the following steps:
+
 1. Run lognanalyzer 'init' phase
 2. Run ACL Sub Test
 3. Run loganalyzer 'analyze' phase
@@ -56,7 +56,9 @@ ACL subtests will be implemented in the PTF (acl_testbed_test.py). Every subtest
 Setup of SONIC DUT will be done by Ansible script. During setup Ansible will copy json file containing configuration for ACL to the swss container on the DUT. swssconfig utility will be used to push configuration to the SONiC DB. Data will be consumed by orchagent.
 
 JSON Sample:
-        table.json
+
+table.json
+
         [
             {
                 "ACL_TABLE:Drop_IP": {
@@ -64,10 +66,12 @@ JSON Sample:
                     "type" : "L3",
                     "ports" : "Ethernet0"
                 },
-                "OP": "SET"
+            "OP": "SET"
             }
         ]
-        rule.json
+
+rule.json
+
         [
             {
                 "ACL_RULE_TABLE:Drop_IP:TheDrop": {
@@ -80,13 +84,14 @@ JSON Sample:
         ]
 
 **NOTE**
-- Due to SONiC specifics, tables and rules configuration will reside in two different jsons and table configuration will be applied before rules to ensure correct configuration application order.
+Tables and rules configuration will reside in two different jsons and table configuration will be applied before rules to ensure correct objects creation order in SAI.
 
 A separate scenario in the ansible sonic_test playbook will push these files to the DUT during testbed setup.
 
 #### J2 templates 
 ##### acl_test_table.j2
 acl_test_table.j2 will configure single table bound to all switch ports.
+
         [
             {
                 "ACL_TABLE:ACL_Testbed_Test_Table": {
@@ -99,43 +104,30 @@ acl_test_table.j2 will configure single table bound to all switch ports.
         ]
 
 ##### acl_test_rules.j2
-***TBD***
-----------
 
 ACL Rules:
-1: match src ip, action: drop
-2: match dst ip, action: drop
-3: match l4_src_port, action: drop
-4: match l4_dst_port, action: drop
-5: match ether type, action: drop
-6: match ip protocol, action: drop
-7: match tcp flags, action: drop
-8: match ip type, action: drop
-9: match source ports range, action: drop
-10: match destination ports range, action: drop
-11-12: check priority: match some src ip, action: drop + match the same ip (higher prio), action: forward
+
+1 match src ip, action: drop
+2 match dst ip, action: drop
+3 match l4_src_port, action: drop
+4 match l4_dst_port, action: drop
+5 match ether type, action: drop
+6 match ip protocol, action: drop
+7 match tcp flags, action: drop
+8 match ip type, action: drop
+9 match source ports range, action: drop
+10 match destination ports range, action: drop
+11-12 check priority: match some src ip, action: drop + match the same ip (higher prio), action: forward
 
 /if needed additionally match src ip/
 
-### Setup of fanout switch
+##PTF Test
 
-**important** No changes need to be done on the fanout switch. Fanout switch is setup once and its setup does not change across testbed setups.
-
-
-### Setup of VMs
--------------------
-
-vEOS VMs will be setup during testbed setup or LAG layout only. No configuration is needed for the ACL test itself.
-
-#PTF Test
----------------------
-
-## Input files for PTF test
---------------------------
+### Input files for PTF test
 
 PTF test will generate traffic between ports and make sure it passes according to the configured ACL rules. Ports connection information will be taken from route_info.txt
 
-### Traffic validation
+### Traffic validation in PTF
 Depending on the test PTF test will verify the packet arrived or dropped.
 
 ##Test cases
