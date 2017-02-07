@@ -3,41 +3,47 @@
 
 - [Overview](#overview)
     - [Scope](#scope)
+    - [Related **DUT** CLI commands](#related-dut-cli-commands)
 - [Setup configuration](#setup-configuration)
+    - [Scripts for generating ACL configuration on SONIC](#Scripts-for-generating-ACL-configuration-on-SONIC)
+    - [Ansible scripts to setup and run ACL test](#Ansible scripts to setup and run ACL test)
+        - [acl_testbed.yml](#acl-testbed-yml)
+    - [Setup of DUT switch](#Setup-of-DUT-switch)
+        - [J2 templates](#j2-templates)
 - [PTF Test](#ptf-test)
     - [Input files for PTF test](#input-files-for-ptf-test)
+    - [Traffic validation in PTF](#traffic-validation-in-ptf)
 - [Test cases](#test-cases)
+- [TODO](#todo)
+- [Open Questions](#open-questions)
 
 ##Overview
 The purpose is to test functionality of ACL rules on the SONIC switch DUT with and without LAGs configured, closely resembling production environment.
 The test assumes all necessary configuration, including ACL and LAG configuration, BGP routes, are already pre-configured on the SONIC switch before test runs.
 
 ###Scope
----------
-
 The test is targeting a running SONIC system with fully functioning configuration.
 The purpose of the test is not to test specific SAI API, but functional testing of ACL on SONIC system, making sure that traffic flows correctly, according to BGP routes advertised by BGP peers of SONIC switch, and the LAG configuration.
 
 NOTE: ACL+LAG test will be able to run **only** in the testbed specifically created for LAG.
 
 ###Related **DUT** CLI commands
-----------------------------
 Manual ACL configuration can be done using swssconfig utility in swss container.
 
-#Test structure 
-----------
+    swssconfig <json-file to apply>
 
-##Setup configuration
+##Test structure 
+###Setup configuration
 ACL configuration should be created on the DUT before running the test. Configuration could be deployed using ansible sonic test playbook with the tag acltb_config.
 
-### Scripts for generating ACL configuration on SONIC
+#### Scripts for generating ACL configuration on SONIC
 
 There will be acl_test_table.j2 and acl_test_rules.j2 scripts which will...
 j2 files will be invoked by Ansible playbook which will setup and start ACL PTF test.
 
-### Ansible scripts to setup and run ACL test
+#### Ansible scripts to setup and run ACL test
 
-#### acl_testbed.yml
+##### acl_testbed.yml
 
 acl_testbed.yml will:
  
@@ -52,7 +58,7 @@ ACL test consists of a number of subtests, and each of them will include the fol
 
 ACL subtests will be implemented in the PTF (acl_testbed_test.py). Every subtest wibb be implemented in a separate class.
 
-### Setup of DUT switch
+#### Setup of DUT switch
 Setup of SONIC DUT will be done by Ansible script. During setup Ansible will copy json file containing configuration for ACL to the swss container on the DUT. swssconfig utility will be used to push configuration to the SONiC DB. Data will be consumed by orchagent.
 
 JSON Sample:
@@ -88,8 +94,7 @@ Tables and rules configuration will reside in two different jsons and table conf
 
 A separate scenario in the ansible sonic_test playbook will push these files to the DUT during testbed setup.
 
-#### J2 templates 
-##### acl_test_table.j2
+##### J2 templates 
 acl_test_table.j2 will configure single table bound to all switch ports.
 
         [
@@ -103,7 +108,7 @@ acl_test_table.j2 will configure single table bound to all switch ports.
             }
         ]
 
-##### acl_test_rules.j2
+acl_test_rules.j2 will contain ACL rules needed for the test
 
 ACL Rules:
 
