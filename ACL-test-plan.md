@@ -34,21 +34,21 @@ Manual ACL configuration can be done using swssconfig utility in swss container.
 
 ##Test structure 
 ###Setup configuration
-ACL configuration should be created on the DUT before running the test. Configuration could be deployed using ansible sonic test playbook with the tag acltb_config.
+ACL configuration should be created on the DUT before running the test. Configuration could be deployed using ansible sonic test playbook with the tag acltb_configure.
 
 #### Scripts for generating ACL configuration on SONIC
 
-There will be acl_test_table.j2 and acl_test_rules.j2 scripts which will...
-j2 files will be invoked by Ansible playbook which will setup and start ACL PTF test.
+There will be two j2 template files for the ACL test configuration: acl_test_table.j2 and acl_test_rules.j2. They will be used by Ansible playbook to generate json files and apply them on the switch.
 
 #### Ansible scripts to setup and run ACL test
 
 ##### acl_testbed.yml
 
-acl_testbed.yml will:
+acl_testbed.yml when run with ***different tags*** will
  
-- Generate acl json files out of the corresponding j2 files. And apply ACL configuration on the switch. (tag: acltb_config)
-- Run ACL test or ACL+LAG test (tag: acltb_test)
+Tag ***acltb_configure*** will generate acl json files for the ACL test out of the corresponding j2 files and apply them on the switch.  
+Tag ***acltb_test*** will run ACL test (or ACL+LAG) test.  
+Tag ***acltb_cleanup*** will clear the test ACL configuration from the switch.  
 
 ACL test consists of a number of subtests, and each of them will include the following steps:
 
@@ -92,9 +92,7 @@ rule.json
 **NOTE**
 Tables and rules configuration will reside in two different jsons and table configuration will be applied before rules to ensure correct objects creation order in SAI.
 
-A separate scenario in the ansible sonic_test playbook will push these files to the DUT during testbed setup.
-
-##### J2 templates 
+##### J2 templates
 acl_test_table.j2 will configure single table bound to all switch ports.
 
         [
@@ -112,14 +110,14 @@ acl_test_rules.j2 will contain ACL rules needed for the test
 
 ACL Rules:
 
-**Rule#1:** match src ip, action: drop  
-**Rule#2:** match dst ip, action: drop  
+**Rule#1:** match src ip, action: drop (+1 for IPv6)  
+**Rule#2:** match dst ip, action: drop (+1 for IPv6)  
 **Rule#3:** match l4_src_port, action: drop  
 **Rule#4:** match l4_dst_port, action: drop  
 **Rule#5:** match ether type, action: drop  
 **Rule#6:** match ip protocol, action: drop  
 **Rule#7:** match tcp flags, action: drop  
-**Rule#8:** match ip type, action: drop  
+**Rule#8:** match ip type, action: drop (+1 for IPv6)  
 **Rule#9:** match source ports range, action: drop  
 **Rule#10:** match destination ports range, action: drop  
 **Rules#11-12:** check priority: match some src ip, action: drop + match the same ip (higher prio), action: forward  
@@ -130,7 +128,7 @@ ACL Rules:
 
 ### Input files for PTF test
 
-PTF test will generate traffic between ports and make sure it passes according to the configured ACL rules. Ports connection information will be taken from route_info.txt
+PTF test will generate traffic between ports and make sure it passes according to the configured ACL rules. Depending on the testbed topology and the existing configuration (e.g. ECMP, LAGS, etc) packets may arrive to different ports. Therefore ports connection information will be generated from the minigraph and supplied to the PTF script.
 
 ### Traffic validation in PTF
 Depending on the test PTF test will verify the packet arrived or dropped.
@@ -289,3 +287,7 @@ Verify rules priority works.
 - ACL+LAG test configuration and testcases (separate ansible tag)
 
 ## Open Questions
+- Scalability testing  
+  Add another 1K rules to check ACL engine capability/performance?
+- Persisting ACL config  
+  Is there any ACL configuration which is desired to be persistent on the testbed DUT?
