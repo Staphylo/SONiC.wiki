@@ -110,16 +110,17 @@ acl_test_rules.j2 will contain ACL rules needed for the test
 
 ACL Rules:
 
-**Rule#1:** match src ip, action: drop (+1 for IPv6)  
-**Rule#2:** match dst ip, action: drop (+1 for IPv6)  
+**RulesN..N+1000-<existing>:** Any rules, action: forward (placeholder)  
+**Rule#1:** match src ip, action: drop  
+**Rule#2:** match dst ip, action: drop  
 **Rule#3:** match l4_src_port, action: drop  
 **Rule#4:** match l4_dst_port, action: drop  
 **Rule#5:** match ether type, action: drop  
 **Rule#6:** match ip protocol, action: drop  
 **Rule#7:** match tcp flags, action: drop  
-**Rule#8:** match ip type, action: drop (+1 for IPv6)  
-**Rule#9:** match source ports range, action: drop  
-**Rule#10:** match destination ports range, action: drop  
+**Rule#8:** match ip type, action: drop  
+**Rules#9.1-9.8:** match source ports range, action: drop (8 rules with different port ranges)  
+**Rule#10.1-10.8:** match destination ports range, action: drop (8 rules with different port ranges)  
 **Rules#11-12:** check priority: match some src ip, action: drop + match the same ip (higher prio), action: forward  
 
 /if needed additionally match src ip/
@@ -136,6 +137,18 @@ Depending on the test PTF test will verify the packet arrived or dropped.
 ##Test cases
 
 Each test case will be additionally validated by the loganalizer and counters reading utility.
+
+### Test case \#0 - Resources consuming test
+
+#### Test objective
+
+Verify whether ACL engine resources are being freed on rule/range/counter/table delete.
+
+#### Test steps
+
+- Clear ACL configuration.
+- Reapply ACL configuration.
+- Verify there are no errors in the log
 
 ### Test case \#1 - Verify source IP match
 
@@ -277,6 +290,7 @@ Verify rules priority works.
 - When packet reaches SONIC DUT, it will not be dropped by the rule #11 because rule #12 with the same matching criteria allows packet to pass.
 - PTF docker virefies packet arrived.
 - Counter for the rule #12 should increment
+
 
 ### Other possible tests
 - match combinations
