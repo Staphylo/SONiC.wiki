@@ -100,7 +100,7 @@ acl_test_table.j2 will configure single table bound to all switch ports.
                 "ACL_TABLE:ACL_Testbed_Test_Table": {
                     "policy_desc" : "Thistable_contains_rules_needed_for_the_testbed_regression_tests",
                     "type" : "L3",
-                    "ports":"{% for ifname, v in minigraph_neighbors.iteritems() %}{{"%s" % alias_reverse_map[ifname]}},{% endfor %}",
+                    "ports" : "{% list_of_ingress_ports %}",
                 },
                 "OP": "SET"
             }
@@ -291,6 +291,16 @@ Verify rules priority works.
 - PTF docker virefies packet arrived.
 - Counter for the rule #12 should increment
 
+### Test case \#12 - False rule triggering check
+
+#### Test objective
+
+Verify rules are not triggered by mistake.  
+This test should be executed the last.
+
+#### Test steps
+
+- Verify all rules counters value is equal to number of packets used for each rule in all tests.
 
 ### Other possible tests
 - match combinations
@@ -301,7 +311,3 @@ Verify rules priority works.
 - ACL+LAG test configuration and testcases (separate ansible tag)
 
 ## Open Questions
-- Scalability testing  
-  Add another 1K rules to check ACL engine capability/performance?
-- Persisting ACL config  
-  Is there any ACL configuration which is desired to be persistent on the testbed DUT?
