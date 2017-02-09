@@ -138,6 +138,25 @@ Depending on the test PTF test will verify the packet arrived or dropped.
 
 Each test case will be additionally validated by the loganalizer and counters reading utility.
 
+### General structure of the packet used for tests
+<pre>
+###[ Ethernet ]###  
+  dst = [auto]
+  src = [auto]
+  type = 0x800
+###[ IP ]###
+    version = 4  
+    ttl = <auto>  
+    proto = tcp  
+    chksum = None  
+    src = 10.0.0.1  
+    dst = [get_from_route_info]
+###[ TCP ]###  
+    sport = 4660 (0x1234)  
+    dport = http (80)  
+    flags = S  
+</pre>
+
 ### Test case \#0 - Resources consuming test
 
 #### Test objective
@@ -156,6 +175,19 @@ Verify whether ACL engine resources are being freed on rule/range/counter/table 
 
 Verify match source IP address works.
 
+#### Packet
+<pre>
+...
+###[ IP ]###
+    version = 4  
+    ttl = <auto>  
+    proto = tcp  
+    chksum = None  
+    <b>src = 10.0.0.2</b>
+    dst = [get_from_route_info]
+...
+</pre>
+
 #### Test steps
 
 - PTF host will send packet specifying particular source IP address in the packet.
@@ -168,6 +200,19 @@ Verify match source IP address works.
 #### Test objective
 
 Verify match destination IP address works.
+
+#### Packet
+<pre>
+...
+###[ IP ]###
+    version = 4  
+    ttl = <auto>  
+    proto = tcp  
+    chksum = None  
+    src = 10.0.0.2
+    <b>dst = [get_from_route_info]</b>
+...
+</pre>
 
 #### Test steps
 
@@ -288,7 +333,7 @@ Verify rules priority works.
 
 - PTF host will send TCP packet with the specific source ip in the packet.
 - When packet reaches SONIC DUT, it will not be dropped by the rule #11 because rule #12 with the same matching criteria allows packet to pass.
-- PTF docker virefies packet arrived.
+- PTF docker verefies packet arrived.
 - Counter for the rule #12 should increment
 
 ### Test case \#12 - False rule triggering check
