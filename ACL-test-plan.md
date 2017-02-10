@@ -38,7 +38,7 @@ ACL configuration should be created on the DUT before running the test. Configur
 
 #### Scripts for generating ACL configuration on SONIC
 
-There will be two j2 template files for the ACL test configuration: acl_test_table.j2 and acl_test_rules.j2. They will be used by Ansible playbook to generate json files and apply them on the switch.
+There will be two j2 template files for the ACL test configuration: acltb_test_table.j2 and acltb_test_rules.j2. They will be used by Ansible playbook to generate json files and apply them on the switch.
 
 #### Ansible scripts to setup and run ACL test
 
@@ -93,7 +93,7 @@ rule.json
 Tables and rules configuration will reside in two different jsons and table configuration will be applied before rules to ensure correct objects creation order in SAI.
 
 ##### J2 templates
-acl_test_table.j2 will configure single table bound to all switch ports.
+acltb_test_table.j2 will configure single table bound to all switch ports.
 
         [
             {
@@ -106,7 +106,7 @@ acl_test_table.j2 will configure single table bound to all switch ports.
             }
         ]
 
-acl_test_rules.j2 will contain ACL rules needed for the test
+acltb_test_rules.j2 will contain ACL rules needed for the test
 
 ACL Rules:
 
@@ -119,8 +119,8 @@ ACL Rules:
 **Rule#6:** match ip protocol 0x7E, action: drop  
 **Rule#7:** match tcp flags 0xFF/RST, action: drop  
 **Rule#8:** match ip type TBD, action: drop  
-**Rules#9.1-9.8:** match source ports range [0x1236..0x1240], action: drop (8 rules with different port ranges)  
-**Rule#10.1-10.8:** match destination ports range [0x1236..0x1240], action: drop (8 rules with different port ranges)  
+**Rules#9.1-9.8:** match source ports range [[0x1240..0x1249], [0x1250..0x1259]...], action: drop (8 rules with different port ranges)  
+**Rule#10.1-10.8:** match destination ports range [[0x1240..0x1249], [0x1250..0x1259]...], action: drop (8 rules with different port ranges)  
 **Rules#11-12:** check priority: match some src ip 10.0.0.3, action: drop + match src ip 10.0.0.3 (higher prio), action: forward  
 
 /if needed additionally match src ip/
