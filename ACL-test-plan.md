@@ -111,17 +111,17 @@ acl_test_rules.j2 will contain ACL rules needed for the test
 ACL Rules:
 
 **RulesN..N+1000-<existing>:** Any rules, action: forward (placeholder)  
-**Rule#1:** match src ip, action: drop  
-**Rule#2:** match dst ip, action: drop  
-**Rule#3:** match l4_src_port, action: drop  
-**Rule#4:** match l4_dst_port, action: drop  
-**Rule#5:** match ether type, action: drop  
-**Rule#6:** match ip protocol, action: drop  
-**Rule#7:** match tcp flags, action: drop  
-**Rule#8:** match ip type, action: drop  
-**Rules#9.1-9.8:** match source ports range, action: drop (8 rules with different port ranges)  
-**Rule#10.1-10.8:** match destination ports range, action: drop (8 rules with different port ranges)  
-**Rules#11-12:** check priority: match some src ip, action: drop + match the same ip (higher prio), action: forward  
+**Rule#1:** match src ip 10.0.0.2, action: drop  
+**Rule#2:** match dst ip TBD, action: drop  
+**Rule#3:** match l4_src_port 0x1235, action: drop  
+**Rule#4:** match l4_dst_port 0x1235, action: drop  
+**Rule#5:** match ether type 0x1234, action: drop  
+**Rule#6:** match ip protocol 0x7E, action: drop  
+**Rule#7:** match tcp flags 0xFF/RST, action: drop  
+**Rule#8:** match ip type TBD, action: drop  
+**Rules#9.1-9.8:** match source ports range [0x1236..0x1240], action: drop (8 rules with different port ranges)  
+**Rule#10.1-10.8:** match destination ports range [0x1236..0x1240], action: drop (8 rules with different port ranges)  
+**Rules#11-12:** check priority: match some src ip 10.0.0.3, action: drop + match src ip 10.0.0.3 (higher prio), action: forward  
 
 /if needed additionally match src ip/
 
@@ -138,9 +138,10 @@ Depending on the test PTF test will verify the packet arrived or dropped.
 
 Each test case will be additionally validated by the loganalizer and counters reading utility.
 
-### General structure of the packet used for tests
+### Generic packet
+Packet with the values below should not trigger any "drop" rule.
 <pre>
-###[ Ethernet ]###  
+###[ Ethernet ]###
   dst = [auto]
   src = [auto]
   type = 0x800
@@ -175,7 +176,7 @@ Verify whether ACL engine resources are being freed on rule/range/counter/table 
 
 Verify match source IP address works.
 
-#### Packet
+#### Packet to trigger the rule #1
 <pre>
 ...
 ###[ IP ]###
@@ -201,7 +202,7 @@ Verify match source IP address works.
 
 Verify match destination IP address works.
 
-#### Packet
+#### Packet to trigger the rule #2
 <pre>
 ...
 ###[ IP ]###
@@ -209,7 +210,7 @@ Verify match destination IP address works.
     ttl = <auto>  
     proto = tcp  
     chksum = None  
-    src = 10.0.0.2
+    src = 10.0.0.1
     <b>dst = [get_from_route_info]</b>
 ...
 </pre>
@@ -227,6 +228,16 @@ Verify match destination IP address works.
 
 Verify match L4 source port works.
 
+#### Packet to trigger the rule #3
+<pre>
+...
+###[ TCP ]###  
+    <b>sport = 4661 (0x1235)</b>
+    dport = 80
+    flags = S
+...
+</pre>
+
 #### Test steps
 
 - PTF host will send packet with the specific L4 source port in the packet.
@@ -239,6 +250,16 @@ Verify match L4 source port works.
 
 Verify match L4 source port works.
 
+#### Packet to trigger the rule #4
+<pre>
+...
+###[ TCP ]###  
+    sport = 4660 (0x1234)
+    <b>dport = 4661 (0x1235)</b>
+    flags = S
+...
+</pre>
+
 #### Test steps
 
 - PTF host will send packet with the specific L4 destination port in the packet.
@@ -250,6 +271,15 @@ Verify match L4 source port works.
 #### Test objective
 
 Verify match packet ether type works.
+
+#### Packet to trigger the rule #5
+<pre>
+###[ Ethernet ]###
+  dst = [auto]
+  src = [auto]
+  <b>type = 0x1234</b>
+...
+</pre>
 
 #### Test steps
 
@@ -265,6 +295,18 @@ Verify match packet ether type works.
 
 Verify match ip protocol works.
 
+#### Packet to trigger the rule #6
+<pre>
+...
+###[ IP ]###
+    version = 4  
+    ttl = <auto>  
+    <b>proto = 0x7E</b>
+    chksum = None  
+    src = 10.0.0.1  
+    dst = [get_from_route_info]
+</pre>
+...
 #### Test steps
 
 - PTF host will send packet with the specific ip protocol field in the packet.
@@ -279,6 +321,15 @@ Verify match ip protocol works.
 
 Verify match TCP flags works.
 
+#### Packet to trigger the rule #7
+<pre>
+...
+###[ TCP ]###  
+    sport = 4660 (0x1234)
+    dport = 80
+    <b>flags = RS</b>
+...
+</pre>
 #### Test steps
 
 - PTF host will send TCP packet with the specific flags in the packet.
@@ -305,6 +356,15 @@ Verify match ip protocol works.
 
 Verify match source port range works.
 
+#### Packet to trigger the rule #9
+<pre>
+...
+###[ TCP ]###  
+    <b>sport = 0x1236..0x1240</b>
+    dport = 80
+    flags = S
+...
+</pre>
 #### Test steps
 
 - PTF host will send TCP packet with the specific source port in the packet.
@@ -317,6 +377,15 @@ Verify match source port range works.
 
 Verify match destination port range works.
 
+#### Packet to trigger the rule #9
+<pre>
+...
+###[ TCP ]###  
+    sport = 0x1234
+    <b>dport = 0x1236..0x1240</b>
+    flags = S
+...
+</pre>
 #### Test steps
 
 - PTF host will send TCP packet with the specific destination port in the packet.
@@ -345,12 +414,11 @@ This test should be executed the last.
 
 #### Test steps
 
+- Send several "Generic packets"
 - Verify all rules counters value is equal to number of packets used for each rule in all tests.
 
 ### Other possible tests
 - match combinations
-- ?
-
 
 ## TODO
 - ACL+LAG test configuration and testcases (separate ansible tag)
