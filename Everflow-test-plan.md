@@ -34,3 +34,24 @@ Manual Everflow configuration can be done using swssconfig utility in swss conta
 ##Test structure 
 ###Setup configuration
 Everflow configuration should be created on the DUT before running the test. Configuration could be deployed using ansible sonic test playbook with the tag **TODO specify tag here**.
+
+#### Scripts for generating ACL configuration on SONIC
+
+There will be three j2 template files for the Everflow test configuration: everflow_tb_test_session.j2, everflow_tb_test_acl_table.j2 and everflow_tb_test_acl_rue.j2. They will be used by Ansible playbook to generate json files and apply them on the switch.
+
+#### Ansible scripts to setup and run Everflow test
+
+##### everflow_testbed.yml
+
+everflow_testbed.yml when run with tag "everflow_tb" will to the following:
+1. Generate JSON files and apply them on the switch.
+2. Run test.
+3. Clean up all configuration and temporary configuration on the DUT.
+
+Everflow test consists of a number of subtests, and each of them will include the following steps:
+
+1. Run lognanalyzer 'init' phase
+2. Run ACL Sub Test
+3. Run loganalyzer 'analyze' phase
+
+Everflow subtests will be implemented in the PTF (everflow_testbed_test.py). Every subtest will be implemented in a separate class.
