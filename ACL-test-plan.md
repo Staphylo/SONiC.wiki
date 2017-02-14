@@ -115,7 +115,7 @@ ACL Rules:
 **Rule#2:** match dst ip TBD, action: drop  
 **Rule#3:** match l4_src_port 0x1235, action: drop  
 **Rule#4:** match l4_dst_port 0x1235, action: drop  
-**Rule#5:** match ether type 0x1234, action: drop  
+**Rule#5:** match ether type 0x1234, action: forward  
 **Rule#6:** match ip protocol 0x7E, action: drop  
 **Rule#7:** match tcp flags 0xFF/RST, action: drop  
 **Rule#8:** match ip type TBD, action: drop  
@@ -284,7 +284,7 @@ Verify match packet ether type works.
 #### Test steps
 
 - PTF host will send packet with the specific ether type in the packet.
-- When packet reaches SONIC DUT, it should be dropped by the rule #5. PTF docker should not receive this packet.
+- When packet reaches SONIC DUT, it should be dropped because non-IP ethertype. But will be forwarded by the rule #5. PTF docker should receive this packet.
 - Counter for the rule #5 should increment
 
 ***NOTE*** Ether type used in this test should be "exotic" enough to exclude possible interference with the other tests traffic.
