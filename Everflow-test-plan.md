@@ -3,7 +3,7 @@
     - [Related **DUT** CLI commands](#related-dut-cli-commands)
 - [Setup configuration](#setup-configuration)
     - [Scripts for generating configuration on SONIC](#Scripts-for-generating-configuration-on-SONIC)
-    - [Ansible scripts to setup and run ACL test](#Ansible scripts to setup and run test)
+    - [Ansible scripts to setup and run test](#Ansible scripts to setup and run test)
         - [everflow_testbed.yml](#everflow-testbed-yml)
     - [Setup of DUT switch](#Setup-of-DUT-switch)
         - [J2 templates](#j2-templates)
