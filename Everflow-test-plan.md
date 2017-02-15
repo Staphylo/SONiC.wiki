@@ -178,9 +178,13 @@ PTF test will generate traffic between ports and make sure it mirrored according
 Depending on the test PTF test will verify the packet arrived or dropped.
 
 ##Test cases
+
 Each test case will be additionally validated by the loganalizer and counters reading utility.
+
 Each test case will add dynamic Everflow ACL rules at the beginning and remove them at the end.
+
 Each test case will run traffic for persistent and dynamic Everflow ACL rules.
+
 Each test case will analyze Everflow packet header and payload (if mirrored packet is equal to original).
 
 ### Test case \#0 - Unresolved route
@@ -205,7 +209,7 @@ Verify that session with resolved route has active state.
 - Create route that matches session destination IP with unresolved next hop.
 - Resolve route next hop.
 - Verify that session state in APP DB changed to active.
-- Send packets that matches each persistent Everflow rule.
+- Send packets that matches each Everflow ACL rule.
 - Verify that packet mirrored to appropriate port.
 - Analyze mirrored packet header.
 - Verify that mirrored packet payload is equal to sent packet.
@@ -221,16 +225,16 @@ Verify that session destination port and MAC address are changed after best matc
 - Create route that matches session destination IP with unresolved next hop.
 - Resolve route next hop.
 - Verify that session state in APP DB changed to active.
-- Send packets that matches each persistent Everflow rule.
+- Send packets that matches each Everflow ACL rule.
 - Verify that packets mirrored to appropriate port.
 - Analyze mirrored packet header.
 - Verify that mirrored packet payload is equal to sent packet.
 - Create best match route that matches session destination IP with unresolved next hop.
-- Send packets that matches each persistent Everflow rule.
+- Send packets that matches each Everflow ACL rule.
 - Verify that packets are mirrored to the same port.
 - Resolve best match route next hop (neighbor should be on different port).
 - Verify that session state in APP DB is active.
-- Send packets that matches each persistent Everflow rule.
+- Send packets that matches each Everflow ACL rule.
 - Verify that packets are mirrored and destination port changed accordingly.
 
 ### Test case \#3 - Remove longer prefix route.
@@ -244,15 +248,16 @@ Verify that session destination port and MAC address are changed after best matc
 - Create route that matches session destination IP with unresolved next hop.
 - Resolve route next hop.
 - Verify that session state in APP DB changed to active.
-- Send packets that matches each persistent Everflow rule.
+- Send packets that matches each Everflow ACL rule.
 - Verify that packets mirrored to appropriate port.
 - Analyze mirrored packet header.
 - Verify that mirrored packet payload is equal to sent packet.
 - Create best match route that matches session destination IP with unresolved next hop.
 - Resolve best match route next hop (neighbor should be on different port).
-- Send packets that matches each persistent Everflow rule.
+- Send packets that matches each Everflow ACL rule.
 - Verify that packets are mirrored and destination port changed accordingly.
 - Remove best match route.
+- Send packets that matches each Everflow ACL rule.
 - Verify that packets are mirrored and destination port changed accordingly.
 
 ### Test case \#4 - Change neighbor MAC address.
@@ -266,12 +271,12 @@ Verify that session destination MAC address is changed after neighbor MAC addres
 - Create route that matches session destination IP with unresolved next hop.
 - Resolve route next hop.
 - Verify that session state in APP DB changed to active.
-- Send packets that matches each persistent Everflow rule.
+- Send packets that matches each Everflow ACL rule.
 - Verify that packets mirrored to appropriate port.
 - Analyze mirrored packet header.
 - Verify that mirrored packet payload is equal to sent packet.
 - Change neighbor MAC address.
-- Send packets that matches each Everflow rule.
+- Send packets that matches each Everflow ACL rule.
 - Verify that DST MAC address in mirrored packet header is changed accordingly.
 
 ### Test case \#5 - Unresolved ECMP route.
@@ -296,10 +301,10 @@ Verify that session with resolved ECMP route has active state.
 - Create ECMP route that matches session destination IP with two unresolved next hops.
 - Resolve route next hops.
 - Verify that session state in APP DB is changed to active.
-- Send packets that matches each persistent Everflow rule.
+- Send packets that matches each Everflow ACL rule.
 - Verify that packets mirrored to appropriate port.
-- Analyze mirrored packet header.
-- Verify that mirrored packet payload is equal to sent packet.
+- Analyze mirrored packets header.
+- Verify that mirrored packets payload is equal to sent packet.
 
 ### Test case \#7 - ECMP route change (add next hop).
 
@@ -312,7 +317,7 @@ Verify that insertion of additional next hop to ECMP group doesn't affects sessi
 - Create ECMP route that matches session destination IP with two unresolved next hops.
 - Resolve route next hops.
 - Verify that session state in APP DB is changed to active.
-- Send packets that matches each Everflow rule.
+- Send packets that matches each Everflow ACL rule.
 - Verify that packets mirrored to appropriate port.
 - Analyze mirrored packet header.
 - Verify that mirrored packet payload is equal to sent packet.
@@ -335,7 +340,7 @@ Verify that removal of next hop that is not used by session doesn't cause DST po
 - Send packets that matches each Everflow rule.
 - Verify that packets mirrored to appropriate port.
 - Analyze mirrored packet header.
-- Verify that mirrored packet payload is equal to sent packet.
+- Verify that mirrored packets payload is equal to sent packets.
 - Remove next hop that is not used by session.
 - Send packets that matches each Everflow rule.
 - Verify that packets are mirrored to the same port.
@@ -352,14 +357,12 @@ Verify that after removal of next hop that was used by session from ECMP route s
 - Create ECMP route that matches session destination IP with two unresolved next hops.
 - Resolve route next hops.
 - Verify that session state in APP DB is changed to active.
-- Send packets that matches each Everflow rule.
+- Send packets that matches each Everflow ACL rule.
 - Verify that packets mirrored to appropriate port.
 - Analyze mirrored packet header.
-- Verify that mirrored packet payload is equal to sent packet.
+- Verify that mirrored packets payload is equal to sent packets.
 - Remove next hop that is used by session.
-- Verify that packets are mirrored to the same port.
-- Verify that mirrored packets have the same DST MAC.
-- Send packets that matches each Everflow rule.
+- Send packets that matches each Everflow ACL rule.
 - Verify that packets are mirrored and destination port changed accordingly.
 
 ### Other possible tests
