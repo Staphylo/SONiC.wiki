@@ -5,7 +5,7 @@
     - [Related **DUT** CLI commands](#related-dut-cli-commands)
 - [Setup configuration](#setup-configuration)
     - [Scripts for generating configuration on SONIC](#Scripts-for-generating-configuration-on-SONIC)
-    - [Ansible scripts to setup and run test](#Ansible scripts to setup and run test)
+    - [Ansible scripts to setup and run test](#Ansible-scripts-to-setup-and-run-test)
         - [everflow_testbed.yml](#everflow-testbed-yml)
     - [Setup of DUT switch](#Setup-of-DUT-switch)
         - [J2 templates](#j2-templates)
@@ -33,13 +33,13 @@ Manual Everflow configuration can be done using swssconfig utility in swss conta
 
 ##Test structure 
 ###Setup configuration
-Everflow configuration should be created on the DUT before running the test. Configuration could be deployed using ansible sonic test playbook with the tag **TODO specify tag here**.
+Everflow configuration should be created on the DUT before running the test. Configuration could be deployed using ansible sonic test playbook with the tag **everflow_tb**.
 
-#### Scripts for generating ACL configuration on SONIC
+#### Scripts for generating configuration on SONIC
 
 There will be three j2 template files for the Everflow test configuration: everflow_tb_test_session.j2, everflow_tb_test_acl_table.j2 and everflow_tb_test_acl_rue.j2. They will be used by Ansible playbook to generate json files and apply them on the switch.
 
-#### Ansible scripts to setup and run Everflow test
+#### Ansible scripts to setup and run test
 
 ##### everflow_testbed.yml
 
@@ -55,3 +55,116 @@ Everflow test consists of a number of subtests, and each of them will include th
 3. Run loganalyzer 'analyze' phase
 
 Everflow subtests will be implemented in the PTF (everflow_testbed_test.py). Every subtest will be implemented in a separate class.
+
+#### Setup of DUT switch
+Setup of SONIC DUT will be done by Ansible script. During setup Ansible will copy JSON file containing configuration for Everflow to the swss container on the DUT. swssconfig utility will be used to push configuration to the SONiC DB. Data will be consumed by orchagent.
+
+JSON Sample:
+
+everflow_session.json
+```
+[
+    {
+        "MIRROR_SESSION_TABLE:session_1": {
+            "src_ip": "1.1.1.1",
+            "dst_ip": "2.2.2.2",
+            "gre_type": "0x6558",
+            "dscp": "8",
+            "ttl": "64",
+            "queue": "0"
+        },
+        "OP": "SET"
+    }
+]
+```
+
+everfow_acl_table.json
+```
+[
+    {
+        "ACL_TABLE:acl_table_mirror": {
+            "policy_desc" : "Everflow_ACL_table",
+            "type" : "MIRROR",
+            "ports" : "Ethernet0, Ethernet4, Ethernet8, Ethernet12, Ethernet16, Ethernet20, Ethernet24, Ethernet28, Ethernet32, Ethernet36, Ethernet40, Ethernet44, Ethernet48, Ethernet52, Ethernet56, Ethernet60, Ethernet64, Ethernet68, Ethernet72, Ethernet76, Ethernet80, Ethernet84, Ethernet88, Ethernet92, Ethernet96, Ethernet100, Ethernet104, Ethernet108, Ethernet112, Ethernet116, Ethernet120, Ethernet124, Ethernet128"
+        },
+        "OP": "SET"
+    }
+]
+```
+everflow_acl_rule_persistent.json
+```
+[
+    {
+        "ACL_RULE_TABLE:acl_table_mirror:Rule01": {
+            "policy_desc" : "Mirror_packet_with_tcp_flag_fin",
+            "priority" : "50",
+            "tcp_flags" : "0x01/0xff",
+            "mirror_action" : "session_1"
+        },
+        "OP": "SET"
+    },
+    {
+        "ACL_RULE_TABLE:acl_table_mirror:Rule02": {
+            "policy_desc" : "Mirror_packet_with_tcp_flag_syn_and_dscp",
+            "priority" : "50",
+            "tcp_flags" : "0x02/0xff",
+			"dscp" : "1"
+            "mirror_action" : "session_1"
+        },
+        "OP": "SET"
+    },
+    {
+        "ACL_RULE_TABLE:acl_table_mirror:Rule03": {
+            "policy_desc" : "Mirror_packet_with_tcp_flag_rst",
+            "priority" : "50",
+            "tcp_flags" : "0x04/0xff",
+            "mirror_action" : "session_1"
+        },
+        "OP": "SET"
+    },
+    {
+        "ACL_RULE_TABLE:acl_table_mirror:Rule04": {
+            "policy_desc" : "Mirror_packet_with_specific_tcp_port",
+            "priority" : "50",
+			"ip_protocol" : "0x06",
+            "l4_src_port" : "1101",
+            "mirror_action" : "session_1"
+        },
+        "OP": "SET"
+    },
+
+]
+```
+everflow_acl_rule_dynamic.json
+```
+[
+    {
+        "ACL_RULE_TABLE:acl_table_mirror:RuleDynamic01": {
+            "policy_desc" : "Mirror_packet_with_specific_src_ip",
+            "priority" : "50",
+            "src_ip" : "10.0.0.0/32",
+            "mirror_action" : "session_1"
+        },
+        "OP": "SET"
+    },
+	{
+        "ACL_RULE_TABLE:acl_table_mirror:RuleDynamic02": {
+            "policy_desc" : "Mirror_packet_with_specific_dst_ip",
+            "priority" : "50",
+            "dst_ip" : "10.0.0.5/32",
+            "mirror_action" : "session_1"
+        },
+        "OP": "SET"
+    },
+	{
+        "ACL_RULE_TABLE:acl_table_mirror:RuleDynamic03": {
+            "policy_desc" : "Mirror_packet_with_specific_src_and_dst_ip",
+            "priority" : "50",
+            "src_ip" : "10.0.0.0/32",
+			"dst_ip" : "10.0.0.5/32",
+            "mirror_action" : "session_1"
+        },
+        "OP": "SET"
+    }
+]
+```
