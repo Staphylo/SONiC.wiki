@@ -180,7 +180,7 @@ Depending on the test PTF test will verify the packet arrived or dropped.
 
 ##Test cases
 
-Each test case will be additionally validated by the loganalizer and counters reading utility.
+Each test case will be additionally validated by the loganalizer utility.
 
 Each test case will add dynamic Everflow ACL rules at the beginning and remove them at the end.
 
@@ -214,6 +214,7 @@ Verify that session with resolved route has active state.
 - Verify that packet mirrored to appropriate port.
 - Analyze mirrored packet header.
 - Verify that mirrored packet payload is equal to sent packet.
+- Verify that counters value of each Everflow ACL rule is correct.
 
 ### Test case \#2 - Longer prefix route with resolved next hop
 
