@@ -168,3 +168,19 @@ everflow_acl_rule_dynamic.json
     }
 ]
 ```
+##PTF Test
+
+### Input files for PTF test
+
+PTF test will generate traffic between ports and make sure it mirrored according to the configured Everflow session and ACL rules. Depending on the testbed topology and the existing configuration (e.g. ECMP, LAGS, etc) packets may arrive to different ports. Therefore ports connection information will be generated from the minigraph and supplied to the PTF script.
+
+### Traffic validation in PTF
+Depending on the test PTF test will verify the packet arrived or dropped.
+
+##Test cases
+Each test case will be additionally validated by the loganalizer and counters reading utility.
+
+### Test case \#0 - Resources consuming test
+#### Test objective
+#### Test steps
+
