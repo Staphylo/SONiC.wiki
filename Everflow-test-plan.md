@@ -179,8 +179,36 @@ Depending on the test PTF test will verify the packet arrived or dropped.
 
 ##Test cases
 Each test case will be additionally validated by the loganalizer and counters reading utility.
+Each test case will add dynamic Everflow ACL rules at the beginning and remove them at the end.
+Each test case will run traffic for persistent and dynamic Everflow ACL rules.
 
-### Test case \#0 - Resources consuming test
+### Test case \#0 - Unresolved route
 #### Test objective
 #### Test steps
-
+### Test case \#1 - Resolved route
+#### Test objective
+#### Test steps
+### Test case \#2 - Longer prefix route with resolved next hop
+#### Test objective
+#### Test steps
+### Test case \#3 - Remove longer prefix route.
+#### Test objective
+#### Test steps
+### Test case \#4 - Change neighbor MAC address.
+#### Test objective
+#### Test steps
+### Test case \#5 - Unresolved ECMP route.
+#### Test objective
+#### Test steps
+### Test case \#6 - Resolved ECMP route.
+#### Test objective
+#### Test steps
+### Test case \#7 - ECMP route change (add next hop).
+#### Test objective
+#### Test steps
+### Test case \#8 - ECMP route change (remove next hop not used by session)..
+#### Test objective
+#### Test steps
+### Test case \#9 - Resolved ECMP route.
+#### Test objective
+#### Test steps
