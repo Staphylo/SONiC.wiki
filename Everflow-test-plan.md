@@ -47,12 +47,12 @@ everflow_testbed.yml when run with tag "everflow_tb" will to the following:
 
 1. Generate JSON files and apply them on the switch.
 2. Run test.
-3. Clean up all configuration and temporary configuration on the DUT.
+3. Clean up dynamic configuration and temporary configuration on the DUT.
 
 Everflow test consists of a number of subtests, and each of them will include the following steps:
 
 1. Run lognanalyzer 'init' phase
-2. Run ACL Sub Test
+2. Run Everflow Sub Test
 3. Run loganalyzer 'analyze' phase
 
 Everflow subtests will be implemented in the PTF (everflow_testbed_test.py). Every subtest will be implemented in a separate class.
