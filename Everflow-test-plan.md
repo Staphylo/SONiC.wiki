@@ -181,16 +181,43 @@ Depending on the test PTF test will verify the packet arrived or dropped.
 Each test case will be additionally validated by the loganalizer and counters reading utility.
 Each test case will add dynamic Everflow ACL rules at the beginning and remove them at the end.
 Each test case will run traffic for persistent and dynamic Everflow ACL rules.
+Each test case will analyze Everflow packet header and payload (if mirrored packet is equal to original).
 
 ### Test case \#0 - Unresolved route
 #### Test objective
+Verify that session with unresolved has inactive state
 #### Test steps
+- Create route with unresolved next hop that matches session destination IP.
+- Verify that session state in APP DB is inactive.
 ### Test case \#1 - Resolved route
 #### Test objective
+Verify that session with resolved has active state.
 #### Test steps
+- Create route that matches session destination IP with unresolved next hop.
+- Resolve route next hop.
+- Verify that session state in APP DB changed to active.
+- Send packets that matches each persistent Everflow rule.
+- Verify that packet mirrored to appropriate port.
+- Analyze mirrored packet header.
+- Verify that mirrored packet payload is equal to sent packet.
 ### Test case \#2 - Longer prefix route with resolved next hop
 #### Test objective
+Verify that session destination port and MAC address are changed after best match route insertion.
 #### Test steps
+**NOTE:Should be run after test case \#1**
+- Create route that matches session destination IP with unresolved next hop.
+- Resolve route next hop.
+- Verify that session state in APP DB changed to active.
+- Send packets that matches each persistent Everflow rule.
+- Verify that packets mirrored to appropriate port.
+- Analyze mirrored packet header.
+- Verify that mirrored packet payload is equal to sent packet.
+- Create best match route that matches session destination IP with unresolved next hop.
+- Send packets that matches each persistent Everflow rule.
+- Verify that packets are mirrored to the same port.
+- Resolve best match route next hop (neighbor should be on different port).
+- Send packets that matches each persistent Everflow rule.
+- Verify that packets are mirrored and destination port changed accordingly.
 ### Test case \#3 - Remove longer prefix route.
 #### Test objective
 #### Test steps
