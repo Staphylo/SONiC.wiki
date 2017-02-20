@@ -188,17 +188,6 @@ Each test case will run traffic for persistent and dynamic Everflow ACL rules.
 
 Each test case will analyze Everflow packet header and payload (if mirrored packet is equal to original).
 
-### Test case \#0 - Unresolved route
-
-#### Test objective
-
-Verify that session with unresolved route has inactive state.
-
-#### Test steps
-
-- Create route with unresolved next hop that matches session destination IP.
-- Verify that session state in APP DB is inactive.
-
 ### Test case \#1 - Resolved route
 
 #### Test objective
@@ -281,18 +270,7 @@ Verify that session destination MAC address is changed after neighbor MAC addres
 - Send packets that matches each Everflow ACL rule.
 - Verify that DST MAC address in mirrored packet header is changed accordingly.
 
-### Test case \#5 - Unresolved ECMP route.
-
-#### Test objective
-
-Verify that session with unresolved has inactive state.
-
-#### Test steps
-
-- Create ECMP route with unresolved next hops that matches session destination IP.
-- Verify that session state in APP DB is inactive.
-
-### Test case \#6 - Resolved ECMP route.
+### Test case \#5 - Resolved ECMP route.
 
 #### Test objective
 
@@ -308,7 +286,7 @@ Verify that session with resolved ECMP route has active state.
 - Analyze mirrored packets header.
 - Verify that mirrored packets payload is equal to sent packet.
 
-### Test case \#7 - ECMP route change (add next hop).
+### Test case \#6 - ECMP route change (add next hop).
 
 #### Test objective
 
@@ -328,7 +306,7 @@ Verify that insertion of additional next hop to ECMP group doesn't affects sessi
 - Verify that packets are mirrored to the same port.
 - Verify that mirrored packets have the same DST MAC.
 
-### Test case \#8 - ECMP route change (remove next hop used by session).
+### Test case \#7 - ECMP route change (remove next hop used by session).
 
 #### Test objective
 
@@ -348,7 +326,7 @@ Verify that removal of next hop that is not used by session doesn't cause DST po
 - Verify that packets are mirrored to the same port.
 - Verify that mirrored packets have the same DST MAC.
 
-### Test case \#9 - ECMP route change (remove next hop not used by session).
+### Test case \#8 - ECMP route change (remove next hop not used by session).
 
 #### Test objective
 
