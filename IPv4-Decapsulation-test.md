@@ -143,11 +143,11 @@ The objective is to validate decapsulation ability with triple encapsulated pack
 
 #### Test configurations 
  - IP decap IPv4 that will be taken from loopback IP: **Decap IP** 
- - default route IPv4 that will be configured through the BGP session as ECMP routes.
+ - ECMP route IPv4 that will be configured through the BGP session as ECMP routes.
  - unicase IPv4 routes that will configure throught the BGP session as TOR routes. 
 
 ####Test description
-1. The test will randomize **host IP** that fall into the default route and for the TOR routes.
+1. The test will use **host IP** that is one of the routes preconfigured in the BGP session (ECMP and Unicast).
 2. From the PTF docker, craft  and sent through all the ports a triple encapsulated IP packets as follows:
 
  * `outer IP header [S:2.2.2.0,D:`**Decap IP**`]`
