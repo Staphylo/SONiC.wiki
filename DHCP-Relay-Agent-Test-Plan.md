@@ -31,7 +31,7 @@ DHCP servers should be defined in sonic-mgmt/ansible/group_vars/ as an attribute
 dhcp_servers: ["192.0.0.1", "192.0.0.2", "192.0.0.3", "192.0.0.4"]
 ```
 
-The number of DHCP servers you define is up to you and your testing requirements.
+The number of DHCP servers you define is up to you and your testing requirements. **However, the test is currently hardcoded to expect 48 DHCP servers. Until this limitation is remedied, you should define 48 DHCP server IPs.**
 
 # How to Run Test
 * ansible-playbook -i str --limit **\<switch-running-relay-agent\>** test.yml -e "ptf_host=**\<IP-address-of-PTF-container\>**" --tags=dhcp_relay --vault-password-file **\<path-to-vault-password-file\>** -vvvv
