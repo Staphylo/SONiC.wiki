@@ -19,4 +19,4 @@ This test is aimed at confirming some of the features in the isc-dhcp-relay impl
 
 
 # How To Run Test
-* ansible-playbook -i str --limit **<switch-running-relay-agent>** test.yml -e "ptf_host=**<IP-address-of-PTF-container>**" --tags=dhcp_relay --vault-password-file **<path-to-vault-password-file>** -vvvv
+* ansible-playbook -i str --limit **\<switch-running-relay-agent\>** test.yml -e "ptf_host=**\<IP-address-of-PTF-container\>**" --tags=dhcp_relay --vault-password-file **\<path-to-vault-password-file\>** -vvvv
