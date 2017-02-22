@@ -17,7 +17,7 @@ This test is aimed at confirming some of the features in the isc-dhcp-relay impl
 7. Create a DHCPACK packet and send it to the ToR via one of its uplinks. The DHCP relay should forward this packet to the "client" on its VLAN
 4. Listen for the DHCPACK on the "client's" interface to ensure it would be received
 
-# Related files
+# Related Files
 * sonic-mgmt/ansible/roles/test/files/ptftests/dhcp_relay_test.py
   * Main PTF testing script
 * sonic-mgmt/ansible/roles/test/tasks/dhcp_relay.yml
@@ -31,5 +31,5 @@ DHCP servers should be defined in sonic-mgmt/ansible/group_vars/ as an attribute
 dhcp_servers: ["192.0.0.1", "192.0.0.2", "192.0.0.3", "192.0.0.4"]
 ```
 
-# How To Run Test
+# How to Run Test
 * ansible-playbook -i str --limit **\<switch-running-relay-agent\>** test.yml -e "ptf_host=**\<IP-address-of-PTF-container\>**" --tags=dhcp_relay --vault-password-file **\<path-to-vault-password-file\>** -vvvv
