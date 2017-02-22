@@ -23,7 +23,7 @@ This test is aimed at confirming some of the features in the isc-dhcp-relay impl
 * **sonic-mgmt/ansible/roles/test/tasks/dhcp_relay.yml**
   * Ansible playbook for deploying/running test on switch
 * **sonic-mgmt/ansible/roles/sonic-common/templates/dhcp_relay.yml.j2**
-  * Jinja2 template used with sonic-mgmt/ansible/roles/test/tasks/dhcp_relay.yml to populate DHCP server IP addresses.
+  * Jinja2 template used to dynamically populate DHCP server IP addresses into sonic-mgmt/ansible/roles/test/tasks/dhcp_relay.yml.
 
 DHCP servers should be defined in sonic-mgmt/ansible/group_vars/ as an attribute of your test environment, similar to the following:
 ```
