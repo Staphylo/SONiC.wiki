@@ -18,11 +18,11 @@ This test is aimed at confirming some of the features in the isc-dhcp-relay impl
 4. Listen for the DHCPACK on the "client's" interface to ensure it would be received
 
 # Related Files
-* sonic-mgmt/ansible/roles/test/files/ptftests/dhcp_relay_test.py
+* **sonic-mgmt/ansible/roles/test/files/ptftests/dhcp_relay_test.py**
   * Main PTF testing script
-* sonic-mgmt/ansible/roles/test/tasks/dhcp_relay.yml
+* **sonic-mgmt/ansible/roles/test/tasks/dhcp_relay.yml**
   * Ansible playbook for deploying/running test on switch
-* sonic-mgmt/ansible/roles/sonic-common/templates/dhcp_relay.yml.j2
+* **sonic-mgmt/ansible/roles/sonic-common/templates/dhcp_relay.yml.j2**
   * Jinja2 template used with sonic-mgmt/ansible/roles/test/tasks/dhcp_relay.yml to populate DHCP server IP addresses.
 
 DHCP servers should be defined in sonic-mgmt/ansible/group_vars/ as an attribute of your test environment, similar to the following:
