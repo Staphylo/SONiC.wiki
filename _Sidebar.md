@@ -12,7 +12,6 @@
   * [[ How to Deploy SONiC ]]
 * Testing SONiC
   * [[ How to Test SONiC ]]
-  * [[ Test Plan Guidelines ]]
   * Test Plans
     * [[ ACL Test Plan ]]
     * [[ DHCP Relay Agent Test Plan ]]
