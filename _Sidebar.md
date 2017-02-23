@@ -24,6 +24,7 @@
   * [[ Reporting Issues ]]
 * Developing SONiC
   * [[ SONiC Developer's Guide ]]
+  * [[ Porting Guide ]]
 * Roadmap
   * [[ SONiC Roadmap Planning ]]
 * Guides/Tutorials
