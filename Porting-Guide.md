@@ -11,10 +11,10 @@ All files that contain configuration or diagnostic information that are specific
 device/
 |-- <vendor-name>/
 |   |-- <ONIE-platform-string>/
+|   |   |-- plugins/
+|   |   |   |-- eeprom.py
+|   |   |   |-- sfputil.py
 |   |   |-- <Hardware-SKU>/
-|   |   |   |-- bin/
-|   |   |   |   |-- eeprom.py
-|   |   |   |   |-- sfputil.py
 |   |   |   |-- port_config.ini
 |   |   |-- sensors.conf
 |   |   |-- ...
