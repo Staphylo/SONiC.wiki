@@ -17,10 +17,8 @@ Design document should contain the following
 
 # Design review
 Prior to design review session the design document should be available for community for being able to provide feedback.
-
-Design review should be scheduled and published. Till finalized it can be via mails.
-
-Design review should have feature owner and the relevant development team as well as arch owner.
-Design should start only after design document is approved.
+* Design review should be scheduled and published. Until finalized it can be via email.
+* Design review should have feature owner and the relevant development team as well as arch owner.
+* Design should start only after design document is approved.
 
 
