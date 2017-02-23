@@ -3,7 +3,7 @@
 ## Description
 This guide describes requirements and general guidelines to follow when porting SONiC to a new device.
 
-## Device-Specific Configuration Files
+## Device-Specific Files
 All files that contain configuration or diagnostic information that are specific to a particular platform or hardware SKU should reside in the [sonic-buildimage](https://github.com/Azure/sonic-buildimage) repository under the device/ subdirectory.
 
 ### Device-Specific File Directory Structure
