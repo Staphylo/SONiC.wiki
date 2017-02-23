@@ -27,7 +27,7 @@ device/
 * **sensors.conf**
   * Platform-specific file for configuring sensord (sensor information logging daemon)
 * **port_config.ini**
-  * Text file providing a platform/SKU-specific mapping between ports, lanes and SONiC port aliases
+  * Text file providing a SKU-specific mapping between ports, lanes and SONiC port aliases
 * **eeprom.py**
   * Python module providing a platform-specific class for retrieving information from the system EEPROM
 * **sfputil.py**
