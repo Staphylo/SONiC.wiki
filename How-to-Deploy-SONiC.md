@@ -39,7 +39,7 @@ $ chmod +x ./sonic-generic.bin
 $ ./sonic-generic.bin
 ```
 
-# Copy certificate to device
+# Copy Certificate to Device
 
 * Login to device:
 ```
