@@ -29,6 +29,6 @@ device/
 * **port_config.ini**
   * Text file providing a platform/SKU-specific mapping between ports, lanes and SONiC port aliases
 * **eeprom.py**
-  * Python module providing a platform/SKU-specific class for retrieving information from the system EEPROM
+  * Python module providing a platform-specific class for retrieving information from the system EEPROM
 * **sfputil.py**
-  * Python module providing a platform/SKU-specific class for retrieving SFP-related information
+  * Python module providing a platform-specific class for retrieving SFP-related information
