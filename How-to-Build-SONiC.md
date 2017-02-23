@@ -2,12 +2,12 @@
 * https://github.com/opencomputeproject/SAI/tree/v0.9.4
 
 # Prepare for Build
-* Clone sonic-build-tools repo from Github
+* Clone [sonic-build-tools](https://github.com/Azure/sonic-build-tools) repo from GitHub
 ```
 $ git clone https://github.com/Azure/sonic-build-tools
 ```
 
-* Clone sonic-buildimage repo from Github
+* Clone [sonic-buildimage](https://github.com/Azure/sonic-buildimage) repo from GitHub
 ```
 $ git clone https://github.com/Azure/sonic-buildimage
 $ git submodule init
