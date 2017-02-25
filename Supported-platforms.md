@@ -1,7 +1,6 @@
 Here is a list of platforms that support SONiC. It is an evolving list. We will keep updating the page. 
 
-| Switch   | Switch            | ASIC              | ASIC              |
-| Vendor   | SKU               | Vendor            | SKU               |
+| Switch Vendor  | Switch SKU  | ASIC Vendor       | ASIC SKU          |
 |----------|-------------------|-------------------|-------------------|
 | Arista   | 7050QX-32         | Broadcom          | Trident2          |
 | Arista   | 7050QX-32S        | Broadcom          | Trident2          |
