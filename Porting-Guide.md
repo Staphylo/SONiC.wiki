@@ -16,6 +16,7 @@ device/
 |   |   |   |-- sfputil.py
 |   |   |-- <Hardware-SKU>/
 |   |   |   |-- port_config.ini
+|   |   |   |-- sai.profile
 |   |   |-- sensors.conf
 |   |   |-- ...
 ```
@@ -28,6 +29,8 @@ device/
   * Platform-specific file for configuring sensord (sensor information logging daemon)
 * **port_config.ini**
   * Text file providing a SKU-specific mapping between ports, lanes and SONiC port aliases
+* **sai.profile**
+  * Profile for initializing SAI
 * **eeprom.py**
   * Python module providing a platform-specific class for retrieving information from the system EEPROM
 * **sfputil.py**
