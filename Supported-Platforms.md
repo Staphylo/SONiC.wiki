@@ -6,7 +6,7 @@ Here is a list of platforms that support SONiC. It is an evolving list. We will 
 | Arista   | 7050QX-32S        | Broadcom          | Trident2          |  32x40G            |
 | Arista   | 7060CX-32S        | Broadcom          | Tomahawk          |  32x100G           |
 | Dell     | S6000-ON          | Broadcom          | Trident2          |  32x40G            |
-| Dell     | S6100-ON          | Broadcom          | Tomahawk          |  64x40G*           |
+| Dell     | S6100-ON          | Broadcom          | Tomahawk          |  64x40G(1)         |
 | Dell     | Z9100-ON          | Broadcom          | Tomahawk          |  32x100G           |
 | Marvell  | RD-BC3-4825G6CG-A | Marvell           | Prestera 98CX84xx |  6x100G+48x25G     |
 | Marvell  | RD-ARM-48XG6CG-A  | Marvell           | Prestera 98EX54xx |  6x100G+48x10G     |
