@@ -1,4 +1,4 @@
-Here is a list of platforms that support SONiC. It is an evolving list. We will keep updating the page. 
+Following is the list of platforms that support SONiC. Last updated Feb 2017. 
 
 | Switch Vendor  | Switch SKU  | ASIC Vendor       | Swich ASIC        | Port Configuration  |
 |----------|-------------------|-------------------|-------------------|---------------------|
