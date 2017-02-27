@@ -35,3 +35,5 @@
 * [[ Using swssconfig to apply configuration ]]
 * OS10
   * [Guide to SONiC Network Adaptation Service (NAS)](https://github.com/Azure/sonic-nas-manifest/wiki)
+* Talks
+  * [SAI/SONiC Talk - OCP 2016](files/talks/SAI-SONiC-OCP-Summit-Mar16-shared.pdf)
