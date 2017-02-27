@@ -1,0 +1,1 @@
+![](D:\SONiC\OCP\SAI-SONiC-OCP-Summit-Mar16-shared.pdf)
