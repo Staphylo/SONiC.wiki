@@ -1,4 +1,4 @@
-# Porting Guide
+## NOTE: This page is currently under development; contents subject to change
 
 ## Description
 This guide describes requirements and general guidelines to follow when porting SONiC to a new device.
@@ -18,7 +18,6 @@ device/
 |   |   |   |-- port_config.ini
 |   |   |   |-- sai.profile
 |   |   |-- sensors.conf
-|   |   |-- ...
 ```
 
 * Files that are specific to a specific hardware SKU (port_config.ini, etc.) should be placed under the appropriate \<Hardware-SKU\>/ directory.
