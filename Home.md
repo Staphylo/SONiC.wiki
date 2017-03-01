@@ -1,6 +1,6 @@
 ### Welcome to the Software for Open Networking in the Cloud (SONiC) wiki!
 
-SONiC is an open source project for network routers and switches. It builds on top of [SAI](https://github.com/opencomputeproject/SAI)
+SONiC is an open source project for network routers and switches. 
 
 
 ## For users ##
