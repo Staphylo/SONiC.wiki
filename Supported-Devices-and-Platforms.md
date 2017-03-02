@@ -5,7 +5,7 @@ Following is the list of platforms that support SONiC. Last updated Feb 2017.
 | Arista   | 7050QX-32         | Broadcom<sup>2</sup>          | Trident2          |  32x40G             |              |
 | Arista   | 7050QX-32S        | Broadcom<sup>2</sup>          | Trident2          |  32x40G             |              |
 | Arista   | 7060CX-32S        | Broadcom<sup>2</sup>          | Tomahawk          |  32x100G            |              |
-| Dell     | S6000-ON          | Broadcom<sup>3</sup>          | Trident2          |  32x40G             |              |
+| Dell     | S6000-ON          | Broadcom<sup>3</sup>          | Trident2          |  32x40G             |[ONIE](http://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=H8TWD&fileId=3477666073&osCode=NAA&productCode=force10-s6000-on&languageCode=en&categoryId=SM)              |
 | Dell     | S6100-ON          | Broadcom<sup>3</sup>          | Tomahawk          |  64x40G <sup>1</sup>|              |
 | Dell     | Z9100-ON          | Broadcom<sup>3</sup>          | Tomahawk          |  32x100G            |              |
 | Ingrasys | S9100-32X         | Broadcom<sup>3</sup>          | Tomahawk          |  32x100G            |              |
