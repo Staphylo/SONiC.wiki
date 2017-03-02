@@ -14,11 +14,11 @@ host1 (Ubuntu, 192.168.1.2/24) <--> test1 (sonic) <--> test2 (sonic) <--> host2 
 
 test1 and test2 are two SONiC-P4 switches in two different BGP AS, peering with each other. Test1 announces 192.168.1.0/24, test2 announces 192.168.2.0/24
 
-1. On a Ubuntu server, download necessary files [Here](files/SONiC-P4/SONiC-P4.Test.tar.gz). Unzip the file.
+- On a Ubuntu server, download necessary files [Here](files/SONiC-P4/SONiC-P4.Test.tar.gz). Unzip the file.
 
-2. Run ```./install_docker_ovs.sh``` to install docker and open-vswitch.
+- Run ```./install_docker_ovs.sh``` to install docker and open-vswitch.
 
-3. Run ```./start.sh``` to setup the two switches and hosts. You should see the four dockers when finish.
+- Run ```./start.sh``` to setup the two switches and hosts. You should see the four dockers when finish.
 
 ```
 lgh@acs-p4:~/sonic$ docker ps
@@ -29,7 +29,7 @@ cbe8c3da3c1f        ubuntu:14.04                                            "/bi
 7a2c46fed63f        sonicp4-microsoft.azurecr.io/docker-sonic-p4:20170215   "/bin/bash"         4 minutes ago       Up 4 minutes                            test1
 ```
 
-4. Run ```./test.sh``` after ~30 seconds bootup time.
+- Run ```./test.sh``` after ~30 seconds bootup time.
 
 ```
 lgh@acs-p4:~/sonic$ ./test.sh                 
@@ -40,4 +40,4 @@ PING 192.168.2.2 (192.168.2.2) 56(84) bytes of data.
 64 bytes from 192.168.2.2: icmp_seq=4 ttl=62 time=14.7 ms
 ```
 
-5. run ```./stop.sh``` to cleanup.
+- run ```./stop.sh``` to cleanup.
