@@ -7,7 +7,7 @@
 * Design
   * [[ Design Guidelines ]]
 * Building SONiC
-  * [[ How to Build SONiC ]]
+  * [ How to Build SONiC ](https://github.com/Azure/sonic-buildimage/blob/master/README.md)
 * Deploying SONiC
   * [[ How to Deploy SONiC ]]
 * Testing SONiC
