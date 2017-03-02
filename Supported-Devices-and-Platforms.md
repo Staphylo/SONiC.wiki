@@ -5,6 +5,7 @@ Following is the list of platforms that support SONiC. Last updated Feb 2017.
 | Arista   | 7050QX-32         | Broadcom<sup>2</sup>          | Trident2          |  32x40G             |              |
 | Arista   | 7050QX-32S        | Broadcom<sup>2</sup>          | Trident2          |  32x40G             |              |
 | Arista   | 7060CX-32S        | Broadcom<sup>2</sup>          | Tomahawk          |  32x100G            |              |
+| Barefoot | SONiC-P4          | Barefoot                      | P4 Emulated       | Configurable        | [SONiC-P4](https://sonic-jenkins.westus.cloudapp.azure.com/job/p4/job/buildimage-p4-all/)
 | Dell     | S6000-ON          | Broadcom<sup>3</sup>          | Trident2          |  32x40G             |[ONIE](http://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=H8TWD&fileId=3477666073&osCode=NAA&productCode=force10-s6000-on&languageCode=en&categoryId=SM)              |
 | Dell     | S6100-ON          | Broadcom<sup>3</sup>          | Tomahawk          |  64x40G <sup>1</sup>| [ONIE](http://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=XP77D&fileId=3538637982&osCode=NAA&productCode=networking-s6100-on&languageCode=en&categoryId=OS)             |
 | Dell     | Z9100-ON          | Broadcom<sup>3</sup>          | Tomahawk          |  32x100G            | [ONIE](http://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=4T5CJ&fileId=3500562904&osCode=NAA&productCode=networking-z9100&languageCode=en&categoryId=OS)             |
