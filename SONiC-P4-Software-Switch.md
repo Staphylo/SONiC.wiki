@@ -6,11 +6,13 @@ SONiC-P4 is a software switch that runs on the P4-emulated software switch ASIC 
 
 #How to use SONiC-P4 Software Switch
 
-1. You can get the newest SONiC-P4 software switch image by going to our [build server](https://sonic-jenkins.westus.cloudapp.azure.com/job/p4/job/buildimage-p4-all/), download the "docker-sonic-p4.gz"
+1. You can find the newest SONiC-P4 software switch image by going to our [build server](https://sonic-jenkins.westus.cloudapp.azure.com/job/p4/job/buildimage-p4-all/), download the "docker-sonic-p4.gz"
 
-2. Topology:    host1 (Ubuntu, 192.168.1.2/24) <--> test1 (sonic) <--> test2 (sonic) <--> host2 (Ubuntu, 192.168.2.2/24)
+2. In the following, we explain the usage of SONiC-P4 software switch with a very simple testbed. 
 
-Test1 and test2 are in two different BGP AS, peering with each other. Test1 announces 192.168.1.0/24, test2 announces 192.168.2.0/24
+Topology:    host1 (Ubuntu, 192.168.1.2/24) <--> test1 (sonic) <--> test2 (sonic) <--> host2 (Ubuntu, 192.168.2.2/24)
+
+Test1 and test2 are two SONiC-P4 switches in two different BGP AS, peering with each other. Test1 announces 192.168.1.0/24, test2 announces 192.168.2.0/24
 
 The scripts assume you are on a common Ubuntu server. Go to the uncompressed folder, first run ./install_docker_ovs.sh, if you don’t have docker or open-vswitch installed.
 
