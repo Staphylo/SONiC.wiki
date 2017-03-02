@@ -10,14 +10,14 @@ Following is the list of platforms that support SONiC. Last updated Feb 2017.
 | Dell     | Z9100-ON          | Broadcom<sup>3</sup>          | Tomahawk          |  32x100G            |              |
 | Ingrasys | S9100-32X         | Broadcom<sup>3</sup>          | Tomahawk          |  32x100G            |              |
 | Edge-core| AS7512-32X        | Cavium<sup>4</sup>            | XPliant CNX880**  |  32X100G            |              |
-| Edge-core  | RD-BC3-4825G6CG-A | Marvell<sup>5</sup>           | Prestera 98CX84xx |  6x100G+48x25G      |            |
-| Edge-core  | RD-ARM-48XG6CG-A  | Marvell<sup>5</sup>           | Prestera 98EX54xx |  6x100G+48x10G      |            |
+| Edge-core  | RD-BC3-4825G6CG-A | Marvell<sup>5</sup>         | Prestera 98CX84xx |  6x100G+48x25G      |            |
+| Edge-core  | RD-ARM-48XG6CG-A  | Marvell<sup>5</sup>         | Prestera 98EX54xx |  6x100G+48x10G      |            |
 | Mellanox | SN2700            | Mellanox<sup>6</sup>          | Spectrum          |  32x100G            |              |
 
 
     Note:
       1. Dell S6100-ON is a modular switch that has different port configurations. 
          Current only 64x40G port configuration is supported.
-     2.  SONiC image that supports all Arista devices with Broadcom ASIC can be found at ___. N 
+     2. Arista devices uses Aboot instead of ONIE. Please follow instruction ___.  
      3. SONiC image that supports devices with Cavium ASIC can be found at ___. 
      
