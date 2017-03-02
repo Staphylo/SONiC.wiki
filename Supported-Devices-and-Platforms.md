@@ -1,18 +1,18 @@
 Following is the list of platforms that support SONiC. Last updated Feb 2017. 
 
-| Switch Vendor  | Switch SKU  | ASIC Vendor       | Swich ASIC        | Port Configuration  |
-|----------|-------------------|-------------------|-------------------|---------------------|
-| Arista   | 7050QX-32         | Broadcom<sup>2</sup>          | Trident2          |  32x40G             |
-| Arista   | 7050QX-32S        | Broadcom<sup>2</sup>          | Trident2          |  32x40G             |
-| Arista   | 7060CX-32S        | Broadcom<sup>2</sup>          | Tomahawk          |  32x100G            |
-| Dell     | S6000-ON          | Broadcom<sup>3</sup>          | Trident2          |  32x40G             |
-| Dell     | S6100-ON          | Broadcom<sup>3</sup>          | Tomahawk          |  64x40G <sup>1</sup>|
-| Dell     | Z9100-ON          | Broadcom<sup>3</sup>          | Tomahawk          |  32x100G            |
-| Ingrasys | S9100-32X         | Broadcom<sup>3</sup>          | Tomahawk          |  32x100G            |
-| Edge-core| AS7512-32X        | Cavium<sup>4</sup>            | XPliant CNX880**  |  32X100G            |
-| Edge-core  | RD-BC3-4825G6CG-A | Marvell<sup>5</sup>           | Prestera 98CX84xx |  6x100G+48x25G      |
-| Edge-core  | RD-ARM-48XG6CG-A  | Marvell<sup>5</sup>           | Prestera 98EX54xx |  6x100G+48x10G      |
-| Mellanox | SN2700            | Mellanox<sup>6</sup>          | Spectrum          |  32x100G            |
+| Switch Vendor  | Switch SKU  | ASIC Vendor       | Swich ASIC        | Port Configuration  | Download Image
+|----------|-------------------|-------------------|-------------------|---------------------|-------------------------|
+| Arista   | 7050QX-32         | Broadcom<sup>2</sup>          | Trident2          |  32x40G             |              |
+| Arista   | 7050QX-32S        | Broadcom<sup>2</sup>          | Trident2          |  32x40G             |              |
+| Arista   | 7060CX-32S        | Broadcom<sup>2</sup>          | Tomahawk          |  32x100G            |              |
+| Dell     | S6000-ON          | Broadcom<sup>3</sup>          | Trident2          |  32x40G             |              |
+| Dell     | S6100-ON          | Broadcom<sup>3</sup>          | Tomahawk          |  64x40G <sup>1</sup>|              |
+| Dell     | Z9100-ON          | Broadcom<sup>3</sup>          | Tomahawk          |  32x100G            |              |
+| Ingrasys | S9100-32X         | Broadcom<sup>3</sup>          | Tomahawk          |  32x100G            |              |
+| Edge-core| AS7512-32X        | Cavium<sup>4</sup>            | XPliant CNX880**  |  32X100G            |              |
+| Edge-core  | RD-BC3-4825G6CG-A | Marvell<sup>5</sup>           | Prestera 98CX84xx |  6x100G+48x25G      |            |
+| Edge-core  | RD-ARM-48XG6CG-A  | Marvell<sup>5</sup>           | Prestera 98EX54xx |  6x100G+48x10G      |            |
+| Mellanox | SN2700            | Mellanox<sup>6</sup>          | Spectrum          |  32x100G            |              |
 
 
     Note:
