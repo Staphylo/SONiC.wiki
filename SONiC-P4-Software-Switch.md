@@ -10,6 +10,7 @@ SONiC-P4 is a software switch that runs on the P4-emulated software switch ASIC 
 
 2. In the following, we explain the usage of SONiC-P4 software switch with a very simple testbed. 
 
+
 Topology:    host1 (Ubuntu, 192.168.1.2/24) <--> test1 (sonic) <--> test2 (sonic) <--> host2 (Ubuntu, 192.168.2.2/24)
 
 Test1 and test2 are two SONiC-P4 switches in two different BGP AS, peering with each other. Test1 announces 192.168.1.0/24, test2 announces 192.168.2.0/24
@@ -19,3 +20,6 @@ The scripts assume you are on a common Ubuntu server. Go to the uncompressed fol
 Then run ./start.sh to setup everything. After ~30 seconds bootup time, you can run ./test.sh, and see host1 can ping host2
 
 To  clean everything, run ./stop.sh
+
+
+    You can download the necessary files [here](files/SONiC-P4/SONiC-P4.Test.tar.gz) 
