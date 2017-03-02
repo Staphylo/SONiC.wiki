@@ -9,7 +9,7 @@ SONiC-P4 is a software switch that runs on the P4-emulated software switch ASIC 
 Topology:    
 
 ```
-host1 (Ubuntu, 192.168.1.2/24) <--> switch1 (sonic) <--> switch2 (sonic) <--> host2 (Ubuntu, 192.168.2.2/24)
+host1 (Ubuntu, 192.168.1.2/24) <--> switch1 (SONiC) <--> switch2 (SONiC) <--> host2 (Ubuntu, 192.168.2.2/24)
 ```
 
 switch1 and switch2 are two SONiC-P4 switches in two different BGP AS, peering with each other. Test1 announces 192.168.1.0/24, switch2 announces 192.168.2.0/24
@@ -18,7 +18,7 @@ switch1 and switch2 are two SONiC-P4 switches in two different BGP AS, peering w
 
 - Run ```./install_docker_ovs.sh``` to install docker and open-vswitch.
 
-- Run ```./load_image.sh``` to load the SONiC-P4 image. Currently, we specify loading build [278](https://sonic-jenkins.westus.cloudapp.azure.com/job/p4/job/buildimage-p4-all/278/). You can specify other builds later than 278.
+- Run ```./load_image.sh``` to load the SONiC-P4 image. Currently, we specify loading build [278](https://sonic-jenkins.westus.cloudapp.azure.com/job/p4/job/buildimage-p4-all/278/). You may specify other builds later than 278 if needed.
 
 - Run ```./start.sh``` to setup the two switches and hosts. You should see the four dockers when finish.
 
