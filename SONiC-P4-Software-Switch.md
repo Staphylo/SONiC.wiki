@@ -40,4 +40,19 @@ PING 192.168.2.2 (192.168.2.2) 56(84) bytes of data.
 64 bytes from 192.168.2.2: icmp_seq=4 ttl=62 time=14.7 ms
 ```
 
+- Check BGP on test1
+
+```
+lgh@acs-p4:~/sonic$ docker exec -it test1 bash
+root@test1:/# vtysh -c "show ip bgp sum"
+BGP router identifier 192.168.1.1, local AS number 10001
+RIB entries 3, using 336 bytes of memory
+Peers 1, using 4568 bytes of memory
+
+Neighbor        V         AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.0.0.1        4 10002    1993    1996        0    0    0 00:33:12        1
+
+Total number of neighbors 1
+```
+
 - run ```./stop.sh``` to cleanup.
