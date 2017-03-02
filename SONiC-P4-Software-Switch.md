@@ -22,4 +22,4 @@ Then run ./start.sh to setup everything. After ~30 seconds bootup time, you can 
 To  clean everything, run ./stop.sh
 
 
-    You can download the necessary files [here](files\SONiC-P4\SONiC-P4.Test.tar.gz) 
+    You can download the necessary files [here](files/SONiC-P4/SONiC-P4.Test.tar.gz) 
