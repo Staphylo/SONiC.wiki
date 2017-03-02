@@ -13,5 +13,5 @@ Use the sidebar on the right to navigate this wiki. Below you will find links to
 
 * [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md)
 * [Porting Guide](Porting Guide)
-* [[ How to Test SONiC ]]
+* [[Testing Guide]]
 
