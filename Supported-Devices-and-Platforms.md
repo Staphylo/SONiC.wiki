@@ -18,6 +18,6 @@ Following is the list of platforms that support SONiC. Last updated Feb 2017.
     Note:
       1. Dell S6100-ON is a modular switch that has different port configurations. 
          Current only 64x40G port configuration is supported.
-     2. Arista devices uses Aboot instead of ONIE. Please follow instruction ___.  
+     2. Arista devices uses Aboot instead of ONIE. It is normally pre-installed. Please follow their instruction.  
      3. ONIE image are normally pre-installed. But you may want to update to the latest ONIE image on Dell's website. 
      
