@@ -11,8 +11,8 @@ Following is the list of platforms that support SONiC. Last updated Feb 2017.
 | Dell     | Z9100-ON          | Broadcom<sup>3</sup>          | Tomahawk          |  32x100G            | [ONIE](http://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=4T5CJ&fileId=3500562904&osCode=NAA&productCode=networking-z9100&languageCode=en&categoryId=OS)             |
 | Ingrasys | S9100-32X         | Broadcom<sup>3</sup>          | Tomahawk          |  32x100G            |              |
 | Edge-core| AS7512-32X        | Cavium<sup>4</sup>            | XPliant CNX880**  |  32X100G            |              |
-| Edge-core  | RD-BC3-4825G6CG-A | Marvell<sup>5</sup>         | Prestera 98CX84xx |  6x100G+48x25G      |            |
-| Edge-core  | RD-ARM-48XG6CG-A  | Marvell<sup>5</sup>         | Prestera 98EX54xx |  6x100G+48x10G      |            |
+| Marvell  | RD-BC3-4825G6CG-A | Marvell<sup>5</sup>         | Prestera 98CX84xx |  6x100G+48x25G      |            |
+| Marvell  | RD-ARM-48XG6CG-A  | Marvell<sup>5</sup>         | Prestera 98EX54xx |  6x100G+48x10G      |            |
 | Mellanox | SN2700            | Mellanox<sup>6</sup>          | Spectrum          |  32x100G            |              |
 
 
