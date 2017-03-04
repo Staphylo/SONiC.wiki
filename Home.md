@@ -1,4 +1,6 @@
-Welcome to the wiki page of SONiC! SONiC is an open source project for network routers and switches. 
+### Welcome to the wiki page of SONiC! 
+
+SONiC is an open source project for network routers and switches. 
 
 ### For Users
 
