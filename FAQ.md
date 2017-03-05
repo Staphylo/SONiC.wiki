@@ -1,7 +1,3 @@
-# Software for Open Networking in the Cloud (SONiC)
-# FAQ
-
-
 ###SCOPE
 Q. Is SONiC a Linux distribution?
 
