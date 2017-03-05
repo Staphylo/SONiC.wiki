@@ -3,7 +3,7 @@
 * For Users
   * [[Quick Start]]
   * [[ Supported Devices and Platforms ]]
-  * [ Command Reference ](https://github.com/Azure/SONiC/blob/gh-pages/commands.md)
+  * [[Command Reference]]
 * For Developers
   * [ Architecture ](https://github.com/Azure/SONiC/blob/gh-pages/architecture.md)
   * [ Building SONiC ](https://github.com/Azure/sonic-buildimage/blob/master/README.md)
