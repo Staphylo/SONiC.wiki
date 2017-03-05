@@ -1,4 +1,4 @@
-##SCOPE
+[##SCOPE]
 ----
 ###Q: What is SONiC?
 
