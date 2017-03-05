@@ -30,26 +30,8 @@ A. Today (March, 2017) SONiC requires Linux kernel 3.16.  We built and tested on
 ----------
 
 
-Q. Where can I download SONiC?
-
-A.  Please head to our landing page for all details regarding SONiC: http://azure.github.io/SONiC/
-
-----------
 
 
-
-
-Q. How is SONiC supported?
-
-A. Microsoft has no plans to sell SONiC to customers or provide any network engineering or development support.
-
-----------
-
-Q. What is the relationship between [Azure Cloud Switch](https://azure.microsoft.com/en-us/blog/microsoft-showcases-the-azure-cloud-switch-acs/) and SONiC? 
-
-A. Mostly. ACS builds on top of SONiC with internal cloud management applications. 
-
-----------
 
 ##Hardware
 ---
@@ -92,6 +74,20 @@ Q. Is SONiC a supported product?
 
 A. SONiC is a community supported product.  Microsoft is committed to engage with community to keep SONiC relevant, reliable and stable.  We run it in our own network.
  
+--------
+Q. How is SONiC supported?
+
+A. Microsoft has no plans to sell SONiC to customers or provide any network engineering or development support.
+
+----------
+
+Q. What is the relationship between [Azure Cloud Switch](https://azure.microsoft.com/en-us/blog/microsoft-showcases-the-azure-cloud-switch-acs/) and SONiC? 
+
+A. Mostly. ACS builds on top of SONiC with internal cloud management applications. 
+
+----------
+
+
 ----------
 ##Contribution
 Q. How can I contribute to SONiC? 
