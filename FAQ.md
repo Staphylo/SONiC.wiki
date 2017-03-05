@@ -1,12 +1,12 @@
-[##SCOPE]
-----
+[comment]: ##SCOPE
+
 ###Q: What is SONiC?
 
 A. SONiC is a collection of networking software components required to have a fully functional L3 device. It is designed meet the requirements of cloud data center. It is fully open-sourced at OCP. 
 
 -----
 
-Q. Is SONiC a Linux distribution?
+###Q. Is SONiC a Linux distribution?
 
 A. No. SONiC is Linux-based, but is not a distribution by itself. Today, SONiC runs on Debian Jessie. SONiC has also been ported to Ubuntu (as a snap). 
 
