@@ -1,5 +1,3 @@
-## Command Reference
-
 ### SSH Login
 Default credential: admin/YourPaSsWoRd
 
