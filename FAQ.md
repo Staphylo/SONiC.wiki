@@ -85,7 +85,7 @@ A. Mostly. ACS builds on top of SONiC with internal cloud management application
 ----------
 
 
-[comment:] Contribution
+[comment]: Contribution
 Q. How can I contribute to SONiC? 
 
 A. SONiC welcome collaboration with the community in many different capacities.  Please check the contributors guide for details: https://github.com/Azure/SONiC/wiki
