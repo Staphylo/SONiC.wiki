@@ -11,7 +11,8 @@ SONiC is an open source project for network routers and switches.
 
 * [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md)
 * [Porting Guide](Porting Guide)
-* [[Testing Guide]]
+* [Testing Guide](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
+* [[Developing Guide]]
 
 ### Presentations
  * [OCP Summit 2016 SONiC Presentation](https://github.com/Azure/SONiC/wiki/files/talks/SAI-SONiC-OCP-Summit-Mar16-shared.pdf)
