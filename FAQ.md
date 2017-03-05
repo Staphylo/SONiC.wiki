@@ -40,13 +40,15 @@ A. Today (March, 2017) SONiC requires Linux kernel 3.16.  We built and tested on
 ---
 ###Q. Which hardware platforms and ASIC chipset are you running SONiC on?
 
-A. You can find a full list of supported platforms [here](https://github.com/Azure/SONiC/wiki/Supported-Devices-and-Platforms). 
+A. SONiC supports all the ASICs that is supported by SAI. Those ASICs are available via various switch hardware through both ODMs and OEMs. Currently, SONiC focuses on single ASIC devices. 
+
+   You can find a full list of supported devices and platforms [here](https://github.com/Azure/SONiC/wiki/Supported-Devices-and-Platforms). 
 
 ----------
 
 ###Q. Does SONiC have its own hardware?
 
-A. No. SONiC is purely a software solution.
+A. No. SONiC is purely a software solution. 
 
 ----------
 
@@ -63,7 +65,7 @@ A. Yes, SONiC is deployed in Microsoft production datacenters.
 
 ----------
 
-###Q. How many devices are SONiC based?
+###Q. How many devices are running SONiC?
 
 A. The deployment is growing from one datacetner to cross regions.  We plan to rapidly expand SONiC deployment over the coming months. 
 
