@@ -1,17 +1,22 @@
 ##SCOPE
+----
 Q. What is SONiC?
+
 A. SONiC is a collection of networking software components required to have a fully functional L3 device. It is designed meet the requirements of cloud data center. It is fully open-sourced at OCP. 
 
 Q. Is SONiC a Linux distribution?
+
 A. No. SONiC is Linux-based, but is not a distribution by itself. Today, SONiC runs on Debian Jessie. SONiC has also been ported to Ubuntu (as a snap). 
 
 ----------
 Q. How is SONiC distributed?
+
 A. SONiC is fully open-sourced on [github](http://azure.github.io/SONiC/), and distributed under Apache License. 
 
 --------
 
 Q. How is SONiC supported?
+
 A. Microsoft has no plans to sell SONiC to customers or provide any network engineering or development support.
 
 ----------
@@ -23,6 +28,7 @@ A. Mostly. ACS builds on top of SONiC with internal cloud management application
 ----------
 
 ##Hardware
+---
 Q. Does SONiC have any hardware?
 
 A. No SONiC is purely a software offering.
@@ -35,6 +41,13 @@ Q. Where is Microsoft planning on deploying SONiC?
 A. SONiC is deployed in Microsoft cloud data center infrastructure.  
 
 ----------
+
+Q. Which hardware platforms and ASIC chipset are you running SONiC on?
+
+A. You can find a full list of supported platforms at: https://github.com/Azure/SONiC/wiki/Supported-Devices-and-Platforms
+
+----------
+
 
 
 Q. Is SONiC deployed in Microsoft datacenters today?
@@ -49,11 +62,6 @@ A. The deployment is growing from one datacetner to cross regions.  We plan to r
 
 ----------
 
-Q. Which hardware platforms and ASIC chipset are you running SONiC on?
-
-A. You can find a full list of supported platforms at: https://github.com/Azure/SONiC/wiki/Supported-Devices-and-Platforms
-
-----------
 
 
 Q. Does the SONiC offer Linux options, and/or can it be customized?
