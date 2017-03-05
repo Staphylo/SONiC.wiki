@@ -54,23 +54,23 @@ A. No. SONiC is purely a software solution.
 
 A. Please follow the [porting guide](https://github.com/Azure/SONiC/wiki/Porting-Guide). 
 
+-----
 
-[comment]: Deployment and Support
----
-Q. Is SONiC deployed in Microsoft datacenters today?
+
+###Q. Is SONiC deployed in Microsoft datacenters today?
 
 A. Yes, SONiC is deployed in Microsoft production datacenters.
 
 ----------
 
-Q. How many devices are SONiC based?
+###Q. How many devices are SONiC based?
 
 A. The deployment is growing from one datacetner to cross regions.  We plan to rapidly expand SONiC deployment over the coming months. 
 
 ----------
 
 
-Q. How is SONiC supported?
+###Q. How is SONiC supported?
 
 A. SONiC is a community supported product.  Microsoft is committed to engage with community to keep SONiC relevant, reliable and stable.  We use it in our own production network.
  
@@ -78,14 +78,14 @@ Microsoft has no plans to sell SONiC to customers or provide any network enginee
 
 ----------
 
-Q. What is the relationship between [Azure Cloud Switch](https://azure.microsoft.com/en-us/blog/microsoft-showcases-the-azure-cloud-switch-acs/) and SONiC? 
+###Q. What is the relationship between [Azure Cloud Switch](https://azure.microsoft.com/en-us/blog/microsoft-showcases-the-azure-cloud-switch-acs/) and SONiC? 
 
-A. Mostly. ACS builds on top of SONiC with internal cloud management applications. 
+A. Azure Cloud Switch was the previous project name of SONiC. That name has been deprecated. 
 
 ----------
 
 
 [comment]: Contribution
-Q. How can I contribute to SONiC? 
+###Q. How can I contribute to SONiC? 
 
 A. SONiC welcome collaboration with the community in many different capacities.  Please check the contributors guide for details: https://github.com/Azure/SONiC/wiki
