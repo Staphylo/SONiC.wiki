@@ -4,9 +4,10 @@
   * [ Getting Started Guide ](https://github.com/Azure/SONiC/blob/gh-pages/quickstart.md)
   * [ Architecture ](https://github.com/Azure/SONiC/blob/gh-pages/architecture.md)
 * For Developers
-  * [ Build SONiC ](https://github.com/Azure/sonic-buildimage/blob/master/README.md)
+  * [ Building SONiC ](https://github.com/Azure/sonic-buildimage/blob/master/README.md)
   * [[ Porting Guide ]]
-  * [[ How to Test SONiC ]]
+  * [ Testing Guide ](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
+  * [[ Developing Guide ]]
 * Roadmap
   * [[ SONiC Roadmap Planning ]]
 * Talks
