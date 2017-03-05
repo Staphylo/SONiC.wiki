@@ -1,6 +1,6 @@
 ##SCOPE
 ----
-Q. What is SONiC?
+###Q: What is SONiC?
 
 A. SONiC is a collection of networking software components required to have a fully functional L3 device. It is designed meet the requirements of cloud data center. It is fully open-sourced at OCP. 
 
