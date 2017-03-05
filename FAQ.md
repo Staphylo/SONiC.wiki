@@ -13,7 +13,7 @@ A. No. SONiC is Linux-based, but is not a distribution by itself. Today, SONiC r
 ----------
 Q. How can I get SONiC?
 
-A. If you clone the [sonic-buildimage repo](https://github.com/Azure/sonic-buildimage) and follow the instruction there, you should be able to produce the SONiC image yourself. Our Jenkins server also produce a regular build. 
+A. If you clone the [sonic-buildimage repo](https://github.com/Azure/sonic-buildimage) and follow the instruction there, you should be able to produce the SONiC image yourself. Our Jenkins server also produce a regular build. So you can download the image there as well. The list of supported devices and ASICs are maintained [here](https://github.com/Azure/SONiC/wiki/Supported-Devices-and-Platforms). 
 
 --------
 
@@ -29,11 +29,6 @@ A. Today (March, 2017) SONiC requires Linux kernel 3.16.  We built and tested on
 
 ----------
 
-Q. Will SONiC have binaries?
-
-A. We will build some binaries, use binaries from existing Linux distributions and in some cases just release source code.  The getting started guide covers how to build, install and configure SONiC . 
-
-----------
 
 Q. Where can I download SONiC?
 
