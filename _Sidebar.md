@@ -1,7 +1,7 @@
 * [[ Home ]]
 * [ FAQ ] (https://github.com/Azure/SONiC/edit/gh-pages/FAQ.md)
 * For Users
-  * [ Getting Started Guide ](https://github.com/Azure/SONiC/blob/gh-pages/quickstart.md)
+  * [ [Quick Start]]
   * [[ Supported Devices and Platforms ]]
   * [ Command Reference ](https://github.com/Azure/SONiC/blob/gh-pages/commands.md)
 * For Developers
