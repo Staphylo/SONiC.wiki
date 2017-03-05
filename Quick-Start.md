@@ -1,5 +1,3 @@
-# SONiC - Getting Started
-
 ## Description
 This guide details the steps to install SONiC image on your switch. 
 
