@@ -11,9 +11,15 @@ Q. Is SONiC a Linux distribution?
 A. No. SONiC is Linux-based, but is not a distribution by itself. Today, SONiC runs on Debian Jessie. SONiC has also been ported to Ubuntu (as a snap). 
 
 ----------
-Q. How is SONiC distributed?
+Q. How can I get SONiC?
 
-A. SONiC is fully open-sourced on [github](http://azure.github.io/SONiC/), and distributed under Apache License. 
+A. If you clone the [sonic-buildimage repo](https://github.com/Azure/sonic-buildimage) and follow the instruction there, you should be able to produce the SONiC image yourself. Our Jenkins server also produce a regular build. 
+
+--------
+
+Q. How can I get the source code of SONiC?
+
+A. SONiC is fully open-sourced on github, and distributed under Apache License. It is maintained as many different github repos instead of a single big repo for manageability reasons. The list of SONiC source code repos are maintained [here](https://github.com/Azure/SONiC/blob/gh-pages/sourcecode.md)
 
 --------
 
