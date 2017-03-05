@@ -1,4 +1,3 @@
-#SONIC Features and Roadmap
 
 SONiC community hosts periodic SONiC Roadmap planning sessions. These will define the new capabilities to be delivered by the SONiC project in the it's next release. It's expected that new feature contributions will be aligned with the roadmap. 
 
