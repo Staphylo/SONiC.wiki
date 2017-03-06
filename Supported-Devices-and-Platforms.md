@@ -13,8 +13,8 @@ Following is the list of platforms that support SONiC. Last updated Feb 2017.
 | Embedway | ES6428A-X48Q2H4   | Centec            | Goldengate        | 4x100G + 2x40G + 48x10G | [SONiC-ONIE-Centec](https://sonic-jenkins.westus.cloudapp.azure.com/job/centec/job/buildimage-centec-all/lastSuccessfulBuild/artifact/target/sonic-centec.bin)
 | Ingrasys | S9100-32X         | Broadcom          | Tomahawk          |  32x100G            | [SONiC-ONIE-Broadcom](https://sonic-jenkins.westus.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all/lastSuccessfulBuild/artifact/target/sonic-broadcom.bin)             |
 | Edge-core| AS7512-32X        | Cavium            | XPliant CNX880**  |  32X100G            | [SONiC-ONIE-Cavium](https://sonic-jenkins.westus.cloudapp.azure.com/job/cavium/job/buildimage-cavm-all/lastSuccessfulBuild/artifact/target/sonic-cavium.bin)             |
-| Marvell  | RD-BC3-4825G6CG-A | Marvell           | Prestera 98CX84xx |  6x100G+48x25G      |            |
-| Marvell  | RD-ARM-48XG6CG-A  | Marvell           | Prestera 98EX54xx |  6x100G+48x10G      |            |
+| Marvell  | RD-BC3-4825G6CG-A<sup>4</sup> | Marvell           | Prestera 98CX84xx |  6x100G+48x25G      |            |
+| Marvell  | RD-ARM-48XG6CG-A<sup>4</sup>  | Marvell           | Prestera 98EX54xx |  6x100G+48x10G      |            |
 | Mellanox | SN2700            | Mellanox          | Spectrum          |  32x100G            |  [SONiC-ONIE-Mellanox](https://sonic-jenkins.westus.cloudapp.azure.com/job/mellanox/job/buildimage-mlnx-all/lastSuccessfulBuild/artifact/target/sonic-mellanox.bin)            |
 
 
@@ -23,3 +23,4 @@ Note:
  1. Dell S6100-ON is a modular switch that has different port configurations. Current only 64x40G port configuration is supported.
  2. Arista devices uses Aboot instead of ONIE as boot loader. It is normally pre-installed. To learn more about Aboot, please refer to their documentation [here](https://www.arista.com/en/um-eos-4180f/eos-section-6-1-boot-loader--aboot).  
  3. ONIE image are normally pre-installed. For DELL switches, you can find their ONIE images and instructions on Dell's website, [S6000-ON](http://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=H8TWD&fileId=3477666073&osCode=NAA&productCode=force10-s6000-on&languageCode=en&categoryId=SM), [S6100-ON](http://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=XP77D&fileId=3538637982&osCode=NAA&productCode=networking-s6100-on&languageCode=en&categoryId=OS), [Z9100-ON](http://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=4T5CJ&fileId=3500562904&osCode=NAA&productCode=networking-z9100&languageCode=en&categoryId=OS).
+4. Please contact Marvell for the details of the SKU information. 
