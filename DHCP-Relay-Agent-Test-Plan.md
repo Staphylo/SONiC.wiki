@@ -25,13 +25,27 @@ This test is aimed at confirming some of the features in the isc-dhcp-relay impl
 * **sonic-mgmt/ansible/roles/sonic-common/templates/dhcp_relay.yml.j2**
   * Jinja2 template used to dynamically populate DHCP server IP addresses into sonic-mgmt/ansible/roles/test/tasks/dhcp_relay.yml.
 
-DHCP servers should be defined in sonic-mgmt/ansible/group_vars/ as an attribute of your test environment, similar to the following:
+DHCP servers should be defined in the device's minigraph file as a property of the device's metadata, in a semicolon-delimited list similar to the following:
 ```
-# DHCP servers
-dhcp_servers: ["192.0.0.1", "192.0.0.2", "192.0.0.3", "192.0.0.4"]
+<MetadataDeclaration>
+  <Devices xmlns:a="http://schemas.datacontract.org/2004/07/Microsoft.Search.Autopilot.Evolution">
+    <a:DeviceMetadata>
+      <a:Name>switch2</a:Name>
+      <a:Properties>
+        <a:DeviceProperty>
+          <a:Name>DhcpResources</a:Name>
+          <a:Reference i:nil="true"/>
+          <a:Value>192.0.0.1;192.0.0.2;192.0.0.3;192.0.0.4</a:Value>
+        </a:DeviceProperty>
+      </a:Properties>
+    </a:DeviceMetadata>
+  </Devices>
+</MetadataDeclaration>
 ```
 
 The number of DHCP servers you define is up to you and your testing requirements. **However, the test is currently hardcoded to expect 48 DHCP servers. Until this limitation is remedied, you should define 48 DHCP server IPs.**
 
 # How to Run Test
-* ansible-playbook -i str --limit **\<switch-running-relay-agent\>** test.yml -e "ptf_host=**\<IP-address-of-PTF-container\>**" --tags=dhcp_relay --vault-password-file **\<path-to-vault-password-file\>** -vvvv
+```
+$ ansible-playbook -i str --limit <switch_running_relay_agent> test.yml -e "ptf_host=<IP_address_of_PTF_container>" --tags=dhcp_relay
+```
