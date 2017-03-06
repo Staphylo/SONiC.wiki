@@ -49,7 +49,7 @@ You can also build SONiC from source and the instructions can be found [here](ht
           before booting or `c' for a command-line.                           
 ```
 
-- Install SONiC. Here, we assume you have uploaded SONiC image onto a http server. Once you are in ONIE, you can first configure a management IP and default gateway for your switch, and then install the SONiC image from the http server. 
+- Install SONiC. Here, we assume you have uploaded SONiC image onto a http server (```192.168.2.10```). Once you are in ONIE, you can first configure a management IP (```192.168.0.2/24```)and default gateway (```192.168.0.1```) for your switch, and then install the SONiC image from the http server. 
 
 ```
     ONIE:/ # ifconfig eth0 192.168.0.2 netmask 255.255.255.0
@@ -57,7 +57,7 @@ You can also build SONiC from source and the instructions can be found [here](ht
     ONIE:/ # onie-nos-install http://192.168.2.10/sonic-broadcom.bin
 ```
 
-  **Note:** There are many options to install SONiC ONIE image on a ONIE-enabled switch. For more installation options, visit the [ONIE](https://github.com/opencomputeproject/onie/wiki/Quick-Start-Guide).
+  **Note:** There are many options to install SONiC ONIE image on a ONIE-enabled switch. For more installation options, visit the [ONIE Quick Start Guide](https://github.com/opencomputeproject/onie/wiki/Quick-Start-Guide).
 
 When NOS installation finishes, the box will reboot into SONiC by default.
 
@@ -127,7 +127,7 @@ sonic login:
 
 SONiC is using device minigraph to configure the box. The minigraph file is at ```/etc/sonic/minigraph.xml```. SONiC generate the actually configuration for each docker based on this file. 
 
-Device mini graph contains all the information about a given device in particularly it has all the information need to generate the device configuration as well as other data plan and control plane related information. At high level, the device minigraph contains following information. Here is the detailed description of [minigraph](minigraph.md).
+Device mini graph contains all the information about a given device in particularly it has all the information need to generate the device configuration as well as other data plan and control plane related information. At high level, the device minigraph contains following information. Here is the detailed description of [[ device minigraph ]].
 
 -	Device information
   - Type/Role
@@ -155,4 +155,4 @@ Device mini graph contains all the information about a given device in particula
 
 SONiC includes commmands that allow user to show platform, transceivers, L2, IP, BGP status, and etc. on.
 
-- [Command Reference](commands.md)
+- [[ Command Reference]]
