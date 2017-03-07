@@ -3,7 +3,7 @@
 * For Users
   * [[Quick Start]]
   * [[Supported Devices and Platforms]]
-  * [[SONIC P4 Software Switch]]
+  * [[SONiC P4 Software Switch]]
   * [[Configuration and Minigraph]]
   * [[Command Reference]]
 * For Developers
