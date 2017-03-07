@@ -262,4 +262,36 @@ The following command line tool can be used to verify the integrity of current m
 
 ## Configuration Generation
 
+The application configuration file for each docker / SONiC feature are automatically generated base on minigraph data, as illustrated in the following figure.
+
+![<sonic-config.png>](https://raw.githubusercontent.com/Azure/SONiC/gh-pages/images/sonic-config.png)
+
+- **User Configurations** are under ```/etc/sonic```. This is the place where all user input should goes, and is mounted into every docker container. The files here are of pure data and bound to no application-specific format.
+
+    The most important file in this folder is ```minigraph.xml```, however there is also multiple other files such as ```sonic_version.yml``` which contains SONiC build version information.
+
+- **Configuration Templates** are the templates that are used to generate application-specific configs. Each application has its own templates and those templates handle all the specific config file formats that are required by the application. SONiC uses Jinja2 as its configuration templating language.
+    
+    Configuration templates can be found at ```/usr/share/sonic/templates```, either within each container for docker-contained applications, or in base Linux file system for applications in base OS.
+
+- **Running Configurations** are application-specific and could be located in different location as required by appilication (such as ```/etc/quagga/``` for BGP or ```/etc/teamd/``` for TEAMD). Those config files are only visible inside of the container.
+
+- The **Config Generation Scripts** for base OS applications (such as NTP) and docker-contained applications (such as BGP) are slightly different.
+ - Config for base OS applications are managed by ```systemctl```. The script and service definitions can be found at ```/etc/systemd/system/*-config.service```.
+ - Config script for docker-contained application is at ```/usr/bin/config.sh```. This script is called upon every time when container is started or restarted.
+
+
+- If you update the minigraph or other user configuration and want to regenerate config – 
+  - For base image application, rerun the configuration service: ```systemctl start interfaces-config```, then restart container if needed: systemctl restart swss
+  - For application container, restart the container: ```systemctl restart bgp```
+
+- If you manually edited the application config and don’t want it to be overwritten – 
+  - For base image, disable configuration service: ```systemctl disable interfaces-config```
+  - For application container, will be support later
+    (A workaround: you could restart the application within the container without restart the container itself, like ```service quagga restart``` in BGP container)
+
+- Config debugging:
+  - Usually the error log will either goes into ```/var/logs/syslog``` or docker logs such as ```docker logs bgp```
+
+
 ## Minigraph Auto Update
