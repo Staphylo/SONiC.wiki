@@ -2,6 +2,7 @@
 * [[FAQ]]
 * For Users
   * [[Quick Start]]
+  * [[Configuration and Minigraph]]
   * [[ Supported Devices and Platforms ]]
   * [[Command Reference]]
 * For Developers
