@@ -1,10 +1,10 @@
 # SONiC Configuration and Minigraph
 
-## Minigraph
-
 SONiC is using device minigraph as a single entry to configure the box. The minigraph file is at ```/etc/sonic/minigraph.xml```. The actually configuration for each docker is automatically generated based on this file. 
 
-Device mini graph contains all the information about a given device in particularly it has all the information need to generate the device configuration as well as other data plan and control plane related information. 
+## Minigraph
+
+Device minigraph contains all the information about a given device. In particularly it has all the information need to generate the device configuration as well as other data plan and control plane related information. 
 
 Sample minigraphs could be found at [sonic-mgmt repo](https://github.com/Azure/sonic-mgmt/tree/master/ansible/minigraph): 
 - [Leaf setting](https://github.com/Azure/sonic-mgmt/blob/master/ansible/minigraph/OCPSCH01040DDLF.xml)
@@ -13,27 +13,64 @@ Sample minigraphs could be found at [sonic-mgmt repo](https://github.com/Azure/s
 In detail, the device minigraph contains following information. 
 
 ### Device information
-  - Type/Role
-  - SKU
+
+**Hostname** and **SKU** information is defined as child elements of root element ```<DeviceMiniGraph>```
+```
+<DeviceMiniGraph>
+  ...
+  <Hostname>switch1</Hostname>
+  <HwSku>AS7512</HwSku>
+</DeviceMiniGraph>
+```
+
+The same information can also be found in the ```<Devices>``` element in ```<PngDec>``` session and the **Type/Role** for the device is also defined there.
 
 ```
+   <PngDec>
+    ...
     <Devices>
       <Device i:type="LeafRouter">
         <Hostname>switch1</Hostname>
         <HwSku>AS7512</HwSku>
       </Device>
     </Devices>
+   </PngDec>
 ```
-  - Loopback address (IPV4 and IPV6)
-  - Management address (IPV4 and IPV6)
+
+**Loopback address (IPV4 and IPV6)** and **Management address (IPV4 and IPV6)** are defined in ```<DpgDec>``` session.
+
+```
+  <DpgDec>
+    <DeviceDataPlaneInfo>
+      <IPSecTunnels/>
+      <LoopbackIPInterfaces xmlns:a="http://schemas.datacontract.org/2004/07/Microsoft.Search.Autopilot.Evolution">
+        <a:LoopbackIPInterface>
+          <Name>HostIP</Name>
+          <AttachTo>Loopback0</AttachTo>
+          <a:Prefix xmlns:b="Microsoft.Search.Autopilot.NetMux">
+            <b:IPPrefix>100.0.0.10/32</b:IPPrefix>
+          </a:Prefix>
+          <a:PrefixStr>100.0.0.10/32</a:PrefixStr>
+        </a:LoopbackIPInterface>
+      </LoopbackIPInterfaces>
+      <ManagementIPInterfaces xmlns:a="http://schemas.datacontract.org/2004/07/Microsoft.Search.Autopilot.Evolution">
+        <a:ManagementIPInterface>
+          <Name>ManagementIP1</Name>
+          <AttachTo>Management0</AttachTo>
+          <a:Prefix xmlns:b="Microsoft.Search.Autopilot.NetMux">
+            <b:IPPrefix>192.168.200.19/24</b:IPPrefix>
+          </a:Prefix>
+          <a:PrefixStr>192.168.200.19/24</a:PrefixStr>
+        </a:ManagementIPInterface>
+      </ManagementIPInterfaces>
+    ...
+    </DeviceDataPlaneInfo>
+  </DpgDec>
+```
 
 ### Device Metadata 
-In the device metadata session the server addresses of several services are defined as a properties, named
-  - Syslog servers
-  - DHCP servers
-  - NTP servers
 
-Multiple addresses in a semicolon-delimited list similar to the following:
+**DHCP servers**, **NTP servers** and **Syslog servers** should be defined in the device's minigraph file as properties of the device's metadata, in a semicolon-delimited list.
 ```
 <MetadataDeclaration>
   <Devices xmlns:a="http://schemas.datacontract.org/2004/07/Microsoft.Search.Autopilot.Evolution">
@@ -62,20 +99,160 @@ Multiple addresses in a semicolon-delimited list similar to the following:
 ```
 
 ### Device Links
-  - All the links start and end at the device.
-  - Link Metadata 
-     - Metadata associated with all the links (name value pairs).
+All the **links** start and end at the device and **Metadata** associated with all the links (name value pairs) are in ```<PngDec>``` session.
+```
+  <PngDec>
+    <DeviceInterfaceLinks>
+      <DeviceLinkBase i:type="DeviceInterfaceLink">
+        <Bandwidth>40000</Bandwidth>
+        <ElementType>DeviceInterfaceLink</ElementType>
+        <EndDevice>OCPSCH0104001MS</EndDevice>
+        <EndPort>Ethernet0</EndPort>
+        <StartDevice>OCPSCH01040HHLF</StartDevice>
+        <StartPort>Ethernet0</StartPort>
+      </DeviceLinkBase>
+      <DeviceLinkBase i:type="DeviceInterfaceLink">
+        <Bandwidth>40000</Bandwidth>
+        <ElementType>DeviceInterfaceLink</ElementType>
+        <EndDevice>OCPSCH0104002MS</EndDevice>
+        <EndPort>Ethernet0</EndPort>
+        <StartDevice>OCPSCH01040HHLF</StartDevice>
+        <StartPort>Ethernet4</StartPort>
+      </DeviceLinkBase>
+    </DeviceInterfaceLinks>
+    ...
+  </PngDec>
+```
 
 ### DeviceDataPlaneInfo
-  - Port channel
-  - Vlan
-  - ACL
-  - IP addresses
+
+All the device data plane information are defined in the `<DpgDec>` session, including **IP addresses**, **Port channel settings**, and **Vlan definitions**.
+
+```
+  <DpgDec>
+    <DeviceDataPlaneInfo>
+      ...
+      <PortChannelInterfaces>
+        <PortChannel>
+          <Name>PortChannel01</Name>
+          <AttachTo>Ethernet112</AttachTo>
+          <SubInterface/>
+        </PortChannel>
+        <PortChannel>
+          <Name>PortChannel02</Name>
+          <AttachTo>Ethernet116</AttachTo>
+          <SubInterface/>
+        </PortChannel>
+      </PortChannelInterfaces>
+      <VlanInterfaces>
+        <VlanInterface>
+          <Name>Vlan1000</Name>
+          <AttachTo>Ethernet8;Ethernet12;Ethernet16;Ethernet20</AttachTo>
+          <Type i:nil="true"/>
+          <VlanID>1000</VlanID>
+          <Tag>1000</Tag>
+          <Subnets>192.168.0.0/27</Subnets>
+        </VlanInterface>
+      </VlanInterfaces>
+      <IPInterfaces>
+        <IPInterface>
+          <Name i:nil="true"/>
+          <AttachTo>PortChannel01</AttachTo>
+          <Prefix>10.0.0.56/31</Prefix>
+        </IPInterface>
+        <IPInterface>
+          <Name i:Name="true"/>
+          <AttachTo>PortChannel01</AttachTo>
+          <Prefix>FC00::71/126</Prefix>
+        </IPInterface>
+        <IPInterface>
+          <Name i:nil="true"/>
+          <AttachTo>PortChannel02</AttachTo>
+          <Prefix>10.0.0.58/31</Prefix>
+        </IPInterface>
+        <IPInterface>
+          <Name i:Name="true"/>
+          <AttachTo>PortChannel02</AttachTo>
+          <Prefix>FC00::75/126</Prefix>
+        </IPInterface>
+        <IPInterface>
+          <Name i:nil="true"/>
+          <AttachTo>Vlan1000</AttachTo>
+          <Prefix>192.168.0.1/27</Prefix>
+        </IPInterface>
+        <IPInterface>
+          <Name i:nil="true"/>
+          <AttachTo>Ethernet0</AttachTo>
+          <Prefix>10.10.1.1/30</Prefix>
+        </IPInterface>
+        <IPInterface>
+          <Name i:nil="true"/>
+          <AttachTo>Ethernet4</AttachTo>
+          <Prefix>10.10.2.1/30</Prefix>
+        </IPInterface>
+      </IPInterfaces>
+      ...
+    </DeviceDataPlaneInfo>
+  </DpgDec>
+```
 
 ### BGP information 
-  - BGP AS Number
-  - Peers and Peering sessions 
+**BGP AS Number**, **Peers** and **Peering sessions** are defined in the ```<CpgDec>``` session.
 
+```
+  <CpgDec>
+    ...
+    <PeeringSessions>
+      <BGPSession>
+        <StartRouter>OCPSCH0104001MS</StartRouter>
+        <StartPeer>10.10.1.18</StartPeer>
+        <EndRouter>OCPSCH01040EELF</EndRouter>
+        <EndPeer>10.10.1.17</EndPeer>
+        <Multihop>1</Multihop>
+        <HoldTime>10</HoldTime>
+        <KeepAliveTime>3</KeepAliveTime>
+      </BGPSession>
+      <BGPSession>
+        <StartRouter>OCPSCH0104002MS</StartRouter>
+        <StartPeer>10.10.2.18</StartPeer>
+        <EndRouter>OCPSCH01040EELF</EndRouter>
+        <EndPeer>10.10.2.17</EndPeer>
+        <Multihop>1</Multihop>
+        <HoldTime>10</HoldTime>
+        <KeepAliveTime>3</KeepAliveTime>
+      </BGPSession>
+    </PeeringSessions>
+    <Routers xmlns:a="http://schemas.datacontract.org/2004/07/Microsoft.Search.Autopilot.Evolution">
+      <a:BGPRouterDeclaration>
+        <a:ASN>64536</a:ASN>
+        <a:Hostname>OCPSCH01040EELF</a:Hostname>
+        <a:Peers>
+          <BGPPeer>
+            <Address>10.10.1.18</Address>
+            <RouteMapIn i:nil="true"/>
+            <RouteMapOut i:nil="true"/>
+          </BGPPeer>
+          <BGPPeer>
+            <Address>10.10.2.18</Address>
+            <RouteMapIn i:nil="true"/>
+            <RouteMapOut i:nil="true"/>
+          </BGPPeer>
+        </a:Peers>
+        <a:RouteMaps/>
+      </a:BGPRouterDeclaration>
+      <a:BGPRouterDeclaration>
+        <a:ASN>64542</a:ASN>
+        <a:Hostname>OCPSCH0104001MS</a:Hostname>
+        <a:RouteMaps/>
+      </a:BGPRouterDeclaration>
+      <a:BGPRouterDeclaration>
+        <a:ASN>64543</a:ASN>
+        <a:Hostname>OCPSCH0104002MS</a:Hostname>
+        <a:RouteMaps/>
+      </a:BGPRouterDeclaration>
+    </Routers>
+  </CpgDec>
+```
 
 ### Verify Minigraph Integrity
 Minigraph is thus a broken minigraph could lead to multiple or all SONiC feature not functioning correctly.
