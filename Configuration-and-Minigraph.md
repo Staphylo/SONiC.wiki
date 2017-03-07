@@ -279,6 +279,7 @@ The application configuration file for each docker / SONiC feature are automatic
  - Config for base OS applications are managed by ```systemctl```. The script and service definitions can be found at ```/etc/systemd/system/*-config.service```.
  - Config script for docker-contained application is at ```/usr/bin/config.sh```. This script is called upon every time when container is started or restarted.
 
+### Useful commands
 
 - If you update the minigraph or other user configuration and want to regenerate config – 
   - For base image application, rerun the configuration service: ```systemctl start interfaces-config```, then restart container if needed: systemctl restart swss
@@ -294,3 +295,33 @@ The application configuration file for each docker / SONiC feature are automatic
 
 
 ## Minigraph Auto Update
+
+SONiC has implemented a feature to let the box automatically download the minigraph from a graph service, for the purpose of support pure-automatic deployment. 
+
+The workflow for the minigraph download is simple, as illustrated in the following figure. The switch gets the template of graph service URL from DHCP server as a custom option (option 225), combine the template with its hostname to become the full graph service URL, then download the minigraph and put it at ```/etc/sonic/minigraph.xml```.
+
+![<sonic-get-graph.png>](https://raw.githubusercontent.com/Azure/SONiC/gh-pages/images/sonic-get-graph.png)
+
+This feature is disabled by default. To enable it, set ```ENABLE_GRAPH_SERVICE=y``` when building the image. It is also possible to enable this service run-time by modify ```/etc/updategraph.conf``` into one of the following values:
+
+- For static service URL scenario (no DHCP):
+    
+    ``` 
+enabled=true
+src="http://10.2.10.2/minigraph.xml"    
+    ```
+
+- For DHCP scenario (service URL is updated upon every DHCP option received):
+ 
+    ```
+enabled=true
+src=dhcp
+````
+
+- For first-time-only DHCP scenario (after got the URL from DHCP once write it into config as static):
+
+    ```
+enabled=true
+src=dhcp
+dhcp_as_static=true
+````
