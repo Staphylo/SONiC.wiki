@@ -1,4 +1,3 @@
-# SONiC Configuration and Minigraph
 
 SONiC is using device minigraph as a single entry to configure the box. The minigraph file is at ```/etc/sonic/minigraph.xml```. The actually configuration for each docker is automatically generated based on this file. 
 
