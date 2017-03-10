@@ -35,19 +35,19 @@ While the front panel port configurations of these devices may differ, they stil
   - Each `<VENDOR_NAME>/` directory contains one subdirectory per unique ONIE platform string, named `<ONIE_PLATFORM_STRING>/` (e.g., `x86_64-dell_s6000_s1220-r0`, `x86_64-mlnx_msn2700-r0`)
     - Each `<ONIE_PLATFORM_STRING>/` directory contains one subdirectory per unique hardware SKU, named `<HARDWARE_SKU>/` (e.g., `Force10-S6000`, `ACS-MSN2700`)
 
-    ```
-    device/
-    |-- <VENDOR_NAME>/
-    |   |-- <ONIE_PLATFORM_STRING>/
-    |   |   |-- <HARDWARE_SKU>/
-    |   |   |   |-- port_config.ini
-    |   |   |   |-- sai.profile
-    |   |   |-- plugins/
-    |   |   |   |-- eeprom.py
-    |   |   |   |-- sfputil.py
-    |   |   |-- fancontrol
-    |   |   |-- sensors.conf
-    ```
+ ```
+ device/
+ |-- <VENDOR_NAME>/
+ |   |-- <ONIE_PLATFORM_STRING>/
+ |   |   |-- <HARDWARE_SKU>/
+ |   |   |   |-- port_config.ini
+ |   |   |   |-- sai.profile
+ |   |   |-- plugins/
+ |   |   |   |-- eeprom.py
+ |   |   |   |-- sfputil.py
+ |   |   |-- fancontrol
+ |   |   |-- sensors.conf
+ ```
 
 * Files that are specific to a specific platform but are shared among all hardware SKU variations of the same platform as recognized by ONIE should be placed directly under the appropriate `<ONIE_PLATFORM_STRING>/` directory.
 * Files that are specific to a specific hardware SKU (port_config.ini, etc.) should be placed under the appropriate `<HARDWARE_SKU>/` directory within the appropriate `<ONIE_PLATFORM_STRING>/` directory.
