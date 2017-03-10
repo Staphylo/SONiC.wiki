@@ -138,8 +138,8 @@ While the front panel port configurations of these devices may differ, they stil
 	 ```
 
 - **port_config.ini**
-  - Text file providing a SKU-specific mapping between SONiC port aliases, ASIC lanes and vendor port names.
-  - Format: One line per port; Three columns, each separated by whitespace. First column provides SONiC alias for port. Second column is a comma-delimited list of the ASIC lanes connected to port. Third column provides vendor's name for port.
+  - Text file providing a SKU-specific mapping between SONiC port names, ASIC lanes and vendor port aliases.
+  - Format: One line per port; Three columns, each separated by whitespace. First column provides SONiC name for port. Second column is a comma-delimited list of the ASIC lanes connected to port. Third column provides vendor's alias for port.
   - Example:
   
     ```
