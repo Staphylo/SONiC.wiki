@@ -20,19 +20,19 @@
 
 ### Q: How can I get SONiC?
 
-A: If you clone the [sonic-buildimage repo](https://github.com/Azure/sonic-buildimage) and follow the instruction there, you should be able to produce the SONiC image yourself. Our Jenkins server also produce a regular build. So you can download the image there as well. The list of supported devices and ASICs are maintained [here](https://github.com/Azure/SONiC/wiki/Supported-Devices-and-Platforms). 
+**A**: If you clone the [sonic-buildimage repo](https://github.com/Azure/sonic-buildimage) and follow the instruction there, you should be able to produce the SONiC image yourself. Our Jenkins server also produce a regular build. So you can download the image there as well. The list of supported devices and ASICs are maintained [here](https://github.com/Azure/SONiC/wiki/Supported-Devices-and-Platforms). 
 
 ----------
 
 ### Q: How can I get the source code of SONiC?
 
-A: SONiC is fully open-sourced on github, and distributed under Apache License. It is maintained as multiple github repos instead of a single big repo for manageability reasons. The list of SONiC source code repos are maintained [here](https://github.com/Azure/SONiC/blob/gh-pages/sourcecode.md). 
+**A**: SONiC is fully open-sourced on github, and distributed under Apache License. It is maintained as multiple github repos instead of a single big repo for manageability reasons. The list of SONiC source code repos are maintained [here](https://github.com/Azure/SONiC/blob/gh-pages/sourcecode.md). 
 
 ----------
 
 ### Q: Why certain SAI implementation is only distributed as binary?
 
-A: SAI defines the common API supported by multiple ASIC vendors. The SAI implementation depends on individual vendor's SDK, which may not be open-sourced itself. Therefore, depending on the vendor's license model, SONiC may or may not be allowed to open source the SAI implementation. 
+**A**: SAI defines the common API supported by multiple ASIC vendors. The SAI implementation depends on individual vendor's SDK, which may not be open-sourced itself. Therefore, depending on the vendor's license model, SONiC may or may not be allowed to open source the SAI implementation. 
 
 ----------
 
@@ -46,7 +46,7 @@ A: SAI defines the common API supported by multiple ASIC vendors. The SAI implem
 
 ### Q: Which hardware platforms and ASIC chipset are you running SONiC on?
 
-A: SONiC supports all the ASICs that is supported by SAI. Those ASICs are available via various switch hardware through both ODMs and OEMs. Currently, SONiC focuses on single ASIC devices. 
+**A**: SONiC supports all the ASICs that is supported by SAI. Those ASICs are available via various switch hardware through both ODMs and OEMs. Currently, SONiC focuses on single ASIC devices. 
 
    You can find a full list of supported devices and platforms [here](https://github.com/Azure/SONiC/wiki/Supported-Devices-and-Platforms). 
 
@@ -54,31 +54,31 @@ A: SONiC supports all the ASICs that is supported by SAI. Those ASICs are availa
 
 ### Q. Does SONiC have its own hardware?
 
-A. No. SONiC is purely a software solution. 
+**A**. No. SONiC is purely a software solution. 
 
 ----------
 
 ### Q. How can I port SONiC on a new device?
 
-A. Please follow the [porting guide](https://github.com/Azure/SONiC/wiki/Porting-Guide). 
+**A**. Please follow the [porting guide](https://github.com/Azure/SONiC/wiki/Porting-Guide). 
 
 ----------
 
 ### Q. Is SONiC deployed in Microsoft datacenters today?
 
-A. Yes, SONiC is deployed in Microsoft production datacenters.
+**A**. Yes, SONiC is deployed in Microsoft production datacenters.
 
 ----------
 
 ### Q. How many devices are running SONiC?
 
-A. The deployment is growing from one datacetner to cross regions.  We plan to rapidly expand SONiC deployment over the coming months. 
+**A**. The deployment is growing from one datacetner to cross regions.  We plan to rapidly expand SONiC deployment over the coming months. 
 
 ----------
 
 ### Q. How is SONiC supported?
 
-A. SONiC is a community supported product.  Microsoft is committed to engage with community to keep SONiC relevant, reliable and stable.  We use it in our own production network.
+**A**. SONiC is a community supported product.  Microsoft is committed to engage with community to keep SONiC relevant, reliable and stable.  We use it in our own production network.
  
 Microsoft has no plans to sell SONiC to customers or provide any network engineering or development support.
 
@@ -86,7 +86,7 @@ Microsoft has no plans to sell SONiC to customers or provide any network enginee
 
 ### Q. What is the relationship between [Azure Cloud Switch](https://azure.microsoft.com/en-us/blog/microsoft-showcases-the-azure-cloud-switch-acs/) and SONiC? 
 
-A. Azure Cloud Switch was the previous project name of SONiC. That name has been deprecated. 
+**A**. Azure Cloud Switch was the previous project name of SONiC. That name has been deprecated. 
 
 ----------
 
@@ -95,4 +95,4 @@ A. Azure Cloud Switch was the previous project name of SONiC. That name has been
 
 ### Q. How can I contribute to SONiC? 
 
-A. SONiC welcome collaboration with the community in many different capacities.  Please check the contributors guide for details: https://github.com/Azure/SONiC/wiki
+**A**. SONiC welcome collaboration with the community in many different capacities.  Please check the contributors guide for details: https://github.com/Azure/SONiC/wiki
