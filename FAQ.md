@@ -2,13 +2,13 @@
 
 ### Q: What is SONiC?
 
-**A**: SONiC is a collection of networking software components required to have a fully functional L3 device. It is designed meet the requirements of cloud data center. It is fully open-sourced at OCP.
+**A**: SONiC is a collection of networking software components required to have a fully functional L3 device. It is designed meet the requirements of a cloud data center. It is fully open-sourced at OCP.
 
 ----------
 
 ### Q: What is SAI? What's the relationship between SONiC and SAI?
 
-**A**: SAI stands for "Switch Abstraction Interface". It is a common API that is supported by many switch ASIC vendors. SONiC uses SAI to program the ASIC. This enabled SONiC to work across multiple ASIC platform naturally. 
+**A**: SAI stands for "Switch Abstraction Interface". It is a common API that is supported by many switch ASIC vendors. SONiC uses SAI to program the ASIC. This enabled SONiC to work across multiple ASIC platforms naturally. 
 
 ----------
 
@@ -20,33 +20,33 @@
 
 ### Q: How can I get SONiC?
 
-**A**: If you clone the [sonic-buildimage repo](https://github.com/Azure/sonic-buildimage) and follow the instruction there, you should be able to produce the SONiC image yourself. Our Jenkins server also produce a regular build. So you can download the image there as well. The list of supported devices and ASICs are maintained [here](https://github.com/Azure/SONiC/wiki/Supported-Devices-and-Platforms). 
+**A**: If you clone the [sonic-buildimage repo](https://github.com/Azure/sonic-buildimage) and follow the instructions there, you should be able to produce the SONiC image yourself. Our Jenkins server also produces a regular build. So you can download the image there as well. The list of supported devices and ASICs are maintained [here](https://github.com/Azure/SONiC/wiki/Supported-Devices-and-Platforms). 
 
 ----------
 
-### Q: How can I get the source code of SONiC?
+### Q: How can I get the SONiC source code?
 
-**A**: SONiC is fully open-sourced on github, and distributed under Apache License. It is maintained as multiple github repos instead of a single big repo for manageability reasons. The list of SONiC source code repos are maintained [here](https://github.com/Azure/SONiC/blob/gh-pages/sourcecode.md). 
-
-----------
-
-### Q: Why certain SAI implementation is only distributed as binary?
-
-**A**: SAI defines the common API supported by multiple ASIC vendors. The SAI implementation depends on individual vendor's SDK, which may not be open-sourced itself. Therefore, depending on the vendor's license model, SONiC may or may not be allowed to open source the SAI implementation. 
+**A**: SONiC is fully open-sourced on GitHub, and distributed under Apache License. It is maintained as multiple repositories instead of a single big repo for manageability reasons. The list of SONiC source code repos is maintained [here](https://github.com/Azure/SONiC/blob/gh-pages/sourcecode.md). 
 
 ----------
 
-### Q: Does the SONiC offer Linux options, and/or can it be customized?
+### Q: Why are certain SAI implementations only distributed in binary form?
 
-**A**: Today (March, 2017) SONiC requires Linux kernel 3.16.  We built and tested on Debian Linux, but theoretically any distribution could be supported.  It is fully open sourced and can be customized by users.  A contributor’s guide is posted to cover how to add documentation, code and report and fix bugs. 
+**A**: SAI defines the common API supported by multiple ASIC vendors. The SAI implementation depends on each individual vendor's SDK, which may not be open-sourced itself. Therefore, depending on the vendor's license model, SONiC may or may not be allowed to open source the SAI implementation. 
+
+----------
+
+### Q: Does SONiC offer Linux options, and/or can it be customized?
+
+**A**: Today (March, 2017) SONiC requires Linux kernel 3.16.  We built and tested on Debian Linux, but theoretically any distribution could be supported.  It is fully open sourced and can be customized by users.  A contributor’s guide is posted to cover how to add documentation and code as well as report and fix bugs. 
 
 ----------
 
 [comment]: Hardware
 
-### Q: Which hardware platforms and ASIC chipset are you running SONiC on?
+### Q: Which hardware platforms and ASIC chipsets are you running SONiC on?
 
-**A**: SONiC supports all the ASICs that is supported by SAI. Those ASICs are available via various switch hardware through both ODMs and OEMs. Currently, SONiC focuses on single ASIC devices. 
+**A**: SONiC supports all the ASICs that are supported by SAI. Those ASICs are available via various switch hardware through both ODMs and OEMs. Currently, SONiC focuses on single ASIC devices. 
 
    You can find a full list of supported devices and platforms [here](https://github.com/Azure/SONiC/wiki/Supported-Devices-and-Platforms). 
 
@@ -58,7 +58,7 @@
 
 ----------
 
-### Q. How can I port SONiC on a new device?
+### Q. How can I port SONiC to a new device?
 
 **A**. Please follow the [porting guide](https://github.com/Azure/SONiC/wiki/Porting-Guide). 
 
@@ -78,7 +78,7 @@
 
 ### Q. How is SONiC supported?
 
-**A**. SONiC is a community supported product.  Microsoft is committed to engage with community to keep SONiC relevant, reliable and stable.  We use it in our own production network.
+**A**. SONiC is a community supported product.  Microsoft is committed to engage with the community to keep SONiC relevant, reliable and stable.  We use it in our own production network.
  
 Microsoft has no plans to sell SONiC to customers or provide any network engineering or development support.
 
@@ -95,4 +95,4 @@ Microsoft has no plans to sell SONiC to customers or provide any network enginee
 
 ### Q. How can I contribute to SONiC? 
 
-**A**. SONiC welcome collaboration with the community in many different capacities.  Please check the contributors guide for details: https://github.com/Azure/SONiC/wiki
+**A**. SONiC welcome collaboration with the community in many different capacities.  Please check the contributor's guide for details: https://github.com/Azure/SONiC/wiki
