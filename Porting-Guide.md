@@ -3,21 +3,40 @@
 ## Description/Scope
 
 SONiC is designed to be portable to a variety of network devices. Among devices, the majority of platform-dependent code involves controlling the ASIC, which SONiC handles via the [Switch Abstraction Interface (SAI)](https://github.com/opencomputeproject/SAI).
-However, many devices share the same ASIC platform, and only differ in other device-specific hardware components which may require custom device drivers and/or configuration files which are loaded when the system is initialized.
+However, many devices share the same ASIC platform, and only differ in other device-specific hardware components which require custom device drivers and/or configuration files which are loaded when the system is initialized.
 This guide describes requirements and general guidelines to follow when porting SONiC to a new device *that contains a supported ASIC platform*. Therefore, the remainder of this document assumes the device you are porting for contains an ASIC platform that SONiC currently supports.
 
 
 ## Introduction
 
-As mentioned above, to port SONiC to a new device, you will need to provide device-specific configuration files and optionally, any device-specific hardware drivers necessary to initialize your device properly.
-All device-specific changes will be made in the [sonic-buildimage](https://github.com/Azure/sonic-buildimage) repository.
+As mentioned above, to port SONiC to a new device, you will need to provide device-specific hardware drivers as well as device-specific configuration files to initialize your device properly. All device-specific changes will be made in the [sonic-buildimage](https://github.com/Azure/sonic-buildimage) repository.
 
 
 ## Platform Drivers
 
-If the device you're porting requires custom device drivers in order to configure sysfs for device specific components, these modules should be placed in the appropriate directory under the `platform/` directory [here](https://github.com/Azure/sonic-buildimage/tree/master/platform).
-Device drivers added to SONiC must abide by the following rules:
+You are required to provide drivers to expose your device-specific hardware via sysfs to allow SONiC to communicate with them. Below is a list of drivers that are required along with their required feature sets.
 
+- QSFP transceivers
+  - Read/write from/to EEPROMs
+  - Enable/disable low-power mode
+  - Reset transceiver
+  - Query transceiver module presence
+  - Detect interrupt
+- Sensors
+  - Generate alarms at critical values
+- Front panel port status LEDs
+  - Control LED state
+
+These modules should be placed in the appropriate directory under the `platform/` directory [here](https://github.com/Azure/sonic-buildimage/tree/master/platform).
+
+SONiC images are compiled by ASIC manufacturer, and as such are designed to be installed on any supported device running that ASIC. Therefore, all platform modules for all devices running that ASIC are compiled into one image. The appropriate platform drivers are installed on the first boot of the device upon detection of the device's SKU.
+
+In your module's .mk makefile you are able to specify which Debian package(s) are built and compiled into the images for which platform (by ONIE platform string). Also note that the same platform driver can be installed on multiple platforms; simply specify each platform in your module's .mk makefile.
+
+Device-specific platform drivers added to SONiC must abide by the following rules:
+
+1. Drivers must be packaged into one or more Debian packages (.deb)
+1. All dependencies of the module must be specified in the Debian package, as they will be downloaded and compiled into the SONiC image, *not* at install time
 1. Drivers must **not** require a reboot after installation
 1. Drivers must support both initialization **and** deinitialization (required to allow for updating drivers on a running system in the future)
 
@@ -49,8 +68,8 @@ While the front panel port configurations of these devices may differ, they stil
  |   |   |-- sensors.conf
  ```
 
-* Files that are specific to a specific platform but are shared among all hardware SKU variations of the same platform as recognized by ONIE should be placed directly under the appropriate `<ONIE_PLATFORM_STRING>/` directory.
-* Files that are specific to a specific hardware SKU (port_config.ini, etc.) should be placed under the appropriate `<HARDWARE_SKU>/` directory within the appropriate `<ONIE_PLATFORM_STRING>/` directory.
+* Files that are specific to a unique platform but are shared among all hardware SKU variations of the same platform as recognized by ONIE should be placed directly under the appropriate `<ONIE_PLATFORM_STRING>/` directory.
+* Files that are specific to a unique hardware SKU (port_config.ini, etc.) should be placed under the appropriate `<HARDWARE_SKU>/` directory within the appropriate `<ONIE_PLATFORM_STRING>/` directory.
 
 ### Common Device-Specific File Details
 
@@ -75,66 +94,91 @@ While the front panel port configurations of these devices may differ, they stil
 - **sensors.conf**
   - Libsensors configuration file. Used to configure sensor output from sensord daemon.
   - Format: Specified in the [sensors.conf documentation](https://linux.die.net/man/5/sensors.conf)
+  - Requirements:
+    - Provide clear and understandable labels for each sensor
+	- Define critical values for each sensor. These can be defined either in this file or in hardware, as long as alarms are generated
   - Example:
   
     ```
-	# libsensors configuration file
-    # --------------------------------------------------
-    #
+	# libsensors configuration file 
+    # ----------------------------------------------
+    #   
+        
+    bus "i2c-2" "SCD SMBus master 0 bus 0"
+    bus "i2c-3" "SCD SMBus master 0 bus 1"
+    bus "i2c-5" "SCD SMBus master 0 bus 3"
+    bus "i2c-6" "SCD SMBus master 0 bus 4"
+    bus "i2c-7" "SCD SMBus master 0 bus 5"
     
-    # tmp75-i2c-11-4c has sensors close to Networking ASIC.
-    # tmp75-i2c-11-4d has sensors close to NIC.
-    # tmp75-i2c-11-4e is an ambient temperature sensor.
+    chip "k10temp-pci-00c3"
+        label temp1 "Cpu temp sensor"
     
-    chip "tmp75-*"
-         set temp1_max 50
-         set temp1_max_hyst 25
+    chip "lm73-i2c-3-48"
+        label temp1 "Rear Temp Sensor"
+        set temp1_max 65 
+        #set temp1_max_alarm 75 # read-only
     
-    # emc1403-i2c-10-4d has following temperature sensors:
-    # temp1: CPU0 external Temp Sensor
-    # temp2: CPU1 external Temp Sensor
-    # temp3: CPU Internal DTS (Internal die, max of all die readings)
+    chip "lm86-i2c-2-4c"
+        label temp1 "Board Temp Sensor"
+        set temp1_max 65 
+        set temp1_crit 75
     
-    chip "emc1403-*"
-         set temp1_crit 85
-         set temp1_max 50
-         set temp2_crit 85
-         set temp2_max 50
-         set temp3_crit 85
-         set temp3_max 50
+        label temp2 "Front-panel Temp Sensor"
+        set temp2_max 65
+        set temp2_crit 75
+        
+    chip "pmbus-i2c-3-4e"
+        label temp1 "Power Controller Sensor 1"
+        set temp1_max 60
+        set temp1_crit 70
+        
+        label temp2 "Power Controller Sensor 2"
+        set temp2_max 60
+        set temp2_crit 70
     
-    chip "max6620-i2c-*-2a"
-         ignore fan3
-         ignore fan4
+        ignore curr1
+        
+    chip "pmbus-i2c-5-58"
+        label temp1 "Power Supply 1 Sensor 1"
+        set temp1_max 60
+        set temp1_crit 70
     
-    chip "w83627dhg-*"
-         label in0 "VCore 1"
-         label in1 "VCore 2"
-         set in0_min 0
-         set in0_max 1.74
-         set in1_min 0
-         set in1_max 1.74
-         ignore fan1
-         ignore fan2
-         ignore fan3
-         ignore fan4
-         ignore fan5
-         ignore in4
-         ignore in5
-         ignore in6
-         ignore temp1
-         ignore temp2
-         ignore temp3
-         ignore cpu0_vid
-         ignore intrusion0
+        label temp2 "Power Supply 1 Sensor 2"
+        set temp2_max 60
+        set temp2_crit 70
     
-    chip "jc42-*"
-         set temp1_max 50
-         set temp1_crit 85
+        ignore temp3
     
-    chip "dni_dps460-*"
-         set temp1_max 50
-         set temp2_max 50
+        set in1_max 250
+        set in1_crit 255
+        set power1_max 525
+        set power2_max 460
+        set power2_crit 462
+        set curr1_max 5.28
+        set curr1_crit 5.30
+        set curr2_max 36
+        set curr2_crit 37
+        
+    chip "pmbus-i2c-6-58"
+        label temp1 "Power Supply 2 Sensor 1"
+        set temp1_max 60
+        set temp1_crit 70
+    
+        label temp2 "Power Supply 2 Sensor 2"
+        set temp2_max 60
+        set temp2_crit 70
+        
+        ignore temp3
+    
+        set in1_max 250
+        set in1_crit 255
+        set power1_max 525
+        set power2_max 460
+        set power2_crit 462
+        set curr1_max 5.28
+        set curr1_crit 5.30
+        set curr2_max 36
+        set curr2_crit 37
 	 ```
 
 - **port_config.ini**
@@ -185,10 +229,10 @@ While the front panel port configurations of these devices may differ, they stil
   
 - **plugins/eeprom.py**
   - Python module providing a platform-specific class for retrieving information from the system EEPROM
-  - Format: Python module that must implement the class `board`
+  - Format: Python module that must implement the class `board` which communicates with your system EEPROM
   - Example:
   
 - **plugins/sfputil.py**
-  - Python module providing a platform-specific class for retrieving and modifying SFP transceiver-related state, including the ability to reset transceivers, check for presence of a transceiver and configure transceivers for low-power mode
-  - Format: Python module that must implement the class `sfputil`
+  - Python module providing a platform-specific class for retrieving and modifying SFP transceiver-related state, including the ability to reset transceivers, check for presence of a transceiver module and configure transceivers for low-power mode
+  - Format: Python module that must implement the class `sfputil` which communicates with your QSFP device driver
   - Example:
