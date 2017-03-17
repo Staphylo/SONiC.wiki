@@ -93,6 +93,9 @@ Actions to be taken:
 Script located at `sonic-buildimage/files/initramfs-tools/union-mount.j2` mounts aufs, docker and log file systems on the post boot stage of SONiC load. It needs to be updated to use current installation components which will now be located inside the version-specific directory. The full list of mounts are in the chapter [link| Mounts].  
 Maybe it will be needed to change `slave.mk` to let j2 template processor access the installation revision hash.
 
+## SONiC installation management utility
+TBD
+
 ## Open questions
 1. Clarify: when installation while not the most recent version is running - remove the one which is not running now?
 2. Add a switch to force initial installation. Something like
