@@ -228,11 +228,11 @@ While the front panel port configurations of these devices may differ, they stil
   - Example:
   
 - **plugins/eeprom.py**
-  - Python module providing a platform-specific class for retrieving information from the system EEPROM
-  - Format: Python module that must implement the class `board` which communicates with your system EEPROM
+  - Python module providing a unified API for interfacing with your system EEPROM driver
+  - Format: Python module that must implement the class `board` which communicates with your system EEPROM driver
   - Example:
   
 - **plugins/sfputil.py**
-  - Python module providing a platform-specific class for retrieving and modifying SFP transceiver-related state, including the ability to reset transceivers, check for presence of a transceiver module and configure transceivers for low-power mode
+  - Python module providing a unified API for interfacing with your SFP platform module. Class should support all features described above, such as the ability to reset transceivers, check for presence of a transceiver module and configure transceivers for low-power mode, etc.
   - Format: Python module that must implement the class `sfputil` which communicates with your QSFP device driver
   - Example:
