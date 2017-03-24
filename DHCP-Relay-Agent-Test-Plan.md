@@ -47,5 +47,5 @@ The number of DHCP servers you define is up to you and your testing requirements
 
 # How to Run Test
 ```
-$ ansible-playbook -i str --limit <switch_running_relay_agent> test_sonic.yml --become --tags dhcp_relay --extra-vars "ptf_host=<IP_address_of_PTF_container>"
+$ ansible-playbook test_sonic.yml -i str --limit <switch_running_relay_agent> --become --tags dhcp_relay --extra-vars "ptf_host=<IP_address_of_PTF_container>"
 ```
