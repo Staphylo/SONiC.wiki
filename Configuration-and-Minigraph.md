@@ -125,7 +125,7 @@ All the **links** start and end at the device and **Metadata** associated with a
 
 ### DeviceDataPlaneInfo
 
-All the device data plane information are defined in the `<DpgDec>` session, including **IP addresses**, **Port channel settings**, **Vlan definitions**, and **Acl attaching information**.
+All the device data plane information are defined in the `<DpgDec>` session, including **IP addresses**, **Port channel settings**, **Vlan definitions**, and **ACL attaching information**.
 
 Please note the ```AclInterfaces``` element in minigraph only contains the mapping from ACL table names to interfaces. The detailed ACL tables are defined with same table names in another file, `/etc/sonic/acl.json`, following [OpenConfig Yang model](https://github.com/openconfig/public/blob/master/release/models/acl/openconfig-acl.yang).
 
