@@ -125,7 +125,9 @@ All the **links** start and end at the device and **Metadata** associated with a
 
 ### DeviceDataPlaneInfo
 
-All the device data plane information are defined in the `<DpgDec>` session, including **IP addresses**, **Port channel settings**, and **Vlan definitions**.
+All the device data plane information are defined in the `<DpgDec>` session, including **IP addresses**, **Port channel settings**, **Vlan definitions**, and **Acl attaching information**.
+
+Please note the ```AclInterfaces``` element in minigraph only contains the mapping from ACL table names to interfaces. The detailed ACL tables are defined with same table names in another file, `/etc/sonic/acl.json`, following [OpenConfig Yang model](https://github.com/openconfig/public/blob/master/release/models/acl/openconfig-acl.yang).
 
 ```
   <DpgDec>
@@ -190,6 +192,18 @@ All the device data plane information are defined in the `<DpgDec>` session, inc
           <Prefix>10.10.2.1/30</Prefix>
         </IPInterface>
       </IPInterfaces>
+      <AclInterfaces>
+        <AclInterface>
+          <AttachTo>ERSPAN</AttachTo>
+          <InAcl>everflow</InAcl>
+        </AclInterface>
+        <AclInterface>
+          <AttachTo>
+            PortChannel01;PortChannel02
+          </AttachTo>
+          <InAcl>data_acl</InAcl>
+        </AclInterface>
+      </AclInterfaces>
       ...
     </DeviceDataPlaneInfo>
   </DpgDec>
@@ -300,28 +314,30 @@ SONiC has implemented a feature to let the box automatically download the minigr
 
 The workflow for the minigraph download is simple, as illustrated in the following figure. The switch gets the template of graph service URL from DHCP server as a custom option (option 225), combine the template with its hostname to become the full graph service URL, then download the minigraph and put it at ```/etc/sonic/minigraph.xml```.
 
+The same workflow is also used to download ACL definition json if configured, with DHCP custom option 226. 
+
 ![<sonic-get-graph.png>](https://raw.githubusercontent.com/Azure/SONiC/gh-pages/images/sonic-get-graph.png)
 
 This feature is disabled by default. To enable it, set ```ENABLE_GRAPH_SERVICE=y``` when building the image. It is also possible to enable this service run-time by modify ```/etc/updategraph.conf``` into one of the following values:
 
 - For static service URL scenario (no DHCP):
     
-    ``` 
+    `
 enabled=true
 src="http://10.2.10.2/minigraph.xml"    
-    ```
+`
 
 - For DHCP scenario (service URL is updated upon every DHCP option received):
  
-    ```
+    `
 enabled=true
 src=dhcp
-````
+`
 
 - For first-time-only DHCP scenario (after got the URL from DHCP once write it into config as static):
 
-    ```
+    `
 enabled=true
 src=dhcp
 dhcp_as_static=true
-````
+`
