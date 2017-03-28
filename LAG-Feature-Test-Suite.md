@@ -25,13 +25,10 @@
 [Teamd documentation](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/ch-Configure_Network_Teaming.html)
 N/A
 
-##Overview
-The purpose to test functionality of the SONIC switch DUT when LAG is configured, closely resembling production environment.
-The test assumes all necessary configuration, including LAG configuration, BGP routes, are already pre-configured on the SONIC switch before test runs.
+# Overview
+This LAG feature test suite is targeting on testing basic LAG feature functionalities on SONiC. In our testbed, 't0', 't1-lag' and 't0-64' have LAG configurations. This test suite includes several basic tests - FIB test, min-link test, and LACP test. Each test covers a basic functionality of LAG feature and ensures the switch works as expected under production scenarios.
 
-The test will validate that traffic is properly routed, according to the routes and LAG setup, i.e. packets are forwarded through expected LAG-member-ports.
-
-###Scope
+# Testbed
 ---------
 
 The test is targeting a running SONIC system with fully functioning configuration.
