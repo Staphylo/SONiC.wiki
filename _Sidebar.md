@@ -11,8 +11,8 @@
   * [Building SONiC](https://github.com/Azure/sonic-buildimage/blob/master/README.md)
   * [[Porting Guide]]
   * [Testing Guide](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
-    * [[LAG Feature Test Suite]]
-    * [[VLAN Feature Test Suite]]
+    * [[LAG Test Suite]]
+    * [[VLAN Test Suite]]
   * [[Developing Guide]]
 * [[Features and Roadmap]]
 * Talks
