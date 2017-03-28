@@ -65,6 +65,7 @@ While the front panel port configurations of these devices may differ, they stil
  |   |   |   |-- eeprom.py
  |   |   |   |-- sfputil.py
  |   |   |-- fancontrol
+ |   |   |-- installer.conf
  |   |   |-- sensors.conf
  ```
 
@@ -91,6 +92,20 @@ While the front panel port configurations of these devices may differ, they stil
     MINSTOP=hwmon2/device/pwm2=22 hwmon2/device/pwm1=22
     ```
 
+- **installer.conf**
+  - Configuration file for ONIE installer; allows for configuration of console device, port and speed as well as appending to the kernel command line
+  - Format: Key/value pairs in the form `<KEY>=<VALUE>`, one per line
+  - Requirements:
+    - Must configure console port appropriately
+  - Example:
+
+    ```
+    CONSOLE_PORT=0x2f8
+    CONSOLE_DEV=1
+    CONSOLE_SPEED=9600
+    ONIE_PLATFORM_EXTRA_CMDLINE_LINUX="acpi_enforce_resources=lax acpi=noirq"
+    ```
+
 - **sensors.conf**
   - Libsensors configuration file. Used to configure sensor output from sensord daemon.
   - Format: Specified in the [sensors.conf documentation](https://linux.die.net/man/5/sensors.conf)
@@ -100,7 +115,7 @@ While the front panel port configurations of these devices may differ, they stil
   - Example:
   
     ```
-	# libsensors configuration file 
+    # libsensors configuration file 
     # ----------------------------------------------
     #   
         
@@ -187,7 +202,7 @@ While the front panel port configurations of these devices may differ, they stil
   - Example:
   
     ```
-	# name          lanes             alias
+    # name          lanes             alias
     Ethernet0       29,30,31,32       fortyGigE0/0
     Ethernet4       25,26,27,28       fortyGigE0/4
     Ethernet8       37,38,39,40       fortyGigE0/8
