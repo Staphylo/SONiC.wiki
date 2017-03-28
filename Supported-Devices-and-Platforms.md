@@ -12,12 +12,12 @@ Following is the list of platforms that support SONiC. Last updated Feb 2017.
 | Dell     | S6000-ON<sup>3</sup>  | Broadcom          | Trident2          |  32x40G             | [SONiC-ONIE-Broadcom](https://sonic-jenkins.westus.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all/lastSuccessfulBuild/artifact/target/sonic-broadcom.bin)      |
 | Dell     | S6100-ON<sup>3</sup>  | Broadcom          | Tomahawk          |  64x40G <sup>1</sup>| [SONiC-ONIE-Broadcom](https://sonic-jenkins.westus.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all/lastSuccessfulBuild/artifact/target/sonic-broadcom.bin)             |
 | Dell     | Z9100-ON<sup>3</sup>  | Broadcom          | Tomahawk          |  32x100G            | [SONiC-ONIE-Broadcom](https://sonic-jenkins.westus.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all/lastSuccessfulBuild/artifact/target/sonic-broadcom.bin)             |
+| Edge-core| AS7512-32X        | Cavium            | XPliant CNX880**  |  32X100G            | [SONiC-ONIE-Cavium](https://sonic-jenkins.westus.cloudapp.azure.com/job/cavium/job/buildimage-cavm-all/lastSuccessfulBuild/artifact/target/sonic-cavium.bin)             |
 | Embedway | ES6428A-X48Q2H4   | Centec            | Goldengate        | 4x100G + 2x40G + 48x10G | [SONiC-ONIE-Centec](https://sonic-jenkins.westus.cloudapp.azure.com/job/centec/job/buildimage-centec-all/lastSuccessfulBuild/artifact/target/sonic-centec.bin)
 | Ingrasys | S9100-32X         | Broadcom          | Tomahawk          |  32x100G            | [SONiC-ONIE-Broadcom](https://sonic-jenkins.westus.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all/lastSuccessfulBuild/artifact/target/sonic-broadcom.bin)             |
-| Edge-core| AS7512-32X        | Cavium            | XPliant CNX880**  |  32X100G            | [SONiC-ONIE-Cavium](https://sonic-jenkins.westus.cloudapp.azure.com/job/cavium/job/buildimage-cavm-all/lastSuccessfulBuild/artifact/target/sonic-cavium.bin)             |
 | Marvell  | RD-BC3-4825G6CG-A<sup>4</sup> | Marvell           | Prestera 98CX84xx |  6x100G+48x25G      |            |
 | Marvell  | RD-ARM-48XG6CG-A<sup>4</sup>  | Marvell           | Prestera 98EX54xx |  6x100G+48x10G      |            |
-| Mellanox | SN2700            | Mellanox          | Spectrum          |  32x100G            |  [SONiC-ONIE-Mellanox](https://sonic-jenkins.westus.cloudapp.azure.com/job/mellanox/job/buildimage-mlnx-all/lastSuccessfulBuild/artifact/target/sonic-mellanox.bin)            |
+| Mellanox | SN2700            | Mellanox          | Spectrum          |  32x100G            |  [SONiC-ONIE-Mellanox](https://sonic-jenkins.westus.cloudapp.azure.com/job/mellanox/job/buildimage-mlnx-all/189/artifact/target/sonic-mellanox.bin)            |
 
 
 Note:
