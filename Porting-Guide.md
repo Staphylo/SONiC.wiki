@@ -69,7 +69,7 @@ While the front panel port configurations of these devices may differ, they stil
  |   |   |-- sensors.conf
  ```
 
-* Files that are specific to a unique platform but are shared among all hardware SKU variations of the same platform as recognized by ONIE should be placed directly under the appropriate `<ONIE_PLATFORM_STRING>/` directory.
+* Files that are specific to a unique platform as recognized by ONIE but are shared among all hardware SKU variations of said platform should be placed directly under the appropriate `<ONIE_PLATFORM_STRING>/` directory.
 * Files that are specific to a unique hardware SKU (port_config.ini, etc.) should be placed under the appropriate `<HARDWARE_SKU>/` directory within the appropriate `<ONIE_PLATFORM_STRING>/` directory.
 
 ### Common Device-Specific File Details
