@@ -25,3 +25,7 @@ Please report issues [here](https://github.com/Azure/SONiC/issues) and include a
 
 ### Presentations
  * [OCP Summit 2016 SONiC Presentation](https://github.com/Azure/SONiC/wiki/files/talks/SAI-SONiC-OCP-Summit-Mar16-shared.pdf)
+
+Join the mailing list: https://groups.google.com/forum/#!forum/sonicproject
+
+Join the Slack discussion group: sonicswitch.slack.com
