@@ -244,10 +244,73 @@ While the front panel port configurations of these devices may differ, they stil
   
 - **plugins/eeprom.py**
   - Python module providing a unified API for interfacing with your system EEPROM driver
-  - Format: Python module that must implement the class `board` which communicates with your system EEPROM driver
+  - Format: Python module that must implement the class `board` which must inherit from `eeprom_tlvinfo.TlvInfoDecoder`, which communicates with your system EEPROM driver
   - Example:
+    ```
+    #!/usr/bin/env python
+    
+    #############################################################################
+    # Mellanox
+    #
+    # Platform and model specific eeprom subclass, inherits from the base class,
+    # and provides the followings:
+    # - the eeprom format definition
+    # - specific encoder/decoder if there is special need
+    #############################################################################
+    
+    try:
+        import exceptions
+        import binascii
+        import time
+        import optparse
+        import warnings
+        import os
+        import sys
+        import eeprom_base
+        import eeprom_tlvinfo
+        import subprocess
+    except ImportError, e:
+        raise ImportError (str(e) + "- required module not found")
+    
+    class board(eeprom_tlvinfo.TlvInfoDecoder):
+    
+        _TLV_INFO_MAX_LEN = 256
+    
+        def __init__(self, name, path, cpld_root, ro):
+            self.eeprom_path = "/bsp/eeprom/sys_eeprom"
+            super(board, self).__init__(self.eeprom_path, 0, '', True)
+    ```
   
 - **plugins/sfputil.py**
   - Python module providing a unified API for interfacing with your SFP platform module. Class should support all features described above, such as the ability to reset transceivers, check for presence of a transceiver module and configure transceivers for low-power mode, etc.
-  - Format: Python module that must implement the class `sfputil` which communicates with your QSFP device driver
+  - Format: Python module that must implement the class `sfputil` which must inherit from `sfputilbase`, which communicates with your QSFP device driver
   - Example:
+    ```
+    #!/usr/bin/env python
+    
+    try:
+        from sonic_sfp.sfputilbase import sfputilbase
+    except ImportError, e:
+        raise ImportError (str(e) + "- required module not found")
+    
+    
+    class sfputil(sfputilbase):
+        """Platform specific sfputil class"""
+    
+        port_start = 0
+        port_end = 31
+        ports_in_block = 32
+    
+        eeprom_offset = 20
+    
+        port_to_eeprom_mapping = {}
+    
+        _qsfp_ports = range(0, ports_in_block + 1)
+    
+        def __init__(self, port_num):
+            # Override port_to_eeprom_mapping for class initialization
+            eeprom_path = '/sys/class/i2c-adapter/i2c-{0}/{0}-0050/eeprom'
+            for x in range(0, self.port_end + 1):
+                self.port_to_eeprom_mapping[x] = eeprom_path.format(x + self.eeprom_offset)
+            sfputilbase.__init__(self, port_num)
+    ```
