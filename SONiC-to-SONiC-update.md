@@ -1,29 +1,29 @@
 # SONiC-to-SONiC update design
-The scope SONiC-to-SONiC update feature is to [**TODO:** paraphrase] provide the possibility to update the switch software of running switch without having to reboot the switch and interrupt the traffic flow.
+The SONiC-to-SONiC update feature enables software update of the running switch without having to reboot it and interrupt the traffic flow.
 
 ## Overview
-S-2-S update in general will include three phases:
+SONiC-to-SONiC update in general includes three steps:
 
-1. Download new software
-2. Execute update (while switch continues to run the old software and process traffic)
+1. Download of the new software
+2. Execution of the update (while the switch continues to run the old software and process traffic)
 3. Reboot to activate the new software
 
-Switch software is all included into one file called [ONE Image](). Download could be done in any available way (wget, scp, etc).  
-To run the update the downloaded file needs to be executed. For example:  
+All the switch software is contained in one file called [ONE Image](). Download could be done in any available way (wget, scp, etc).  
+Execute the downloaded file to run the update. For example:  
 
     sh sonic-image.bin  
 
-Reboot will not happen automatically after the update. User can do the manual reboot after the update or schedule it for any time. After reboot the new software will be loaded by default while the previous software will still remain on the switch as a fail over backup [**TODO:** review last sentence].  
-*Note:* there should be available writable file system with the enough free space to hold the new SONiC image and some spare space to unpack the image [**TODO:** Calculate and specify rough free space expectations].
+The system will not reboot automatically after the update. User can manually reboot it after the update or schedule it for any time later. After the reboot the new software will load by default, while the previous software version will still remain on the switch as a fail over backup.
+Note: there should be a writable file system available with sufficient free space to keep the new SONiC image and some spare space to unpack the image [**TODO:** Calculate and specify rough free space expectations].
 
 ## General approach
-- Update will be initiated by running the SONiC ONE Image on the switch
-- Update could be initiated on either switch running SONiC or in ONIE Rescue console
-- During and after the update switch can run normally. New image will be loaded only after reboot.
+- Update is initiated by running SONiC ONE Image on the switch
+- Update can be initiated in either switch running SONiC or in the ONIE Rescue console
+- Switch runs normally during and after the update. New image will be loaded only after reboot
 - Reboot will not be invoked by the update scripts
-- Number of the recent installations kept on device: 2
-- Each installation will reside on the /dev/sda3 in the separate directory. Directory name: “image-xxx” (where xxx is the build hash or SONiC version+hash – **TBD**)
-- The most recent installation will be marked in GRUB to load by default. The oldest or not running one (if total count is 2) will be removed from GRUB and from the disk.
+- Number of recent installations that are kept on the device: 2
+- Each installation reside on `/dev/sda3` in the separate directory. Directory name is “image-xxx” (where xxx is the build hash or SONiC version+hash – **TBD**)
+- The most recent installation will be marked in GRUB to load by default. The oldest or the not running one (if the total count is 2) will be removed from GRUB and from the disk.
 
 ## Technical details
 
@@ -56,48 +56,41 @@ The list of directories and files to be placed under the installation specific d
 
 ## Implementation
 
-ONE Image installation process needs to be changed in order to implement the concept of SONiC-to-SONiC update.  
-The most of the installation processes is implemented in the `install.sh` script. This script is a part of the ONE Image package.
+Installation process of the ONE Image needs to be changed in order to implement the concept of the SONiC-to-SONiC update.  
+Most of the installation processes are implemented in the `install.sh` script. This script is a part of the ONE Image package.
 
 ### Changes need to be done in the installation script
 Installation script is located at `sonic-buildimage/installer/x86_64/install.sh`  
-Currently installation always reformats the `/dev/sda3` partition before  unpacking its components. SONiC-to-SONiC update design assumes keeping two the most recent SONiC software installations for the fail over reason. To implement this the process of installation should include two modes:
+Currently installation always re-formats the `/dev/sda3` partition before  unpacking its components. SONiC-to-SONiC update design assumes keeping two the most recent SONiC software installations as a backup. To implement this the process of installation should include two modes:
 
-1. *Initial installation* which can go as is now (format partition, etc) but unpack and copy SONiC components according to the new concept.
-2. *Incremental installation* which will not format the partition but remove the oldest SONiC version instead and unpack itself next to the existing and currently running version.
+1. *Initial installation* which can go as it is now (format partition, etc) but SONiC components are unpacked and copied according to the new concept.
+2. *Incremental installation* which does not format the partition, but removes the oldest SONiC version instead and unpacks itself next to the existing and currently running version.
 
-Any of this installation modes will consist of two parts: prepare the file system and the actual copy, unpacking and enlisting in the GRUB.  
-
+Both of these installation modes will consist of two parts: preparation of the file system and the actual copy, unpacking and enlisting into the GRUB.  
 
 #### Initial installation. Part 1
 Actions to be taken:
 
 - format /dev/sda3
-- create basic version of the grub configuration
-- create file and initialize log file system
+- create a basic version of the grub configuration
+- create file and initialize the log file system
 
 #### Incremental installation. Part 1  
 Actions to be taken:
 
-- determine whether there is a SONiC installation to be deleted and delete it. This assumes detecting how many sonic installations there are on device and which one is the candidate to delete. If there two installation, need to determine which one is not running now and delete it from the disk and from the GRUB menu. Deleting from disk is simple removing the installation-specific folder called "image-xxx", deleting from GRUB assumes finding and deleting menu item called SONiC-xxx from the `/grub/grub.cfg`.
+- determine, whether there is a SONiC installation to be deleted. If yes, delete it. This assumes detecting how many sonic installations there are on the device and which one should be deleted. If there are two installations, determine which one is not running now and delete it both from the disk and from the GRUB menu. Deleting from the disk is simple removing the installation-specific folder called "image-xxx". Deleting from the GRUB assumes finding and deleting the menu item called SONiC-xxx from the `/grub/grub.cfg`.
 
 #### Both installations. Part 2  
-In case of initial installation the "root" will be actually the root folder of the /dev/sda3 while in case of incremental installation the "root" is mounted to /host. In order to have a common code for both types of the installation, this difference should be handled in the `install.sh` script.  
+In case of initial installation the "root" will be actually the root folder of the `/dev/sda3`, while in case of incremental installation the "root" is mounted to /host. In order to have a common code for both types of the installation, this difference should be handled in the `install.sh` script.  
 Actions to be taken:
 
-- in the root create directory image-xxx, where xxx is the hash representing software revision (it was used previously in the GRUB entry.
-- copy or unpack components listed in Chapter "Directories and files" to the image directory
-- update grub menu located in {root}/grub/grub.cfg. Create new menu entry pointing to the new SONiC installation and update the default item to point to the new installation.
+- create a directory image-xxx in the root, where xxx is the hash representing software revision (it was used previously in the GRUB entry).
+- copy or unpack components listed in Chapter "Directories and files" into the image directory
+- update grub menu located in `{root}/grub/grub.cfg`. Create a new menu entry pointing to the new SONiC installation and update the default item to point to the new installation.
 
 ### Changes need to be done to update mounts
-Script located at `sonic-buildimage/files/initramfs-tools/union-mount.j2` mounts aufs, docker and log file systems on the post boot stage of SONiC load. It needs to be updated to use current installation components which will now be located inside the version-specific directory. The full list of mounts are in the chapter [link| Mounts].  
-Maybe it will be needed to change `slave.mk` to let j2 template processor access the installation revision hash.
+Script located at `sonic-buildimage/files/initramfs-tools/union-mount.j2` mounts aufs, docker and log file systems on the post boot stage of SONiC load. It needs to be updated to use current installation components which will now be located inside the version-specific directory. The full list of mounts is in the chapter [link| Mounts].  
+Maybe `slave.mk` will have to be changed to allow the j2 template processor access the installation revision hash.
 
 ## SONiC installation management utility
 TBD
-
-## Open questions
-1. Clarify: when installation while not the most recent version is running - remove the one which is not running now?
-2. Add a switch to force initial installation. Something like
-`sh sonic-image.bin -f`. This can be used to make this installation the only one on the switch or to fix some compatibility or other issues when the incremental installation fails.
-3. Option to skip making new installation default. 
