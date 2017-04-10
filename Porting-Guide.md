@@ -76,7 +76,7 @@ While the front panel port configurations of these devices may differ, they stil
 
 - **fancontrol**
   - Configuration file for system fans used by fancontrol daemon.
-    NOTE: If you intend to use your own software for fan control, omit this file for your device.
+    - NOTE: This file is optional. If your device uses an an entirely hardware-based fan control solution or you intend to use your own software for fan control, you can omit this file for your device.
   - Format: Specified in the [fancontrol documentation](https://linux.die.net/man/8/fancontrol)
   - Example:
   
