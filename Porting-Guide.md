@@ -91,6 +91,9 @@ While the front panel port configurations of these devices may differ, they stil
     MINSTART=hwmon2/device/pwm2=75 hwmon2/device/pwm1=75
     MINSTOP=hwmon2/device/pwm2=22 hwmon2/device/pwm1=22
     ```
+  - Testing: Testing is device-specific. You will need to devise a way to test your temperature thresholds and related fan speeds.
+
+--------------------------------------------------------------------------------
 
 - **installer.conf**
   - Configuration file for ONIE installer; allows for configuration of console device, port and speed as well as appending to the kernel command line
@@ -104,6 +107,9 @@ While the front panel port configurations of these devices may differ, they stil
     CONSOLE_SPEED=9600
     ONIE_PLATFORM_EXTRA_CMDLINE_LINUX="acpi_enforce_resources=lax acpi=noirq"
     ```
+  - Testing: Build and install a SONiC image to confirm the installer was configured as expected.
+
+--------------------------------------------------------------------------------
 
 - **sensors.conf**
   - Libsensors configuration file. Used to configure sensor output from sensord daemon.
@@ -192,7 +198,10 @@ While the front panel port configurations of these devices may differ, they stil
         set curr1_crit 5.30
         set curr2_max 36
         set curr2_crit 37
-	 ```
+    ```
+  - Testing: Testing is device-specific. You will need to adjust your thresholds and confirm that alarms are generated accordingly.
+
+--------------------------------------------------------------------------------
 
 - **port_config.ini**
   - Text file providing a SKU-specific mapping between SONiC port names, ASIC lanes and vendor port aliases.
@@ -233,12 +242,18 @@ While the front panel port configurations of these devices may differ, they stil
     Ethernet120     97,98,99,100      fortyGigE0/120
     Ethernet124     101,102,103,104   fortyGigE0/124
     ```
+  - Testing: TODO
+
+--------------------------------------------------------------------------------
   
 - **sai.profile**
   - Profile for initializing SAI
   - Format: TODO
   - Example: TODO
-  
+  - Testing: TODO
+ 
+--------------------------------------------------------------------------------
+ 
 - **eeprom.py**
   - Python module providing a unified API for interfacing with your system EEPROM driver
   - Format: Python module that must implement the class `board` which must inherit from `eeprom_tlvinfo.TlvInfoDecoder`, which communicates with your system EEPROM driver
@@ -277,9 +292,12 @@ While the front panel port configurations of these devices may differ, they stil
             self.eeprom_path = "/bsp/eeprom/sys_eeprom"
             super(board, self).__init__(self.eeprom_path, 0, '', True)
     ```
+  - Testing: Call the `decode-syseeprom` application and confirm the output is as expected.
+
+--------------------------------------------------------------------------------
 
 - **led_control.py**
-  - Python module providing a unified API for updating front-panel LED state
+  - Python module providing a unified API for updating front-panel LED state. It is used by the SONiC LED control daemon.
     - NOTE: This file is optional. If your device uses an an entirely hardware-based LED control solution you can omit this file for your device.
     - NOTE: This module is currently a work-in-progress.
   - Format: Python module that must implement the class `LedControl` which must inherit from `sonic_led.led_control_base.LedControlBase`. This class receives notifications when changes in link state occur and must update front panel LED state according to your platform-specific implementation.
@@ -365,10 +383,17 @@ While the front panel port configurations of these devices may differ, they stil
                 with open(led_sysfs_path, 'w') as led_file:
                     led_file.write("%d" % self.LED_COLOR_OFF)
     ```
+  - Testing:
+    1. Disconnect all cables from QSFP ports. All link status LEDs should indicate a "link down" state.
+    2. Enter the Redis shell on the switch by running `redis-cli`
+    3. Manually toggle link states in the Redis database and ensure the link status LEDs react accordingly. For example:
+      - To set the link state for port Ethernet24 to "up": `127.0.0.1:6379> hset PORT_TABLE:Ethernet24 oper_status up`
+      - To set the link state for port Ethernet24 to "down": `127.0.0.1:6379> hset PORT_TABLE:Ethernet24 oper_status down`
+
+--------------------------------------------------------------------------------
 
 - **sfputil.py**
   - Python module providing a unified API for interfacing with your SFP platform module. Class should support all features described above, such as the ability to reset transceivers, check for presence of a transceiver module and configure transceivers for low-power mode, etc.
-    - NOTE: This module is currently a work-in-progress. Some QSFP functionality is not yet implemented.
   - Format: Python module that must implement the class `sfputil` which must inherit from `sfputilbase`, which communicates with your QSFP device driver
   - Example:
     ```
@@ -400,3 +425,5 @@ While the front panel port configurations of these devices may differ, they stil
                 self.port_to_eeprom_mapping[x] = eeprom_path.format(x + self.eeprom_offset)
             sfputilbase.__init__(self, port_num)
     ```
+  - Testing: Call the `sfputil` application and confirm the functionality is as expected.
+    - NOTE: The `sfputil` application is currently a work-in-progress. Some QSFP functionality is not yet implemented.
