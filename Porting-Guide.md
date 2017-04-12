@@ -387,8 +387,8 @@ While the front panel port configurations of these devices may differ, they stil
     1. Disconnect all cables from QSFP ports. All link status LEDs should indicate a "link down" state.
     2. Enter the Redis shell on the switch by running `redis-cli`
     3. Manually toggle link states in the Redis database and ensure the link status LEDs react accordingly. For example:
-      - To set the link state for port Ethernet24 to "up": `127.0.0.1:6379> hset PORT_TABLE:Ethernet24 oper_status up`
-      - To set the link state for port Ethernet24 to "down": `127.0.0.1:6379> hset PORT_TABLE:Ethernet24 oper_status down`
+        - To set the link state for port Ethernet24 to "up": `127.0.0.1:6379> hset PORT_TABLE:Ethernet24 oper_status up`
+        - To set the link state for port Ethernet24 to "down": `127.0.0.1:6379> hset PORT_TABLE:Ethernet24 oper_status down`
 
 --------------------------------------------------------------------------------
 
