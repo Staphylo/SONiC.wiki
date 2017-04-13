@@ -291,7 +291,7 @@ docker-lldp-sv2           latest              5792e34980cc        254.9 MB
 docker-fpm                latest              c611a97cf5fa        256.8 MB
 ```
 
-* One can you can go to the corresponding docker container and check version using dpkg to check the version
+* Command `dpkg` also can show you the version if one goes to the corresponding docker container. (Ref:https://en.wikipedia.org/wiki/Dpkg) 
 Example:
 ```
 # docker exec -it teamd bash
