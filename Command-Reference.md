@@ -269,11 +269,11 @@ Neighbor        V         AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/P
 
 Total number of neighbors 4
 ```
-#### Software Components Version
+### Software Components Version
 * Command `show version` can show one the image and docker version.
 Example:
 ```
-admin@str-s6000-acs-7:~$ show version
+admin@SONiC:~$ show version
 SONiC Software Version: SONiC.HEAD.741-5585221
 Distribution: Debian 8.7
 Kernel: 3.16.0-4-amd64
