@@ -384,41 +384,6 @@ of the object model.
 SONiC provides both C/C++ and Python programming interfaces for the
 Object Library.
 --->
-Porting New Hardware to SONiC
-=============================
-
-Porting new hardware to SONiC is very important to support and much
-thought has gone into making it as simple as possible.
-
-There are two main components required to port SONiC to a new hardware
-platform.
-
--   Platform device drivers
-
--   SAI implementation for the target NPU
-
-The SONiC PAS architecture through the SDI layer can be adapted to any
-possible driver interface and has been designed to be as generic as
-possible in order to support as many platforms as possible but we
-recommend the use of the sysfs interface. In the future the SONiC project 
-will provide a plug-in interface that will simplify integration of a 
-sysfs to the SDI interface.
-
-Devices that are currently supported by the SONiC Platform include
-
--   Fans/cooling devices
-
--   Power supplies
-
--   Temperature sensors
-
--   LEDs
-
--   EEPROM
-
--   Programmable devices (PLD)
-
--   Transceivers
 
 Appendix
 ========
