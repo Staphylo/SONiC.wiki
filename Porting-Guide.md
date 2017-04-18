@@ -251,9 +251,9 @@ While the front panel port configurations of these devices may differ, they stil
   
 - **sai.profile**
   - Profile for initializing SAI
-  - Format: TODO
-  - Example: TODO
-  - Testing: TODO
+  - Format: Key/value pairs in the form `<KEY>=<VALUE>`, one per line
+  - Example: [device/mellanox/x86_64-mlnx_msn2700-r0/ACS-MSN2700/sai.profile](https://github.com/Azure/sonic-buildimage/blob/master/device/mellanox/x86_64-mlnx_msn2700-r0/ACS-MSN2700/sai.profile)
+  - Testing: Ensure SAI is inititalized properly upon booting your device
  
 --------------------------------------------------------------------------------
  
