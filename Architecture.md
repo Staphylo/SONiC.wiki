@@ -24,7 +24,7 @@ components including:
 -   SAI
 -   ASIC Control Software
 
-![Sonic Architecture](images/sonic-architecture.png)
+![Sonic Architecture](images/sonic-architecture_new.png)
 
 Figure 1 – Target SONiC High Level Software Design
 
