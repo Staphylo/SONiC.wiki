@@ -205,7 +205,10 @@ While the front panel port configurations of these devices may differ, they stil
 
 - **port_config.ini**
   - Text file providing a SKU-specific mapping between SONiC port names, ASIC lanes and vendor port aliases.
-  - Format: One line per port; Three columns, each separated by whitespace. First column provides SONiC name for port. Second column is a comma-delimited list of the ASIC lanes connected to port. Third column provides vendor's alias for port.
+  - Format: One line per port; Two or three columns, each separated by whitespace, as described below:
+    - Column 1: SONiC port name (required - Naming convention is at your discretion; just note that minigraph files must reference ports by these names)
+    - Column 2: Comma-delimited list of the ASIC lanes connected to port (required)
+    - Column 3: Vendor's alias for port (optional - this is helpful if converting an active switch from OEM software to SONiC. If the device was previously responding to SNMP queries using vendor port names, adding this alias will allow the device to continue responding to the SNMP queries)
   - Example:
     ```
     # name          lanes             alias
