@@ -18,23 +18,25 @@ VLAN traffic test verifies the data plane traffic forwarding functionality acros
 2. Configure IP on the first VLAN member's neighbor interface IP
 3. Send packet using destination IP address set to the first VLAN member's neighbor interface IP from the first used front-panel port.
 4. Verify that the packet is received from the first VLAN member's neighbor interface.
-5. Remove the IP on the first VLAN member's neighbor interface IP
-6. Repeat the above two steps with sending packets from the rest 27 used front-panel ports.
-7. Repeat the above three steps with sending packets using destination IP addresses set to the rest 23 VLAN member's neighbor interface IPs.
+5. Remove the IP on the first VLAN member's neighbor interface
+6. Repeat the above four steps with sending packets from the rest 27 used front-panel ports.
+7. Repeat the above five steps with sending packets using destination IP addresses set to the rest 23 VLAN member's neighbor interface IPs.
 
 ## VLAN L2 Traffic Test
+This Test includes ARP learning test and unknown MAC packets dropping test. It verifies the ARP learning functionality and arp_update.sh script functionality. It also covers the scenario of MAC update when a VLAN member's neighbor interface MAC address changes.
+
+Both known and Unknown MAC addresses packets are sent from the VLAN member ports to verify that known MAC addresses packets are received and unknown MAC addresses packets are dropped. Trigger arp_update.sh script to verify that all VLAN members' ports receive ARP requests.
 
 ### Procedure
 1. Testbed setup
-2. Send packet using destination MAC address set to the first VLAN member's neighbor interface MAC from the first of the rest VLAN members' neighbor interfaces.
-3. Verify that the packet is received from the first of the rest VLAN members' neighbor interfaces.
-4. Repeat the above two steps with sending packets from the rest 14 VLAN members' neighbor interfaces.
-5. Repeat the above three steps with sending packets using destination MAC address set to the rest 15 VLAN members' neighbor interface MACs.
+2. Configure IP on the first VLAN member's neighbor interface IP
+3. Send packet using destination MAC address set to the first VLAN member's neighbor interface MAC from the first of the rest VLAN members' neighbor interfaces.
+4. Verify that the packet is received from the first of the rest VLAN members' neighbor interfaces.
+5. Remove the IP on the first VLAN member's neighbor interface
+6. Repeat the above four steps with sending packets from the rest 14 VLAN members' neighbor interfaces.
+7. Repeat the above five steps with sending packets using destination MAC address set to the rest 15 VLAN members' neighbor interface MACs.
+8. Send packet with unknown MAC address from each of the VLAN member's neighbor interface.
+9. Verify that the packet is dropped and not received from any of the VLAN member's neighbor interface.
 
 ## Link-flap Test
 Link-flap test verifies the interfaces' statuses. The neighbor interfaces are set to shutdown/no-shutdown statuses one after another so as to check the changes of interfaces' statuses on the switch. Once a VLAN member's neighbor interface is shutdown, the test checks if the VLAN member's interface is down and the VLAN interface is still up.
-
-## ARP Learning Test
-ARP learning test verifies the ARP learning functionality and arp_update.sh script functionality. It also covers the scenario of MAC update when a VLAN member's neighbor interface MAC address changes.
-
-Both known and Unknown MAC addresses packets are sent from the VLAN member ports to verify that known MAC addresses packets are received and unknown MAC addresses packets are dropped. Trigger arp_update.sh script to verify that all VLAN members' ports receive ARP requests.
