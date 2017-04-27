@@ -36,3 +36,4 @@ We also have some HOWTO guide for some debugging tips:
   * [[ HOWTO Write a PTF Test ]]
   * [[ Using swssconfig to apply configuration ]]
   * [[ How to Deploy SONiC ]]
+  * [[ How to Use SAI Player ]]
