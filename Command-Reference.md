@@ -7,13 +7,17 @@ user@debug:~$ ssh admin@sonic
 ```
 
 ### Software Components Version
-* Command `show version` can show one the image and docker version.
+* Command `show version` can show one the image and docker version. You can find image version format [here](sonic-version).
+
 Example:
 ```
 admin@SONiC:~$ show version
-SONiC Software Version: SONiC.HEAD.741-5585221
+SONiC Software Version: SONiC.HEAD.769-147b89f
 Distribution: Debian 8.7
 Kernel: 3.16.0-4-amd64
+Build commit: 147b89f
+Build date: Tue Apr 25 23:17:13 UTC 2017
+Built by: build@jenkins-worker-internal-1
 
 Docker images:
 REPOSITORY                TAG                 IMAGE ID            SIZE
