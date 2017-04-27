@@ -6,6 +6,38 @@ Example:
 user@debug:~$ ssh admin@sonic
 ```
 
+### Software Components Version
+* Command `show version` can show one the image and docker version.
+Example:
+```
+admin@SONiC:~$ show version
+SONiC Software Version: SONiC.HEAD.741-5585221
+Distribution: Debian 8.7
+Kernel: 3.16.0-4-amd64
+
+Docker images:
+REPOSITORY                TAG                 IMAGE ID            SIZE
+docker-syncd-brcm         latest              e0718ff09fa9        282.8 MB
+docker-orchagent-brcm     latest              2e66189adf3e        252.8 MB
+docker-dhcp-relay         latest              708ffe9c382e        248.4 MB
+docker-database           latest              ce1157a4c32e        216.4 MB
+docker-snmp-sv2           latest              dfd1ea263f76        289.9 MB
+docker-teamd              latest              b70c8c266250        250.3 MB
+docker-platform-monitor   latest              13dd1d45c31e        273.5 MB
+docker-lldp-sv2           latest              5792e34980cc        254.9 MB
+docker-fpm                latest              c611a97cf5fa        256.8 MB
+```
+
+* Command `dpkg` also can show you the version if one goes to the corresponding docker container. (Ref:https://en.wikipedia.org/wiki/Dpkg) 
+Example:
+```
+# docker exec -it teamd bash
+# dpkg -l | grep team
+ii  libteam-utils              1.26-1                   amd64        library for controlling team network device -- userspace utilities
+ii  libteam5:amd64             1.26-1                   amd64        library for communication with Netlink kernel module
+ii  libteamdctl0:amd64         1.26-1                   amd64        library for communication with `teamd` process
+```
+
 ### Hardware Platform
 * Command `decode-syseeprom` is used to decode the EEPROM that stores the system information.
 
@@ -268,35 +300,4 @@ Neighbor        V         AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/P
 10.0.0.13       4 65200   27603   27655        0    0    0 5d08h25m     6402
 
 Total number of neighbors 4
-```
-### Software Components Version
-* Command `show version` can show one the image and docker version.
-Example:
-```
-admin@SONiC:~$ show version
-SONiC Software Version: SONiC.HEAD.741-5585221
-Distribution: Debian 8.7
-Kernel: 3.16.0-4-amd64
-
-Docker images:
-REPOSITORY                TAG                 IMAGE ID            SIZE
-docker-syncd-brcm         latest              e0718ff09fa9        282.8 MB
-docker-orchagent-brcm     latest              2e66189adf3e        252.8 MB
-docker-dhcp-relay         latest              708ffe9c382e        248.4 MB
-docker-database           latest              ce1157a4c32e        216.4 MB
-docker-snmp-sv2           latest              dfd1ea263f76        289.9 MB
-docker-teamd              latest              b70c8c266250        250.3 MB
-docker-platform-monitor   latest              13dd1d45c31e        273.5 MB
-docker-lldp-sv2           latest              5792e34980cc        254.9 MB
-docker-fpm                latest              c611a97cf5fa        256.8 MB
-```
-
-* Command `dpkg` also can show you the version if one goes to the corresponding docker container. (Ref:https://en.wikipedia.org/wiki/Dpkg) 
-Example:
-```
-# docker exec -it teamd bash
-# dpkg -l | grep team
-ii  libteam-utils              1.26-1                   amd64        library for controlling team network device -- userspace utilities
-ii  libteam5:amd64             1.26-1                   amd64        library for communication with Netlink kernel module
-ii  libteamdctl0:amd64         1.26-1                   amd64        library for communication with `teamd` process
 ```
