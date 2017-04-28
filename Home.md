@@ -21,7 +21,9 @@ SONiC is an open source project for network routers and switches.
 
 ### Reporting Issues
 
-Please report issues [here](https://github.com/Azure/SONiC/issues) and include a data dump such as a SwSS Redis database snapshot and relevant logs from `/var/log/`.
+Please report issues [here](https://github.com/Azure/SONiC/issues) and provide following information
+ * ```show version``` output
+ * use ```sudo generate_dump``` to generate sonic dump file
 
 ### Presentations
  * [OCP Summit 2016 SONiC Presentation](https://github.com/Azure/SONiC/wiki/files/talks/SAI-SONiC-OCP-Summit-Mar16-shared.pdf)
