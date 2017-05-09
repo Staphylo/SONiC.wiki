@@ -39,7 +39,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | IPv6 ACL                           |
 |              |              |             | Egress ACL                         |
 |              |              |             | BGP/Neighbor-down fib-accelerate   |
-| SONiC.201712 | 12/15/17     |             | Control plane packet rate limiting |
+| SONiC.201712 | 12/15/17     |   1.2(Candidate)| Control plane packet rate limiting |
 |              |              |             | Port breakout                      |
 |              |              |             | BGP Graceful restart helper        |
 |              |              |             | BGP MP                             |
