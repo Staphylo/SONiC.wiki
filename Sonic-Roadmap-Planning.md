@@ -5,5 +5,11 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 | Release      | Release Date | SAI version | Features Included |
 |--------------|--------------|-------------|-------------------|
 | SONiC.201705 | 5/15/2015    | 0.9.4       | BGP               |
-|                                           | ECMP              |
-|                                           | ECN               |
+|              |              |             | ECMP              |
+|              |              |             | ECN               |
+
+| SONiC.201705 | 5/15/2015    | 0.9.4       | BGP               |
+|              |              |             | ECMP              |
+|              |              |             | ECN               |
+
+
