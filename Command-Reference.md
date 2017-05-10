@@ -66,12 +66,12 @@ user@debug:~$ ssh admin@sonic
   (checksum valid)
   ```
 
-- `sfputils`
+- `sfputil`
   - This command decodes and displays SFP information stored on the SFP EEPROM.
 
   - Example:
   ```
-  admin@sonic:~$ sfputils --port Ethernet0 --dom
+  admin@sonic:~$ sfputil --port Ethernet0 --dom
   Ethernet0: SFP detected
           Connector : No separable connector
           Encoding : Unspecified
