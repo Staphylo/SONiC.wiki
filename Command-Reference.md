@@ -251,139 +251,145 @@ user@debug:~$ ssh admin@sonic
   ```
 
 ### Layer 3
-* Command `ifconfig` is the utility that configures the network interfaces. (Ref: http://linuxcommand.org/man_pages/ifconfig8.html)
-* Command `ip address` is the utility that shows/manipulate addresses. (Ref:https://linux.die.net/man/8/ip)
 
-Example:
-```
-admin@sonic:~$ ip route show Ethernet112
-1315: Ethernet112: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
-    link/ether ec:f4:bb:fe:80:a1 brd ff:ff:ff:ff:ff:ff
-    inet 10.0.0.56/31 brd 255.255.255.255 scope global Ethernet112
-       valid_lft forever preferred_lft forever
-    inet6 fc00::71/126 scope global
-       valid_lft forever preferred_lft forever
-    inet6 fe80::eef4:bbff:fefe:80a1/64 scope link
-       valid_lft forever preferred_lft forever
-```
-* Command `ip route` is the utility that shows/manipulate routing. (Ref:https://linux.die.net/man/8/ip)
-Note: Because Quagga is used as the routing software suite in SONiC, it will automatically sync routes to the kernel. That is the reason `ip route` command is able to list all the routes in Quagga.
+- `ifconfig`
+  - This utility is used to configure the network interfaces. (Ref: http://linuxcommand.org/man_pages/ifconfig8.html)
 
-Example:
-```
-admin@sonic:~$ ip route show
-default  proto zebra  src 10.1.0.32
-        nexthop via 10.0.0.1  dev PortChannel0 weight 1
-        nexthop via 10.0.0.5  dev PortChannel8 weight 1
-        nexthop via 10.0.0.9  dev PortChannel16 weight 1
-        nexthop via 10.0.0.13  dev PortChannel24 weight 1
-        nexthop via 10.0.0.17  dev PortChannel32 weight 1
-        nexthop via 10.0.0.21  dev PortChannel40 weight 1
-        nexthop via 10.0.0.25  dev PortChannel48 weight 1
-        nexthop via 10.0.0.29  dev PortChannel56 weight 1
-10.0.0.0/31 dev PortChannel0  proto kernel  scope link  src 10.0.0.0
-10.0.0.4/31 dev PortChannel8  proto kernel  scope link  src 10.0.0.4
-10.0.0.8/31 dev PortChannel16  proto kernel  scope link  src 10.0.0.8
-10.0.0.12/31 dev PortChannel24  proto kernel  scope link  src 10.0.0.12
-10.0.0.16/31 dev PortChannel32  proto kernel  scope link  src 10.0.0.16
-10.0.0.20/31 dev PortChannel40  proto kernel  scope link  src 10.0.0.20
-10.0.0.24/31 dev PortChannel48  proto kernel  scope link  src 10.0.0.24
-10.0.0.28/31 dev PortChannel56  proto kernel  scope link  src 10.0.0.28
+- `ip addr`
+  - This utility shows / manipulates address information. (Ref:https://linux.die.net/man/8/ip)
+  - Example:
+  ```
+  admin@sonic:~$ ip addr show Ethernet112
+  1315: Ethernet112: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+      link/ether ec:f4:bb:fe:80:a1 brd ff:ff:ff:ff:ff:ff
+      inet 10.0.0.56/31 brd 255.255.255.255 scope global Ethernet112
+         valid_lft forever preferred_lft forever
+      inet6 fc00::71/126 scope global
+         valid_lft forever preferred_lft forever
+      inet6 fe80::eef4:bbff:fefe:80a1/64 scope link
+         valid_lft forever preferred_lft forever
+  ```
 
-```
+- `ip route`
+  - This utility shows / manipulates routing information. (Ref:https://linux.die.net/man/8/ip)
+    - Note: Because Quagga is used as the routing software suite in SONiC, it will automatically sync routes to the kernel. That is the reason ip route command is able to list all the routes in Quagga.
+  - Example:
+  ```
+  admin@sonic:~$ ip route show
+  default  proto zebra  src 10.1.0.32
+          nexthop via 10.0.0.1  dev PortChannel0 weight 1
+          nexthop via 10.0.0.5  dev PortChannel8 weight 1
+          nexthop via 10.0.0.9  dev PortChannel16 weight 1
+          nexthop via 10.0.0.13  dev PortChannel24 weight 1
+          nexthop via 10.0.0.17  dev PortChannel32 weight 1
+         nexthop via 10.0.0.21  dev PortChannel40 weight 1
+          nexthop via 10.0.0.25  dev PortChannel48 weight 1
+          nexthop via 10.0.0.29  dev PortChannel56 weight 1
+  10.0.0.0/31 dev PortChannel0  proto kernel  scope link  src 10.0.0.0
+  10.0.0.4/31 dev PortChannel8  proto kernel  scope link  src 10.0.0.4
+  10.0.0.8/31 dev PortChannel16  proto kernel  scope link  src 10.0.0.8
+  10.0.0.12/31 dev PortChannel24  proto kernel  scope link  src 10.0.0.12
+  10.0.0.16/31 dev PortChannel32  proto kernel  scope link  src 10.0.0.16
+  10.0.0.20/31 dev PortChannel40  proto kernel  scope link  src 10.0.0.20
+  10.0.0.24/31 dev PortChannel48  proto kernel  scope link  src 10.0.0.24
+  10.0.0.28/31 dev PortChannel56  proto kernel  scope link  src 10.0.0.28
+  ```
+
 #### BGP
-* Command `vtysh` is the integrated shell for Quagga routing software. (Ref: http://man.cx/vtysh(1))
 
-Example:
-```
-admin@sonic:~$ vtysh -c "show ip bgp summary"
-BGP router identifier 10.1.0.32, local AS number 65100
-RIB entries 13009, using 1423 KiB of memory
-Peers 48, using 214 KiB of memory
+- `vtysh`
+  - This is the integrated shell for Quagga routing software. (Ref: http://man.cx/vtysh(1))
+  - Example:
+  ```
+  admin@sonic:~$ vtysh -c "show ip bgp summary"
+  BGP router identifier 10.1.0.32, local AS number 65100
+  RIB entries 13009, using 1423 KiB of memory
+  Peers 48, using 214 KiB of memory
 
-Neighbor        V         AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
-10.0.0.1        4 65200   27621   15925        0    0    0 5d08h25m     6402
-10.0.0.5        4 65200   30806   32466        0    0    0 5d08h25m     6402
-10.0.0.9        4 65200   34014   31315        0    0    0 5d08h25m     6402
-10.0.0.13       4 65200   27603   27655        0    0    0 5d08h25m     6402
+  Neighbor        V         AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+  10.0.0.1        4 65200   27621   15925        0    0    0 5d08h25m     6402
+  10.0.0.5        4 65200   30806   32466        0    0    0 5d08h25m     6402
+  10.0.0.9        4 65200   34014   31315        0    0    0 5d08h25m     6402
+  10.0.0.13       4 65200   27603   27655        0    0    0 5d08h25m     6402
 
-Total number of neighbors 4
-```
+  Total number of neighbors 4
+  ```
 
-### SONiC installer
-* command `sonic_installer install` takes a path to SONiC installer image or URL and installs a new image.
+### SONiC Installer
 
-Example:
-```
-# sonic_installer install https://sonic-jenkins.westus.cloudapp.azure.com/job/xxxx/job/buildimage-xxxx-all/xxx/artifact/target/sonic-xxxx.bin
-New image will be installed, continue? [y/N]: y
-Downloading image...
-...100%, 480 MB, 3357 KB/s, 146 seconds passed
-Command: /tmp/sonic_image
-Verifying image checksum ... OK.
-Preparing image archive ... OK.
-ONIE Installer: platform: XXXX
-onie_platform: 
-Installing SONiC in SONiC
-Installing SONiC to /host/image-xxxx
-Directory /host/image-xxxx/ already exists. Cleaning up...
-Archive:  fs.zip
-   creating: /host/image-xxxx/boot/
-  inflating: /host/image-xxxx/boot/vmlinuz-3.16.0-4-amd64  
-  inflating: /host/image-xxxx/boot/config-3.16.0-4-amd64  
-  inflating: /host/image-xxxx/boot/System.map-3.16.0-4-amd64  
-  inflating: /host/image-xxxx/boot/initrd.img-3.16.0-4-amd64  
-   creating: /host/image-xxxx/platform/
- extracting: /host/image-xxxx/platform/firsttime  
-  inflating: /host/image-xxxx/fs.squashfs  
-  inflating: /host/image-xxxx/dockerfs.tar.gz  
-Log file system already exists. Size: 4096MB
-Installed SONiC base image SONiC-OS successfully
+- `sonic_installer install`
+  - This command takes a path to an installable SONiC image or URL and installs the image.
+  - Example:
+  ```
+  admin@sonic:~$ sonic_installer install https://sonic-jenkins.westus.cloudapp.azure.com/job/xxxx/job/buildimage-xxxx-all/xxx/artifact/target/sonic-xxxx.bin
+  New image will be installed, continue? [y/N]: y
+  Downloading image...
+  ...100%, 480 MB, 3357 KB/s, 146 seconds passed
+  Command: /tmp/sonic_image
+  Verifying image checksum ... OK.
+  Preparing image archive ... OK.
+  ONIE Installer: platform: XXXX
+  onie_platform: 
+  Installing SONiC in SONiC
+  Installing SONiC to /host/image-xxxx
+  Directory /host/image-xxxx/ already exists. Cleaning up...
+  Archive:  fs.zip
+     creating: /host/image-xxxx/boot/
+    inflating: /host/image-xxxx/boot/vmlinuz-3.16.0-4-amd64  
+    inflating: /host/image-xxxx/boot/config-3.16.0-4-amd64  
+    inflating: /host/image-xxxx/boot/System.map-3.16.0-4-amd64  
+    inflating: /host/image-xxxx/boot/initrd.img-3.16.0-4-amd64  
+     creating: /host/image-xxxx/platform/
+   extracting: /host/image-xxxx/platform/firsttime  
+    inflating: /host/image-xxxx/fs.squashfs  
+    inflating: /host/image-xxxx/dockerfs.tar.gz  
+  Log file system already exists. Size: 4096MB
+  Installed SONiC base image SONiC-OS successfully
 
-Command: cp /etc/sonic/minigraph.xml /host/
+  Command: cp /etc/sonic/minigraph.xml /host/
 
-Command: grub-set-default --boot-directory=/host 0
+  Command: grub-set-default --boot-directory=/host 0
 
-Done
-```
+  Done
+  ```
 
-* To see more information about currently installed images, `sonic_installer list` ca be used. It displays list of installed images, currently running image and image set to be loaded after reboot.
+- `sonic_installer list`
+  - This command will display information about currently installed images. It displays a list of installed images, currently running image and image set to be loaded after reboot.
+  - Example:
+  ```
+  admin@sonic:~$ sonic_installer list 
+  Current: SONiC-OS-HEAD.XXXX
+  Next: SONiC-OS-HEAD.XXXX
+  Available: 
+  SONiC-OS-HEAD.XXXX
+  SONiC-OS-HEAD.YYYY
+  ```
 
-Example:
-```
-# sonic_installer list 
-Current: SONiC-OS-HEAD.XXXX
-Next: SONiC-OS-HEAD.XXXX
-Available: 
-SONiC-OS-HEAD.XXXX
-SONiC-OS-HEAD.YYYY
-```
+- `sonic_installer set_default`
+  - This command changes which image will be loaded by default after all subsequent reboots
+  - Example:
+  ```
+  admin@sonic:~$ sonic_installer set_default SONiC-OS-HEAD.XXXX
+  ```
 
-* One can set image that will be loaded by default after each reboot using `sonic_installer set_default` command.
+- `sonic_installer set_next_boot`
+  - This command changes which image will be loaded after the *next* reboot only
+  - Example:
+  ```
+  admin@sonic:~$ sonic_installer set_next_boot SONiC-OS-HEAD.XXXX
+  ```
 
-Example:
-```
-# sonic_installer set_default SONiC-OS-HEAD.XXXX
-```
+- `sonic_installer remove`
+  - This command removes an unused SONiC image from the disk. Note that it's *not* allowed to remove currently running image.
+  - Example:
+  ```
+  admin@sonic:~$ sonic_installer remove SONiC-OS-HEAD.YYYY
+  Image will be removed, continue? [y/N]: y
+  Updating GRUB...
+  Done
+  Removing image root filesystem...
+  Done
+  Command: grub-set-default --boot-directory=/host 0
 
-* One can also set image to be loaded once after next reboot using `sonic_installer set_next_boot` command.
-
-Example:
-```
-# sonic_installer set_next_boot SONiC-OS-HEAD.XXXX
-```
-
-* To remove one of installed images, use `sonic_installer remove` command. Note that it's not allowed to remove currently running image.
-
-Example:
-```
-# sonic_installer remove SONiC-OS-HEAD.YYYY
-Image will be removed, continue? [y/N]: y
-Updating GRUB...
-Done
-Removing image root filesystem...
-Done
-Command: grub-set-default --boot-directory=/host 0
-
-Image removed
-```
+  Image removed
+  ```
