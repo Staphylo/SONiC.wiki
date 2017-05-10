@@ -9,7 +9,6 @@ user@debug:~$ ssh admin@sonic
 ### Software Components Version
 - `show version`
   - This command displays the SONiC image and Docker image versions. You can find image version format [here](sonic-version).
-
   - Example:
   ```
   admin@SONiC:~$ show version
@@ -35,7 +34,6 @@ user@debug:~$ ssh admin@sonic
 
 - `dpkg`
   - This command displays the versions of installed packages if one enters the corresponding docker container. (Ref:https://en.wikipedia.org/wiki/Dpkg)
-
   - Example:
   ```
   # docker exec -it teamd bash
@@ -48,7 +46,6 @@ user@debug:~$ ssh admin@sonic
 ### Hardware Platform
 - `decode-syseeprom`
   - This command decodes and displays system information stored on the EEPROM.
-
   - Example:
   ```
   admin@sonic:~$ decode-syseeprom
@@ -68,7 +65,6 @@ user@debug:~$ ssh admin@sonic
 
 - `sfputil`
   - This command decodes and displays SFP information stored on the SFP EEPROM.
-
   - Example:
   ```
   admin@sonic:~$ sfputil --port Ethernet0 --dom
@@ -105,8 +101,7 @@ user@debug:~$ ssh admin@sonic
   ```
 
 - `sensors`
-  - This is the utility installed via lm_sensors (Linux monitoring sensors) that provides tools and drivers for monitoring temperatures, voltage, and fans. (Ref: https://wiki.archlinux.org/index.php/lm_sensors)
-
+  - This utility is installed as part of the lm_sensors (Linux monitoring sensors) package that provides tools and drivers for monitoring temperatures, voltage, and fans. (Ref: https://wiki.archlinux.org/index.php/lm_sensors)
   - Example:
   ```
   admin@sonic:~$ sensors
@@ -131,128 +126,129 @@ user@debug:~$ ssh admin@sonic
   ```
 
 ### Switch Platform
-* Command `portstat` is the utility that calculate the RX/TX packets rate on each physical port.
-Use `portstat -c` to clear the counters and use `portstat` to get the packets number/rate after the counter is cleared.
-
-Example:
-```
-admin@sonic:~$ portstat -c
-Cleared counters
-admin@sonic:~$ portstat
-Last cached time was 2017-03-05 08:22:22.22222
-      Iface      RX_OK      RX_RATE    RX_UTIL    RX_ERR    RX_DRP    RX_OVR    TX_OK      TX_RATE    TX_UTIL    TX_ERR    TX_DRP    TX_OVR
------------  ---------  -----------  ---------  --------  --------  --------  -------  -----------  ---------  --------  --------  --------
-  Ethernet0    372,049  202.42 MB/s      3.95%         0         0         0  272,687  143.67 MB/s      2.81%         0         0         0
-  Ethernet4    894,510  540.25 MB/s     10.55%         0         0         0  450,325  258.69 MB/s      5.05%         0         0         0
-  Ethernet8    530,283  308.82 MB/s      6.03%         0         0         0  563,247  323.75 MB/s      6.32%         0         0         0
- Ethernet12          1    52.70 B/s      0.00%         0         1         0        0     0.00 B/s      0.00%         0         0         0
-```
+- `portstat`
+  - This utility calculates the RX/TX packets rate on each physical port. Use `portstat -c` to clear the counters then use `portstat` to get the packets number/rate after the counter is cleared.
+  - Example:
+  ```
+  admin@sonic:~$ portstat -c
+  Cleared counters
+  admin@sonic:~$ portstat
+  Last cached time was 2017-03-05 08:22:22.22222
+        Iface      RX_OK      RX_RATE    RX_UTIL    RX_ERR    RX_DRP    RX_OVR    TX_OK      TX_RATE    TX_UTIL    TX_ERR    TX_DRP    TX_OVR
+  -----------  ---------  -----------  ---------  --------  --------  --------  -------  -----------  ---------  --------  --------  --------
+    Ethernet0    372,049  202.42 MB/s      3.95%         0         0         0  272,687  143.67 MB/s      2.81%         0         0         0
+    Ethernet4    894,510  540.25 MB/s     10.55%         0         0         0  450,325  258.69 MB/s      5.05%         0         0         0
+    Ethernet8    530,283  308.82 MB/s      6.03%         0         0         0  563,247  323.75 MB/s      6.32%         0         0         0
+   Ethernet12          1    52.70 B/s      0.00%         0         1         0        0     0.00 B/s      0.00%         0         0         0
+  ```
 
 ### Layer 2
 #### VLAN
-* Command `brctl` is the utility for Ethernet bridge administration. (Ref: http://linuxcommand.org/man_pages/brctl8.html)
+- `brctl`
+  - This utility is used for Ethernet bridge administration. (Ref: http://linuxcommand.org/man_pages/brctl8.html)
+  - Example:
+  ```
+  admin@sonic:~$ brctl show
+  bridge name     bridge id               STP enabled     interfaces
+  Vlan1000                8000.ecf4bbfe880a       no              Ethernet12
+                                                          Ethernet16
+                                                          Ethernet20
+                                                          Ethernet24
+                                                          Ethernet28
+                                                          Ethernet32
+                                                          Ethernet36
+                                                          Ethernet4
+                                                          Ethernet40
+                                                          Ethernet44
+                                                          Ethernet48
+                                                          Ethernet52
+                                                          Ethernet56
+                                                          Ethernet60
+                                                          Ethernet64
+                                                          Ethernet68
+                                                          Ethernet72
+                                                          Ethernet76
+                                                          Ethernet8
+                                                          Ethernet80
+                                                          Ethernet84
+                                                          Ethernet88
+                                                          Ethernet92
+                                                          Ethernet96
+  ```
 
-Example:
-```
-admin@sonic:~$ brctl
-bridge name     bridge id               STP enabled     interfaces
-Vlan1000                8000.ecf4bbfe880a       no              Ethernet12
-                                                        Ethernet16
-                                                        Ethernet20
-                                                        Ethernet24
-                                                        Ethernet28
-                                                        Ethernet32
-                                                        Ethernet36
-                                                        Ethernet4
-                                                        Ethernet40
-                                                        Ethernet44
-                                                        Ethernet48
-                                                        Ethernet52
-                                                        Ethernet56
-                                                        Ethernet60
-                                                        Ethernet64
-                                                        Ethernet68
-                                                        Ethernet72
-                                                        Ethernet76
-                                                        Ethernet8
-                                                        Ethernet80
-                                                        Ethernet84
-                                                        Ethernet88
-                                                        Ethernet92
-                                                        Ethernet96
-
-```
 #### LAG
-* Command `teamdctl` is the utility for querying a unning instance of teamd for statistics or configuration information, or to make changes. (Ref: https://www.systutorials.com/docs/linux/man/8-teamdctl/)
+- `teamdctl`
+  - Utility for querying a running instance of teamd for statistics or configuration information, or to make changes. (Ref: https://www.systutorials.com/docs/linux/man/8-teamdctl/)
+  - Example:
+  ```
+  admin@sonic:~$ teamdctl PortChannel0 state
+  setup:
+    runner: lacp
+  ports:
+    Ethernet4
+      link watches:
+        link summary: up
+        instance[link_watch_0]:
+          name: ethtool
+          link: up
+          down count: 0
+      runner:
+        aggregator ID: 1317, Selected
+        selected: yes
+        state: current
+    Ethernet0
+      link watches:
+        link summary: up
+        instance[link_watch_0]:
+          name: ethtool
+          link: up
+          down count: 0
+      runner:
+        aggregator ID: 1317, Selected
+        selected: yes
+        state: current
+  runner:
+    active: yes
+    fast rate: no
+  ```
 
-Example:
-```
-admin@sonic:~$ teamdctl PortChannel0 state
-setup:
-  runner: lacp
-ports:
-  Ethernet4
-    link watches:
-      link summary: up
-      instance[link_watch_0]:
-        name: ethtool
-        link: up
-        down count: 0
-    runner:
-      aggregator ID: 1317, Selected
-      selected: yes
-      state: current
-  Ethernet0
-    link watches:
-      link summary: up
-      instance[link_watch_0]:
-        name: ethtool
-        link: up
-        down count: 0
-    runner:
-      aggregator ID: 1317, Selected
-      selected: yes
-      state: current
-runner:
-  active: yes
-  fast rate: no
-```
+- `teamshow`
+  - This utility displays all teamd instances in a one-shot command.
+  - Example:
+  ```
+  admin@sonic:~$ teamshow
+  Flags: A - active, I - inactive, N/A - Not Available, S - selected, D - deselected
+    No.  Team Dev       Protocol    Ports
+  -----  -------------  ----------  ---------------------------
+     24  PortChannel24  LACP(A)     Ethernet28(S) Ethernet24(S)
+     48  PortChannel48  LACP(A)     Ethernet52(S) Ethernet48(S)
+     16  PortChannel16  LACP(A)     Ethernet20(S) Ethernet16(S)
+     32  PortChannel32  LACP(A)     Ethernet32(S) Ethernet36(S)
+     56  PortChannel56  LACP(A)     Ethernet60(S) Ethernet56(S)
+     40  PortChannel40  LACP(A)     Ethernet44(S) Ethernet40(S)
+      0  PortChannel0   LACP(A)     Ethernet0(S) Ethernet4(S)
+      8  PortChannel8   LACP(A)     Ethernet8(S) Ethernet12(S)
+  ```
 
-* Command `teamshow` is the utility that displays all teamd instances in a one-shot command.
-
-Example:
-```
-admin@sonic:~$ teamshow
-Flags: A - active, I - inactive, N/A - Not Available, S - selected, D - deselected
-  No.  Team Dev       Protocol    Ports
------  -------------  ----------  ---------------------------
-   24  PortChannel24  LACP(A)     Ethernet28(S) Ethernet24(S)
-   48  PortChannel48  LACP(A)     Ethernet52(S) Ethernet48(S)
-   16  PortChannel16  LACP(A)     Ethernet20(S) Ethernet16(S)
-   32  PortChannel32  LACP(A)     Ethernet32(S) Ethernet36(S)
-   56  PortChannel56  LACP(A)     Ethernet60(S) Ethernet56(S)
-   40  PortChannel40  LACP(A)     Ethernet44(S) Ethernet40(S)
-    0  PortChannel0   LACP(A)     Ethernet0(S) Ethernet4(S)
-    8  PortChannel8   LACP(A)     Ethernet8(S) Ethernet12(S)
-
-```
 #### LLDP
-* Command `lldpctl` is the utility that controls the LLDP daemon. (Ref: https://manpages.debian.org/testing/lldpd/lldpctl.8.en.html)
-* Command `lldpshow` is the utility that displays all LLDP neighbors in a pretty one-shot command.
+- `lldpctl`
+  - This utility controls the LLDP daemon. (Ref: https://manpages.debian.org/testing/lldpd/lldpctl.8.en.html)
 
-Example:
-```
-admin@sonic:~$ lldpshow
-Capability codes: (R) Router, (B) Bridge, (O) Other
-LocalPort    RemoteDevice            RemotePortID    Capability    RemotePortDescr
------------  ----------------------  --------------  ------------  ----------------------------------------
-Ethernet0    SONIC01MS               Ethernet1       BR            Ethernet0
-Ethernet4    SONIC02MS               Ethernet1       BR            Ethernet4
-Ethernet8    SONIC03MS               Ethernet1       BR            Ethernet8
-Ethernet12   SONIC04MS               Ethernet1       BR            Ethernet12
---------------------------------------------------
-Total entries displayed:  4
-```
+- `lldpshow`
+  - This utility displays all LLDP neighbors in a pretty one-shot command.
+  - Example:
+  ```
+  admin@sonic:~$ lldpshow
+  Capability codes: (R) Router, (B) Bridge, (O) Other
+  LocalPort    RemoteDevice            RemotePortID    Capability    RemotePortDescr
+  -----------  ----------------------  --------------  ------------  ----------------------------------------
+  Ethernet0    SONIC01MS               Ethernet1       BR            Ethernet0
+  Ethernet4    SONIC02MS               Ethernet1       BR            Ethernet4
+  Ethernet8    SONIC03MS               Ethernet1       BR            Ethernet8
+  Ethernet12   SONIC04MS               Ethernet1       BR            Ethernet12
+  --------------------------------------------------
+  Total entries displayed:  4
+  ```
 
 ### Layer 3
 * Command `ifconfig` is the utility that configures the network interfaces. (Ref: http://linuxcommand.org/man_pages/ifconfig8.html)
