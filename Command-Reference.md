@@ -1,127 +1,135 @@
 ### SSH Login
-Default credential: admin/YourPaSsWoRd
+- Default credential: admin/YourPaSsWoRd
 
-Example:
+- Example:
 ```
 user@debug:~$ ssh admin@sonic
 ```
 
 ### Software Components Version
-* Command `show version` can show one the image and docker version. You can find image version format [here](sonic-version).
+- `show version`
+  - This command displays the SONiC image and Docker image versions. You can find image version format [here](sonic-version).
 
-Example:
-```
-admin@SONiC:~$ show version
-SONiC Software Version: SONiC.HEAD.769-147b89f
-Distribution: Debian 8.7
-Kernel: 3.16.0-4-amd64
-Build commit: 147b89f
-Build date: Tue Apr 25 23:17:13 UTC 2017
-Built by: build@jenkins-worker-internal-1
+  - Example:
+  ```
+  admin@SONiC:~$ show version
+  SONiC Software Version: SONiC.HEAD.769-147b89f
+  Distribution: Debian 8.7
+  Kernel: 3.16.0-4-amd64
+  Build commit: 147b89f
+  Build date: Tue Apr 25 23:17:13 UTC 2017
+  Built by: build@jenkins-worker-internal-1
 
-Docker images:
-REPOSITORY                TAG                 IMAGE ID            SIZE
-docker-syncd-brcm         latest              e0718ff09fa9        282.8 MB
-docker-orchagent-brcm     latest              2e66189adf3e        252.8 MB
-docker-dhcp-relay         latest              708ffe9c382e        248.4 MB
-docker-database           latest              ce1157a4c32e        216.4 MB
-docker-snmp-sv2           latest              dfd1ea263f76        289.9 MB
-docker-teamd              latest              b70c8c266250        250.3 MB
-docker-platform-monitor   latest              13dd1d45c31e        273.5 MB
-docker-lldp-sv2           latest              5792e34980cc        254.9 MB
-docker-fpm                latest              c611a97cf5fa        256.8 MB
-```
+  Docker images:
+  REPOSITORY                TAG                 IMAGE ID            SIZE
+  docker-syncd-brcm         latest              e0718ff09fa9        282.8 MB
+  docker-orchagent-brcm     latest              2e66189adf3e        252.8 MB
+  docker-dhcp-relay         latest              708ffe9c382e        248.4 MB
+  docker-database           latest              ce1157a4c32e        216.4 MB
+  docker-snmp-sv2           latest              dfd1ea263f76        289.9 MB
+  docker-teamd              latest              b70c8c266250        250.3 MB
+  docker-platform-monitor   latest              13dd1d45c31e        273.5 MB
+  docker-lldp-sv2           latest              5792e34980cc        254.9 MB
+  docker-fpm                latest              c611a97cf5fa        256.8 MB
+  ```
 
-* Command `dpkg` also can show you the version if one goes to the corresponding docker container. (Ref:https://en.wikipedia.org/wiki/Dpkg) 
-Example:
-```
-# docker exec -it teamd bash
-# dpkg -l | grep team
-ii  libteam-utils              1.26-1                   amd64        library for controlling team network device -- userspace utilities
-ii  libteam5:amd64             1.26-1                   amd64        library for communication with Netlink kernel module
-ii  libteamdctl0:amd64         1.26-1                   amd64        library for communication with `teamd` process
-```
+- `dpkg`
+  - This command displays the versions of installed packages if one enters the corresponding docker container. (Ref:https://en.wikipedia.org/wiki/Dpkg)
+
+  - Example:
+  ```
+  # docker exec -it teamd bash
+  # dpkg -l | grep team
+  ii  libteam-utils              1.26-1                   amd64        library for controlling team network device -- userspace utilities
+  ii  libteam5:amd64             1.26-1                   amd64        library for communication with Netlink kernel module
+  ii  libteamdctl0:amd64         1.26-1                   amd64        library for communication with `teamd` process
+  ```
 
 ### Hardware Platform
-* Command `decode-syseeprom` is used to decode the EEPROM that stores the system information.
+- `decode-syseeprom`
+  - This command decodes and displays system information stored on the EEPROM.
 
-Example:
-```
-admin@sonic:~$ decode-syseeprom
-lsTLV Name             Len Value
--------------------- --- -----
-PPID                  20 XX-XXXXXX-00000-000-0000
-DPN Rev                3 XXX
-Service Tag            7 XXXXXXX
-Part Number           10 XXXXXX
-Part Number Rev        3 XXX
-Mfg Test Results       2 FF
-Card ID                2 0x0000
-Module ID              2 0
-Base MAC Address      12 FE:EC:BA:AB:CD:EF
-(checksum valid)
+  - Example:
+  ```
+  admin@sonic:~$ decode-syseeprom
+  lsTLV Name             Len Value
+  -------------------- --- -----
+  PPID                  20 XX-XXXXXX-00000-000-0000
+  DPN Rev                3 XXX
+  Service Tag            7 XXXXXXX
+  Part Number           10 XXXXXX
+  Part Number Rev        3 XXX
+  Mfg Test Results       2 FF
+  Card ID                2 0x0000
+  Module ID              2 0
+  Base MAC Address      12 FE:EC:BA:AB:CD:EF
+  (checksum valid)
+  ```
 
-```
-* Command `sfputils` is the utility to decode the SFP EEPROM that stores the SFP information.
+- `sfputils`
+  - This command decodes and displays SFP information stored on the SFP EEPROM.
 
-Example:
-```
-admin@sonic:~$ sfputils --port Ethernet0 --dom
-Ethernet0: SFP detected
-        Connector : No separable connector
-        Encoding : Unspecified
-        Extended Identifier : Unknown
-        Extended RateSelect Compliance : QSFP+ Rate Select Version 1
-        Identifier : QSFP+
-        Length Cable Assembly(m) : 1
-        Specification compliance :
-                10/40G Ethernet Compliance Code : 40GBASE-CR4
-                Fibre Channel Speed : 1200 Mbytes/Sec
-                Fibre Channel link length/Transmitter Technology : Electrical inter-enclosure (EL)
-                Fibre Channel transmission media : Twin Axial Pair (TW)
-        Vendor Date Code(YYYY-MM-DD Lot) : 2015-10-31
-        Vendor Name : XXXXX
-        Vendor OUI : XX-XX-XX
-        Vendor PN : 1111111111
-        Vendor Rev :
-        Vendor SN : 111111111
-        ChannelMonitorValues :
-                RX1Power : -infdBm
-                RX2Power : -infdBm
-                RX3Power : -infdBm
-                RX4Power : -infdBm
-                TX1Bias : 0.0000mA
-                TX2Bias : 0.0000mA
-                TX3Bias : 0.0000mA
-                TX4Bias : 0.0000mA
-        ModuleMonitorValues :
-                Temperature : 1.1111C
-                Vcc : 0.0000Volts
-```
-* Command `sensors` is the utility installed via lm_sensors (Linux monitoring sensors) that provides tools and drivers for monitoring temperatures, voltage, and fans. (Ref: https://wiki.archlinux.org/index.php/lm_sensors)
+  - Example:
+  ```
+  admin@sonic:~$ sfputils --port Ethernet0 --dom
+  Ethernet0: SFP detected
+          Connector : No separable connector
+          Encoding : Unspecified
+          Extended Identifier : Unknown
+          Extended RateSelect Compliance : QSFP+ Rate Select Version 1
+          Identifier : QSFP+
+          Length Cable Assembly(m) : 1
+          Specification compliance :
+                  10/40G Ethernet Compliance Code : 40GBASE-CR4
+                  Fibre Channel Speed : 1200 Mbytes/Sec
+                  Fibre Channel link length/Transmitter Technology : Electrical inter-enclosure (EL)
+                  Fibre Channel transmission media : Twin Axial Pair (TW)
+          Vendor Date Code(YYYY-MM-DD Lot) : 2015-10-31
+          Vendor Name : XXXXX
+          Vendor OUI : XX-XX-XX
+          Vendor PN : 1111111111
+          Vendor Rev :
+          Vendor SN : 111111111
+          ChannelMonitorValues :
+                  RX1Power : -infdBm
+                  RX2Power : -infdBm
+                  RX3Power : -infdBm
+                  RX4Power : -infdBm
+                  TX1Bias : 0.0000mA
+                  TX2Bias : 0.0000mA
+                  TX3Bias : 0.0000mA
+                  TX4Bias : 0.0000mA
+          ModuleMonitorValues :
+                  Temperature : 1.1111C
+                  Vcc : 0.0000Volts
+  ```
 
-Example:
-```
-admin@sonic:~$ sensors
-max6620-i2c-11-29
-Adapter: i2c-2-mux (chan_id 1)
-fan1:        15360 RPM  (div = 2)
-fan2:        14894 RPM  (div = 2)
-fan3:        15855 RPM  (div = 2)
-fan4:        15855 RPM  (div = 2)
+- `sensors`
+  - This is the utility installed via lm_sensors (Linux monitoring sensors) that provides tools and drivers for monitoring temperatures, voltage, and fans. (Ref: https://wiki.archlinux.org/index.php/lm_sensors)
 
-tmp75-i2c-11-4c
-Adapter: i2c-2-mux (chan_id 1)
-temp1:        +31.6 C  (high = +50.0 C, hyst = +25.0 C)
+  - Example:
+  ```
+  admin@sonic:~$ sensors
+  max6620-i2c-11-29
+  Adapter: i2c-2-mux (chan_id 1)
+  fan1:        15360 RPM  (div = 2)
+  fan2:        14894 RPM  (div = 2)
+  fan3:        15855 RPM  (div = 2)
+  fan4:        15855 RPM  (div = 2)
 
-tmp75-i2c-11-4d
-Adapter: i2c-2-mux (chan_id 1)
-temp1:        +29.4 C  (high = +50.0 C, hyst = +25.0 C)
+  tmp75-i2c-11-4c
+  Adapter: i2c-2-mux (chan_id 1)
+  temp1:        +31.6 C  (high = +50.0 C, hyst = +25.0 C)
 
-tmp75-i2c-11-4e
-Adapter: i2c-2-mux (chan_id 1)
-temp1:        +27.4 C  (high = +50.0 C, hyst = +25.0 C)
-```
+  tmp75-i2c-11-4d
+  Adapter: i2c-2-mux (chan_id 1)
+  temp1:        +29.4 C  (high = +50.0 C, hyst = +25.0 C)
+
+  tmp75-i2c-11-4e
+  Adapter: i2c-2-mux (chan_id 1)
+  temp1:        +27.4 C  (high = +50.0 C, hyst = +25.0 C)
+  ```
+
 ### Switch Platform
 * Command `portstat` is the utility that calculate the RX/TX packets rate on each physical port.
 Use `portstat -c` to clear the counters and use `portstat` to get the packets number/rate after the counter is cleared.
