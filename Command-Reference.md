@@ -580,6 +580,20 @@ user@debug:~$ ssh admin@sonic
   Total number of neighbors 4
   ```
 
+### Application Layer
+
+#### NTP
+- `show ntp`
+  - This command displays a list of NTP peers known to the server as well as a summary of their state
+  - Example:
+  ```
+  admin@sonic:~$ show ntp
+       remote           refid      st t when poll reach   delay   offset  jitter
+  ==============================================================================
+   LOCAL(0)        .LOCL.          10 l  96h   64    0    0.000    0.000   0.000
+  *ns2.example.com 10.193.2.20      2 u  936 1024  377   31.234    3.353   3.096
+  ```
+
 ### SONiC Installer
 
 - `sonic_installer install`
