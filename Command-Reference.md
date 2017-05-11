@@ -44,6 +44,32 @@ user@debug:~$ ssh admin@sonic
   ```
 
 ### Hardware Platform
+
+- `show environment`
+  - Display platform environmentals, such as voltages, temperatures and fan speeds
+  - Example:
+  ```
+  admin@sonic:~$ show environment
+  max6620-i2c-11-29
+  Adapter: i2c-2-mux (chan_id 1)
+  fan1:        15360 RPM  (div = 2)
+  fan2:        14894 RPM  (div = 2)
+  fan3:        15855 RPM  (div = 2)
+  fan4:        15855 RPM  (div = 2)
+
+  tmp75-i2c-11-4c
+  Adapter: i2c-2-mux (chan_id 1)
+  temp1:        +31.6 C  (high = +50.0 C, hyst = +25.0 C)
+
+  tmp75-i2c-11-4d
+  Adapter: i2c-2-mux (chan_id 1)
+  temp1:        +29.4 C  (high = +50.0 C, hyst = +25.0 C)
+
+  tmp75-i2c-11-4e
+  Adapter: i2c-2-mux (chan_id 1)
+  temp1:        +27.4 C  (high = +50.0 C, hyst = +25.0 C)
+  ```
+
 - `decode-syseeprom`
   - This command decodes and displays system information stored on the EEPROM.
   - Example:
