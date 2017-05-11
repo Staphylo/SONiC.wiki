@@ -144,6 +144,7 @@ user@debug:~$ ssh admin@sonic
 
 ### Layer 2
 #### VLAN
+
 - `brctl`
   - This utility is used for Ethernet bridge administration. (Ref: http://linuxcommand.org/man_pages/brctl8.html)
   - Example:
@@ -177,6 +178,7 @@ user@debug:~$ ssh admin@sonic
   ```
 
 #### LAG
+
 - `teamdctl`
   - Utility for querying a running instance of teamd for statistics or configuration information, or to make changes. (Ref: https://www.systutorials.com/docs/linux/man/8-teamdctl/)
   - Example:
@@ -231,6 +233,7 @@ user@debug:~$ ssh admin@sonic
   ```
 
 #### LLDP
+
 - `lldpctl`
   - This utility controls the LLDP daemon. (Ref: https://manpages.debian.org/testing/lldpd/lldpctl.8.en.html)
 
@@ -248,6 +251,26 @@ user@debug:~$ ssh admin@sonic
   Ethernet12   SONIC04MS               Ethernet1       BR            Ethernet12
   --------------------------------------------------
   Total entries displayed:  4
+  ```
+
+#### ARP
+
+- `show arp`
+  - This command displays the ARP table
+  - Example:
+  ```
+  admin@sonic:~$ show arp
+  Address                  HWtype  HWaddress           Flags Mask            Iface
+  192.168.1.183            ether   88:5a:92:fb:bf:41   C                     Ethernet44
+  192.168.1.175            ether   88:5a:92:fc:95:81   C                     Ethernet28
+  192.168.1.181            ether   e4:c7:22:c1:07:7c   C                     Ethernet40
+  192.168.1.179            ether   88:5a:92:de:a8:bc   C                     Ethernet36
+  192.168.1.118            ether   00:1c:73:3c:de:43   C                     Ethernet64
+  192.168.1.11             ether   00:1c:73:3c:e1:38   C                     Ethernet88
+  192.168.1.161            ether   24:e9:b3:71:3a:01   C                     Ethernet0
+  192.168.1.189            ether   24:e9:b3:9d:57:41   C                     Ethernet56
+  192.168.1.187            ether   74:26:ac:8b:8f:c1   C                     Ethernet52
+  192.168.1.165            ether   88:5a:92:de:a0:7c   C                     Ethernet8
   ```
 
 ### Layer 3
