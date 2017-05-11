@@ -350,6 +350,56 @@ user@debug:~$ ssh admin@sonic
   Total number of neighbors 16
   ```
 
+- `show bgp neighbor`
+  - Displays details of BGP neighbors
+  - Example:
+  ```
+  admin@sonic:~$ show bgp neighbor
+  BGP neighbor is 192.168.1.161, remote AS 65501, local AS 65061, external link
+   Description: ARISTA01T0
+    BGP version 4, remote router ID 1.2.3.4
+    BGP state = Established, up for 08w5d14h
+    Last read 00:00:46, hold time is 180, keepalive interval is 60 seconds
+    Neighbor capabilities:
+      4 Byte AS: advertised and received
+      Dynamic: received
+      Route refresh: advertised and received(old & new)
+      Address family IPv4 Unicast: advertised and received
+      Graceful Restart Capabilty: advertised and received
+        Remote Restart timer is 120 seconds
+        Address families by peer:
+          IPv4 Unicast(not preserved)
+    Graceful restart informations:
+      End-of-RIB send: IPv4 Unicast
+      End-of-RIB received: IPv4 Unicast
+    Message statistics:
+      Inq depth is 0
+      Outq depth is 0
+                           Sent       Rcvd
+      Opens:                  1          1
+      Notifications:          0          0
+      Updates:            14066          3
+      Keepalives:         88718      88698
+      Route Refresh:          0          0
+      Capability:             0          0
+      Total:             102785      88702
+    Minimum time between advertisement runs is 30 seconds
+  
+   For address family: IPv4 Unicast
+    Community attribute sent to this neighbor(both)
+    2 accepted prefixes
+  
+    Connections established 1; dropped 0
+    Last reset never
+  Local host: 192.168.1.160, Local port: 32961
+  Foreign host: 192.168.1.161, Foreign port: 179
+  Nexthop: 192.168.1.160
+  Nexthop global: fe80::f60f:1bff:fe89:bc00
+  Nexthop local: ::
+  BGP connection: non shared network
+  Read thread: on  Write thread: off
+  ```
+
 - `vtysh`
   - This is the integrated shell for Quagga routing software. (Ref: http://man.cx/vtysh(1))
   - Example:
