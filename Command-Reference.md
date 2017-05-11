@@ -320,6 +320,36 @@ user@debug:~$ ssh admin@sonic
 
 #### BGP
 
+- `show bgp summary`
+  - Displays a summary of BGP sessions
+  - Example:
+  ```
+  admin@sonic:~$ show bgp summary
+  BGP router identifier 1.2.3.4, local AS number 65061
+  RIB entries 6124, using 670 KiB of memory
+  Peers 16, using 143 KiB of memory
+  
+  Neighbor        V         AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+  192.168.1.161    4 65501   88698  102781        0    0    0 08w5d14h        2
+  192.168.1.163    4 65502   88698  102780        0    0    0 08w5d14h        2
+  192.168.1.165    4 65503   88699  102781        0    0    0 08w5d14h        2
+  192.168.1.167    4 65504   88698  102780        0    0    0 08w5d14h        2
+  192.168.1.169    4 65505   88698  102781        0    0    0 08w5d14h        2
+  192.168.1.171    4 65506   88698  102780        0    0    0 08w5d14h        2
+  192.168.1.173    4 65507   88698  102780        0    0    0 08w5d14h        2
+  192.168.1.175    4 65508   88698  102780        0    0    0 08w5d14h        2
+  192.168.1.177    4 65509   88698  102781        0    0    0 08w5d14h        2
+  192.168.1.179    4 65510   88698  102780        0    0    0 08w5d14h        2
+  192.168.1.181    4 65511   88698  102780        0    0    0 08w5d14h        2
+  192.168.1.183    4 65512   88698  102780        0    0    0 08w5d14h        2
+  192.168.1.185    4 65513   88698  102781        0    0    0 08w5d14h        2
+  192.168.1.187    4 65514   88698  102781        0    0    0 08w5d14h        2
+  192.168.1.189    4 65515   88698  102781        0    0    0 08w5d14h        2
+  192.168.1.191    4 65516   88698  102781        0    0    0 08w5d14h        2
+  
+  Total number of neighbors 16
+  ```
+
 - `vtysh`
   - This is the integrated shell for Quagga routing software. (Ref: http://man.cx/vtysh(1))
   - Example:
