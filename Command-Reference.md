@@ -260,14 +260,11 @@ user@debug:~$ ssh admin@sonic
 
 #### LLDP
 
-- `lldpctl`
-  - This utility controls the LLDP daemon. (Ref: https://manpages.debian.org/testing/lldpd/lldpctl.8.en.html)
-
-- `lldpshow`
-  - This utility displays all LLDP neighbors in a pretty one-shot command.
+- `show lldp table`
+  - This utility displays a summary of all LLDP neighbors in a pretty one-shot command.
   - Example:
   ```
-  admin@sonic:~$ lldpshow
+  admin@sonic:~$ show lldp table
   Capability codes: (R) Router, (B) Bridge, (O) Other
   LocalPort    RemoteDevice            RemotePortID    Capability    RemotePortDescr
   -----------  ----------------------  --------------  ------------  ----------------------------------------
@@ -277,6 +274,44 @@ user@debug:~$ ssh admin@sonic
   Ethernet12   SONIC04MS               Ethernet1       BR            Ethernet12
   --------------------------------------------------
   Total entries displayed:  4
+  ```
+
+- `show lldp neighbors`
+  - This utility displays more detail about all LLDP neighbors
+  - Example:
+  ```
+  admin@sonic:~$ show lldp neighbors
+  -------------------------------------------------------------------------------
+  LLDP neighbors:
+   -------------------------------------------------------------------------------
+  Interface:    Ethernet96, via: LLDP, RID: 36, Time: 12 days, 00:30:13
+    Chassis:     
+      ChassisID:    mac 00:1c:73:3c:e1:36
+      SysName:      SONIC01SPINE
+      SysDescr:     Arista Networks EOS version 4.16.6M running on an Arista Networks DCS-7508
+      TTL:          120
+      MgmtIP:       192.168.1.139
+      Capability:   Bridge, on
+      Capability:   Router, on
+    Port:        
+      PortID:       ifname Ethernet4/24/1
+      PortDescr:    SONIC01LEAF:Ethernet1/25
+      MFS:          9236
+  -------------------------------------------------------------------------------
+  Interface:    Ethernet72, via: LLDP, RID: 42, Time: 10 days, 13:41:27
+    Chassis:     
+      ChassisID:    mac 00:1c:73:3c:e1:51
+      SysName:      SONIC02SPINE
+      SysDescr:     Arista Networks EOS version 4.16.6M running on an Arista Networks DCS-7508
+      TTL:          120
+      MgmtIP:       192.168.1.133
+      Capability:   Bridge, on
+      Capability:   Router, on
+    Port:        
+      PortID:       ifname Ethernet4/24/1
+      PortDescr:    SONIC01LEAF:Ethernet1/19
+      MFS:          9236
+  -------------------------------------------------------------------------------
   ```
 
 #### ARP
