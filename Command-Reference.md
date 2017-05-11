@@ -538,6 +538,11 @@ user@debug:~$ ssh admin@sonic
   BGP connection: non shared network
   Read thread: on  Write thread: off
   ```
+  - Optionally, you can specify an IP address in order to display only that particular neighbor
+  - Example:
+  ```
+  admin@sonic:~$ show bgp neighbor 192.168.1.161
+  ```
 
 - `vtysh`
   - This is the integrated shell for Quagga routing software. (Ref: http://man.cx/vtysh(1))
