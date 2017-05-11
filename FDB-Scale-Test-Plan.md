@@ -1,0 +1,2 @@
+# Overview
+The purpose of this test is to check the FDB correctly configured on the switch. After setup, L2 packets are sent from one member of a VLAN and expected to be received from another member of the VLAN. The destination MAC address is set to the destination VLAN member's MAC address instead of the DUT's MAC address.
