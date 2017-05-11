@@ -341,6 +341,11 @@ user@debug:~$ ssh admin@sonic
       MFS:          9236
   -------------------------------------------------------------------------------
   ```
+  - Optionally, you can specify an interface name in order to display only that particular interface
+  - Example:
+  ```
+  admin@sonic:~$ show lldp neighbors Ethernet72
+  ```
 
 ### Layer 3
 
