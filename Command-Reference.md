@@ -301,11 +301,11 @@ user@debug:~$ ssh admin@sonic
 
 ### Layer 3
 
-- `show interfaces`
+- `show interfaces summary`
   - This command displays information regarding the network interfaces
   - Example:
   ```
-  admin@sonic:~$ show interfaces
+  admin@sonic:~$ show interfaces summary
   Ethernet0 Link encap:Ethernet  HWaddr ec:f4:bb:fe:88:0a
             inet addr:192.168.1.100  Bcast:192.168.1.31  Mask:255.255.255.224
             inet6 addr: fe80::eef4:bbff:fefe:880a/64 Scope:Link
@@ -341,6 +341,37 @@ user@debug:~$ ssh admin@sonic
             TX packets:1991 errors:0 dropped:0 overruns:0 carrier:0
             collisions:0 txqueuelen:1000 
             RX bytes:0 (0.0 B)  TX bytes:493312 (481.7 KiB)
+  ```
+
+- `show interfaces counters`
+  - This command displays packet counters for all interfaces over a period of 30 seconds
+    - NOTE: This command takes 30 seconds to execute
+  - Example:
+  ```
+  admin@sonic:~$ show interfaces counters
+        Iface            RX_OK      RX_RATE    RX_UTIL    RX_ERR    RX_DRP    RX_OVR            TX_OK      TX_RATE    TX_UTIL    TX_ERR    TX_DRP    TX_OVR
+  -----------  ---------------  -----------  ---------  --------  --------  --------  ---------------  -----------  ---------  --------  --------  --------
+    Ethernet0  471,729,839,997  653.87 MB/s     12.77%         0    18,682         0  409,682,385,925  556.84 MB/s     10.88%         0         0         0
+    Ethernet4  453,838,006,636  632.97 MB/s     12.36%         0     1,636         0  388,299,875,056  529.34 MB/s     10.34%         0         0         0
+    Ethernet8  549,034,764,539  761.15 MB/s     14.87%         0    18,274         0  457,603,227,659  615.20 MB/s     12.02%         0         0         0
+   Ethernet12  458,052,204,029  636.84 MB/s     12.44%         0    17,614         0  388,341,776,615  527.37 MB/s     10.30%         0         0         0
+   Ethernet16   16,679,692,972   13.83 MB/s      0.27%         0    17,605         0   18,206,586,265   17.51 MB/s      0.34%         0         0         0
+   Ethernet20   47,983,339,172   35.89 MB/s      0.70%         0     2,174         0   58,986,354,359   51.83 MB/s      1.01%         0         0         0
+   Ethernet24   33,543,533,441   36.59 MB/s      0.71%         0     1,613         0   43,066,076,370   49.92 MB/s      0.97%         0         0         0
+  ```
+
+- `show interfaces portchannel`
+  - This command displays information regarding port-channel interfaces
+  - Example:
+  ```
+  admin@sonic:~$ show interfaces portchannel
+  Flags: A - active, I - inactive, Up - up, Dw - Down, N/A - not available, S - selected, D - deselected
+    No.  Team Dev       Protocol     Ports
+  -----  -------------  -----------  --------------
+     01  PortChannel01  LACP(A)(Dw)  Ethernet112(D)
+     02  PortChannel02  LACP(A)(Dw)  Ethernet116(D)
+     03  PortChannel03  LACP(A)(Dw)  Ethernet120(D)
+     04  PortChannel04  LACP(A)(Dw)  Ethernet124(D)
   ```
 
 - `ip addr`
