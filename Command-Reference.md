@@ -590,7 +590,6 @@ user@debug:~$ ssh admin@sonic
   admin@sonic:~$ show ntp
        remote           refid      st t when poll reach   delay   offset  jitter
   ==============================================================================
-   LOCAL(0)        .LOCL.          10 l  96h   64    0    0.000    0.000   0.000
   *ns2.example.com 10.193.2.20      2 u  936 1024  377   31.234    3.353   3.096
   ```
 
