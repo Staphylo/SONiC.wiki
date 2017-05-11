@@ -301,8 +301,47 @@ user@debug:~$ ssh admin@sonic
 
 ### Layer 3
 
-- `ifconfig`
-  - This utility is used to configure the network interfaces. (Ref: http://linuxcommand.org/man_pages/ifconfig8.html)
+- `show interfaces`
+  - This command displays information regarding the network interfaces
+  - Example:
+  ```
+  admin@sonic:~$ show interfaces
+  Ethernet0 Link encap:Ethernet  HWaddr ec:f4:bb:fe:88:0a
+            inet addr:192.168.1.100  Bcast:192.168.1.31  Mask:255.255.255.224
+            inet6 addr: fe80::eef4:bbff:fefe:880a/64 Scope:Link
+            UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+            RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+            TX packets:1991 errors:0 dropped:0 overruns:0 carrier:0
+            collisions:0 txqueuelen:1000 
+            RX bytes:0 (0.0 B)  TX bytes:489338 (477.8 KiB)
+  
+  Ethernet4 Link encap:Ethernet  HWaddr ec:f4:bb:fe:88:0a
+            inet addr:192.168.1.102  Bcast:192.168.1.31  Mask:255.255.255.224
+            inet6 addr: fe80::eef4:bbff:fefe:880a/64 Scope:Link
+            UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+            RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+            TX packets:1991 errors:0 dropped:0 overruns:0 carrier:0
+            collisions:0 txqueuelen:1000 
+            RX bytes:0 (0.0 B)  TX bytes:489338 (477.8 KiB)
+  
+  Ethernet8 Link encap:Ethernet  HWaddr ec:f4:bb:fe:88:0a
+            inet addr:192.168.1.104  Bcast:192.168.1.31  Mask:255.255.255.224
+            inet6 addr: fe80::eef4:bbff:fefe:880a/64 Scope:Link
+            UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+            RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+            TX packets:1991 errors:0 dropped:0 overruns:0 carrier:0
+            collisions:0 txqueuelen:1000 
+            RX bytes:0 (0.0 B)  TX bytes:493312 (481.7 KiB)
+  
+  Ethernet12 Link encap:Ethernet  HWaddr ec:f4:bb:fe:88:0a
+            inet addr:192.168.1.106  Bcast:192.168.1.31  Mask:255.255.255.224
+            inet6 addr: fe80::eef4:bbff:fefe:880a/64 Scope:Link
+            UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+            RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+            TX packets:1991 errors:0 dropped:0 overruns:0 carrier:0
+            collisions:0 txqueuelen:1000 
+            RX bytes:0 (0.0 B)  TX bytes:493312 (481.7 KiB)
+  ```
 
 - `ip addr`
   - This utility shows / manipulates address information. (Ref:https://linux.die.net/man/8/ip)
