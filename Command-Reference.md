@@ -69,12 +69,21 @@ user@debug:~$ ssh admin@sonic
   Adapter: i2c-2-mux (chan_id 1)
   temp1:        +27.4 C  (high = +50.0 C, hyst = +25.0 C)
   ```
+- `show platform summary`
+  - This command displays a summary of the device's hardware platform
+  - Example:
+  ```
+  admin@sonic:~$ show platform summary
+  Platform: x86_64-dell_s6000_s1220-r0
+  HwSKU: Force10-S6000
+  ASIC: broadcom
+  ```
 
-- `decode-syseeprom`
+- `show platform syseeprom`
   - This command decodes and displays system information stored on the EEPROM.
   - Example:
   ```
-  admin@sonic:~$ decode-syseeprom
+  admin@sonic:~$ show platform syseeprom
   lsTLV Name             Len Value
   -------------------- --- -----
   PPID                  20 XX-XXXXXX-00000-000-0000
