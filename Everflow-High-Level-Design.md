@@ -102,7 +102,7 @@ This document describes the high level design of the Everflow feature.
 # 1 Sub-system Overview
 ## 1.1 System Chart
 Following diagram describes a top level overview of the SONiC Switch components:
-![](../raw/gh-pages/images/everflow_hld/sonic_sub.png)
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/everflow_hld/system-chart.png)
 ## 1.2 Modules description
 ### 1.2.1 swssconfig
 Reads prepared json-files with configuration and injects it into App DB.
@@ -438,14 +438,25 @@ No changes required to support Everflow.
 No changes required to support Everflow.
 # 4 Flows
 ## 4.1 Init
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/everflow_hld/init.png)
 ## 4.2 Load config
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/everflow_hld/load-config.png)
 ## 4.3 Session create
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/everflow_hld/session-create.png)
 ## 4.4 Handle next hop update callback
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/everflow_hld/nexthop-update.png)
 ## 4.5 Handle neighbor add callback
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/everflow_hld/neighbor-add.png)
 ## 4.6 Handle neighbor remove callback
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/everflow_hld/neighbor-remove.png)
 ## 4.7 Handle FDB entry add callback
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/everflow_hld/fdb-add.png)
 ## 4.8 Handle FDB entry remove callback
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/everflow_hld/fdb-remove.png)
 ## 4.9 Handle LAG/VLAN interface remove callback
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/everflow_hld/lag-vlan-intf-remove.png)
 ## 4.10 Handle LAG/VLAN interface member remove callback
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/everflow_hld/lag-vlan-member-remove.png)
 ## 4.11 Session remove
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/everflow_hld/session-remove.png)
 # 5 Open Questions
