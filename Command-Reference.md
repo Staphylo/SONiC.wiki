@@ -583,6 +583,27 @@ user@debug:~$ ssh admin@sonic
   admin@sonic:~$ show runningconfiguration snmp
   ```
 
+- `config bgp shutdown`
+  - Shuts down a BGP session with a neighbor by neighbor IP address or hostname
+  - Examples:
+  ```
+  admin@sonic:~$ config bgp shutdown 192.168.1.124
+  ```
+  ```
+  admin@sonic:~$ config bgp shutdown SONIC02SPINE
+  ```
+
+- `config bgp startup`
+  - Starts up a BGP session with a neighbor by neighbor IP address or hostname
+  - Examples:
+  ```
+  admin@sonic:~$ config bgp startup 192.168.1.124
+  ```
+  ```
+  admin@sonic:~$ config bgp startup SONIC02SPINE
+  ```
+
+
 ### Troubleshooting
 
 - `show techsupport`
