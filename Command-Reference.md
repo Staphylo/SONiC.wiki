@@ -499,6 +499,24 @@ user@debug:~$ ssh admin@sonic
       5 root       0 -20       0      0      0 S   0.0  0.0   0:00.00 kworker/0:0H
   ```
 
+#### Uptime
+- `show uptime`
+  - Displays the current system uptime
+  - Example:
+  ```
+  admin@SONiC:~$ show uptime
+  up 8 weeks, 6 days, 14 hours, 16 minutes
+  ```
+
+#### Users
+- `show users`
+  - Displays a list of users currently logged in to the device
+  - Example:
+  ```
+  admin@SONiC:~$ show users
+  admin    pts/9        May 11 22:32 (100.127.20.23)
+  ```
+
 #### Logging
 - `show logging`
   - Displays the all currently stored log messages
