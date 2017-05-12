@@ -565,6 +565,15 @@ user@debug:~$ ssh admin@sonic
   admin@sonic:~$ show runningconfiguration snmp
   ```
 
+### Troubleshooting
+
+- `show techsupport`
+  - Gathers pertinent information about the state of the device and compresses it into an archive file. This archive file can be sent to the SONiC development team for examination.
+  - Example:
+  ```
+  admin@sonic:~$ show techsupport
+  ```
+
 ### SONiC Installer
 
 - `sonic_installer install`
