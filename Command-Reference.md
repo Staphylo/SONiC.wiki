@@ -8,7 +8,7 @@ user@debug:~$ ssh admin@sonic
 
 ### Software Component Versions
 - `show version`
-  - This command displays the SONiC image and Docker image versions. You can find image version format [here](sonic-version).
+  - Displays the SONiC image and Docker image versions. You can find image version format [here](sonic-version).
   - Example:
   ```
   admin@SONiC:~$ show version
@@ -32,21 +32,10 @@ user@debug:~$ ssh admin@sonic
   docker-fpm                latest              c611a97cf5fa        256.8 MB
   ```
 
-- `dpkg`
-  - This command displays the versions of installed packages if one enters the corresponding docker container. (Ref:https://en.wikipedia.org/wiki/Dpkg)
-  - Example:
-  ```
-  # docker exec -it teamd bash
-  # dpkg -l | grep team
-  ii  libteam-utils              1.26-1                   amd64        library for controlling team network device -- userspace utilities
-  ii  libteam5:amd64             1.26-1                   amd64        library for communication with Netlink kernel module
-  ii  libteamdctl0:amd64         1.26-1                   amd64        library for communication with `teamd` process
-  ```
-
 ### Hardware Platform
 
 - `show environment`
-  - Display platform environmentals, such as voltages, temperatures and fan speeds
+  - Displays platform environmentals, such as voltages, temperatures and fan speeds
   - Example:
   ```
   admin@sonic:~$ show environment
@@ -70,7 +59,7 @@ user@debug:~$ ssh admin@sonic
   temp1:        +27.4 C  (high = +50.0 C, hyst = +25.0 C)
   ```
 - `show platform summary`
-  - This command displays a summary of the device's hardware platform
+  - Displays a summary of the device's hardware platform
   - Example:
   ```
   admin@sonic:~$ show platform summary
@@ -80,7 +69,7 @@ user@debug:~$ ssh admin@sonic
   ```
 
 - `show platform syseeprom`
-  - This command decodes and displays system information stored on the EEPROM.
+  - Decodes and displays system information stored on the EEPROM.
   - Example:
   ```
   admin@sonic:~$ show platform syseeprom
@@ -99,7 +88,7 @@ user@debug:~$ ssh admin@sonic
   ```
 
 - `sfputil`
-  - This command decodes and displays SFP information stored on the SFP EEPROM.
+  - Decodes and displays SFP information stored on the SFP EEPROM.
   - Example:
   ```
   admin@sonic:~$ sfputil --port Ethernet0 --dom
@@ -135,53 +124,11 @@ user@debug:~$ ssh admin@sonic
                   Vcc : 0.0000Volts
   ```
 
-- `sensors`
-  - This utility is installed as part of the lm_sensors (Linux monitoring sensors) package that provides tools and drivers for monitoring temperatures, voltage, and fans. (Ref: https://wiki.archlinux.org/index.php/lm_sensors)
-  - Example:
-  ```
-  admin@sonic:~$ sensors
-  max6620-i2c-11-29
-  Adapter: i2c-2-mux (chan_id 1)
-  fan1:        15360 RPM  (div = 2)
-  fan2:        14894 RPM  (div = 2)
-  fan3:        15855 RPM  (div = 2)
-  fan4:        15855 RPM  (div = 2)
-
-  tmp75-i2c-11-4c
-  Adapter: i2c-2-mux (chan_id 1)
-  temp1:        +31.6 C  (high = +50.0 C, hyst = +25.0 C)
-
-  tmp75-i2c-11-4d
-  Adapter: i2c-2-mux (chan_id 1)
-  temp1:        +29.4 C  (high = +50.0 C, hyst = +25.0 C)
-
-  tmp75-i2c-11-4e
-  Adapter: i2c-2-mux (chan_id 1)
-  temp1:        +27.4 C  (high = +50.0 C, hyst = +25.0 C)
-  ```
-
-### Switch Platform
-- `portstat`
-  - This utility calculates the RX/TX packets rate on each physical port. Use `portstat -c` to clear the counters then use `portstat` to get the packets number/rate after the counter is cleared.
-  - Example:
-  ```
-  admin@sonic:~$ portstat -c
-  Cleared counters
-  admin@sonic:~$ portstat
-  Last cached time was 2017-03-05 08:22:22.22222
-        Iface      RX_OK      RX_RATE    RX_UTIL    RX_ERR    RX_DRP    RX_OVR    TX_OK      TX_RATE    TX_UTIL    TX_ERR    TX_DRP    TX_OVR
-  -----------  ---------  -----------  ---------  --------  --------  --------  -------  -----------  ---------  --------  --------  --------
-    Ethernet0    372,049  202.42 MB/s      3.95%         0         0         0  272,687  143.67 MB/s      2.81%         0         0         0
-    Ethernet4    894,510  540.25 MB/s     10.55%         0         0         0  450,325  258.69 MB/s      5.05%         0         0         0
-    Ethernet8    530,283  308.82 MB/s      6.03%         0         0         0  563,247  323.75 MB/s      6.32%         0         0         0
-   Ethernet12          1    52.70 B/s      0.00%         0         1         0        0     0.00 B/s      0.00%         0         0         0
-  ```
-
 ### Layer 2
 #### ARP
 
 - `show arp`
-  - This command displays the entire ARP table
+  - Displays the entire ARP table
   - Example:
   ```
   admin@sonic:~$ show arp
@@ -243,7 +190,7 @@ user@debug:~$ ssh admin@sonic
 #### LAG
 
 - `show interfaces portchannel`
-  - This command displays information regarding port-channel interfaces
+  - Displays information regarding port-channel interfaces
   - Example:
   ```
   admin@sonic:~$ show interfaces portchannel
@@ -263,7 +210,7 @@ user@debug:~$ ssh admin@sonic
 #### LLDP
 
 - `show lldp table`
-  - This utility displays a summary of all LLDP neighbors in a pretty one-shot command.
+  - Displays a summary of all LLDP neighbors in a pretty one-shot command.
   - Example:
   ```
   admin@sonic:~$ show lldp table
@@ -279,7 +226,7 @@ user@debug:~$ ssh admin@sonic
   ```
 
 - `show lldp neighbors`
-  - This utility displays more detail about all LLDP neighbors
+  - Displays more detail about all LLDP neighbors
   - Example:
   ```
   admin@sonic:~$ show lldp neighbors
@@ -324,7 +271,7 @@ user@debug:~$ ssh admin@sonic
 ### Layer 3
 
 - `show interfaces summary`
-  - This command displays information regarding the network interfaces
+  - Displays information regarding the network interfaces
   - Example:
   ```
   admin@sonic:~$ show interfaces summary
@@ -379,7 +326,7 @@ user@debug:~$ ssh admin@sonic
   ```
 
 - `show interfaces counters`
-  - This command displays packet counters for all interfaces over a period of 30 seconds
+  - Displays packet counters for all interfaces over a period of 30 seconds
     - NOTE: This command takes 30 seconds to execute
   - Example:
   ```
@@ -396,7 +343,7 @@ user@debug:~$ ssh admin@sonic
   ```
 
 - `show route`
-  - This command displays the IP routing table
+  - Displays the IP routing table
   - Example:
   ```
   admin@sonic:~$ show route
@@ -515,29 +462,11 @@ user@debug:~$ ssh admin@sonic
   admin@sonic:~$ show bgp neighbor 192.168.1.161
   ```
 
-- `vtysh`
-  - This is the integrated shell for Quagga routing software. (Ref: http://man.cx/vtysh(1))
-  - Example:
-  ```
-  admin@sonic:~$ vtysh -c "show ip bgp summary"
-  BGP router identifier 10.1.0.32, local AS number 65100
-  RIB entries 13009, using 1423 KiB of memory
-  Peers 48, using 214 KiB of memory
-
-  Neighbor        V         AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
-  10.0.0.1        4 65200   27621   15925        0    0    0 5d08h25m     6402
-  10.0.0.5        4 65200   30806   32466        0    0    0 5d08h25m     6402
-  10.0.0.9        4 65200   34014   31315        0    0    0 5d08h25m     6402
-  10.0.0.13       4 65200   27603   27655        0    0    0 5d08h25m     6402
-
-  Total number of neighbors 4
-  ```
-
 ### Application Layer
 
 #### NTP
 - `show ntp`
-  - This command displays a list of NTP peers known to the server as well as a summary of their state
+  - Displays a list of NTP peers known to the server as well as a summary of their state
   - Example:
   ```
   admin@sonic:~$ show ntp
@@ -550,7 +479,7 @@ user@debug:~$ ssh admin@sonic
 
 #### Processes
 - `show processes cpu`
-  - This command displays the current CPU usage by process
+  - Displays the current CPU usage by process
   - Example:
   ```
   admin@SONiC:~$ show processes cpu
@@ -572,7 +501,7 @@ user@debug:~$ ssh admin@sonic
 
 #### Logging
 - `show logging`
-  - This command displays the all currently stored log messages
+  - Displays the all currently stored log messages
   - Example:
   ```
   admin@SONiC:~$ show logging
@@ -600,16 +529,46 @@ user@debug:~$ ssh admin@sonic
 #### Startup Configuration
 
 - `show startupconfiguration bgp`
-  - This command displays the startup BGP configuration
+  - Displays the startup configuration for BGP
   - Example:
   ```
   admin@sonic:~$ show startupconfiguration bgp
   ```
 
+#### Running Configuration
+
+- `show runningconfiguration bgp`
+  - Displays the current running configuration for BGP
+  - Example:
+  ```
+  admin@sonic:~$ show runningconfiguration bgp
+  ```
+
+- `show runningconfiguration interfaces`
+  - Displays the current running configuration for the interfaces
+  - Example:
+  ```
+  admin@sonic:~$ show runningconfiguration interfaces
+  ```
+
+- `show runningconfiguration ntp`
+  - Displays the current running configuration for NTP
+  - Example:
+  ```
+  admin@sonic:~$ show runningconfiguration ntp
+  ```
+
+- `show runningconfiguration snmp`
+  - Displays the current running configuration for SNMP
+  - Example:
+  ```
+  admin@sonic:~$ show runningconfiguration snmp
+  ```
+
 ### SONiC Installer
 
 - `sonic_installer install`
-  - This command takes a path to an installable SONiC image or URL and installs the image.
+  - Takes a path to an installable SONiC image or URL and installs the image.
   - Example:
   ```
   admin@sonic:~$ sonic_installer install https://sonic-jenkins.westus.cloudapp.azure.com/job/xxxx/job/buildimage-xxxx-all/xxx/artifact/target/sonic-xxxx.bin
@@ -645,7 +604,7 @@ user@debug:~$ ssh admin@sonic
   ```
 
 - `sonic_installer list`
-  - This command will display information about currently installed images. It displays a list of installed images, currently running image and image set to be loaded after reboot.
+  - Displays information about currently installed images. It displays a list of installed images, currently running image and image set to be loaded after reboot.
   - Example:
   ```
   admin@sonic:~$ sonic_installer list 
@@ -657,21 +616,21 @@ user@debug:~$ ssh admin@sonic
   ```
 
 - `sonic_installer set_default`
-  - This command changes which image will be loaded by default after all subsequent reboots
+  - Changes which image will be loaded by default after all subsequent reboots
   - Example:
   ```
   admin@sonic:~$ sonic_installer set_default SONiC-OS-HEAD.XXXX
   ```
 
 - `sonic_installer set_next_boot`
-  - This command changes which image will be loaded after the *next* reboot only
+  - Changes which image will be loaded after the *next* reboot only
   - Example:
   ```
   admin@sonic:~$ sonic_installer set_next_boot SONiC-OS-HEAD.XXXX
   ```
 
 - `sonic_installer remove`
-  - This command removes an unused SONiC image from the disk. Note that it's *not* allowed to remove currently running image.
+  - Removes an unused SONiC image from the disk. Note that it's *not* allowed to remove currently running image.
   - Example:
   ```
   admin@sonic:~$ sonic_installer remove SONiC-OS-HEAD.YYYY
