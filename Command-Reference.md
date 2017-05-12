@@ -6,7 +6,7 @@
 user@debug:~$ ssh admin@sonic
 ```
 
-### Software Components Version
+### Software Component Versions
 - `show version`
   - This command displays the SONiC image and Docker image versions. You can find image version format [here](sonic-version).
   - Example:
