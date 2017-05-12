@@ -91,6 +91,3 @@ Actions to be taken:
 ### Changes need to be done to update mounts
 Script located at `sonic-buildimage/files/initramfs-tools/union-mount.j2` mounts aufs, docker and log file systems on the post boot stage of SONiC load. It needs to be updated to use current installation components which will now be located inside the version-specific directory. The full list of mounts is in the chapter [link| Mounts].  
 Maybe `slave.mk` will have to be changed to allow the j2 template processor access the installation revision hash.
-
-## SONiC installation management utility
-TBD
