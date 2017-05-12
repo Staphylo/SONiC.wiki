@@ -15,6 +15,7 @@ We're following basic GitHub Flow. If you have no idea what we're talking about,
 If you are a developer who plans to develop new features for SONiC, you need to follow [[ Design Guidelines ]] to first write a design spec. Here are some examples:
   * [[ PFC Watchdog ]]
   * [[ LogAnalyzer ]]
+  * [[ SONiC to SONiC update ]]
 
 ## New Tests
 
