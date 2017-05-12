@@ -444,44 +444,37 @@ user@debug:~$ ssh admin@sonic
      04  PortChannel04  LACP(A)(Dw)  Ethernet124(D)
   ```
 
-- `ip addr`
-  - This utility shows / manipulates address information. (Ref:https://linux.die.net/man/8/ip)
+- `show route`
+  - This command displays the IP routing table
   - Example:
   ```
-  admin@sonic:~$ ip addr show Ethernet112
-  1315: Ethernet112: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
-      link/ether ec:f4:bb:fe:80:a1 brd ff:ff:ff:ff:ff:ff
-      inet 10.0.0.56/31 brd 255.255.255.255 scope global Ethernet112
-         valid_lft forever preferred_lft forever
-      inet6 fc00::71/126 scope global
-         valid_lft forever preferred_lft forever
-      inet6 fe80::eef4:bbff:fefe:80a1/64 scope link
-         valid_lft forever preferred_lft forever
+  admin@sonic:~$ show route
+  Codes: K - kernel route, C - connected, S - static, R - RIP,
+         O - OSPF, I - IS-IS, B - BGP, P - PIM, A - Babel,
+         > - selected route, * - FIB route
+  
+  C>* 10.0.0.0/31 is directly connected, Ethernet0
+  C>* 10.0.0.2/31 is directly connected, Ethernet4
+  C>* 10.0.0.4/31 is directly connected, Ethernet8
+  C>* 10.0.0.6/31 is directly connected, Ethernet12
+  C>* 10.0.0.8/31 is directly connected, Ethernet16
+  C>* 10.0.0.10/31 is directly connected, Ethernet20
+  C>* 10.0.0.12/31 is directly connected, Ethernet24
+  C>* 10.0.0.14/31 is directly connected, Ethernet28
+  C>* 10.0.0.16/31 is directly connected, Ethernet32
+  C>* 10.0.0.18/31 is directly connected, Ethernet36
+  C>* 10.0.0.20/31 is directly connected, Ethernet40
+  C>* 10.0.0.22/31 is directly connected, Ethernet44
+  C>* 10.0.0.24/31 is directly connected, Ethernet48
+  C>* 10.0.0.26/31 is directly connected, Ethernet52
+  C>* 10.0.0.28/31 is directly connected, Ethernet56
+  C>* 10.0.0.30/31 is directly connected, Ethernet60
+  C>* 10.0.0.32/31 is directly connected, Ethernet64
   ```
-
-- `ip route`
-  - This utility shows / manipulates routing information. (Ref:https://linux.die.net/man/8/ip)
-    - Note: Because Quagga is used as the routing software suite in SONiC, it will automatically sync routes to the kernel. That is the reason ip route command is able to list all the routes in Quagga.
+ - Optionally, you can specify an IP address in order to display only routes to that particular IP address
   - Example:
   ```
-  admin@sonic:~$ ip route show
-  default  proto zebra  src 10.1.0.32
-          nexthop via 10.0.0.1  dev PortChannel0 weight 1
-          nexthop via 10.0.0.5  dev PortChannel8 weight 1
-          nexthop via 10.0.0.9  dev PortChannel16 weight 1
-          nexthop via 10.0.0.13  dev PortChannel24 weight 1
-          nexthop via 10.0.0.17  dev PortChannel32 weight 1
-         nexthop via 10.0.0.21  dev PortChannel40 weight 1
-          nexthop via 10.0.0.25  dev PortChannel48 weight 1
-          nexthop via 10.0.0.29  dev PortChannel56 weight 1
-  10.0.0.0/31 dev PortChannel0  proto kernel  scope link  src 10.0.0.0
-  10.0.0.4/31 dev PortChannel8  proto kernel  scope link  src 10.0.0.4
-  10.0.0.8/31 dev PortChannel16  proto kernel  scope link  src 10.0.0.8
-  10.0.0.12/31 dev PortChannel24  proto kernel  scope link  src 10.0.0.12
-  10.0.0.16/31 dev PortChannel32  proto kernel  scope link  src 10.0.0.16
-  10.0.0.20/31 dev PortChannel40  proto kernel  scope link  src 10.0.0.20
-  10.0.0.24/31 dev PortChannel48  proto kernel  scope link  src 10.0.0.24
-  10.0.0.28/31 dev PortChannel56  proto kernel  scope link  src 10.0.0.28
+  admin@sonic:~$ show route 10.0.0.12
   ```
 
 #### BGP
