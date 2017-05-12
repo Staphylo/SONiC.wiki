@@ -242,57 +242,22 @@ user@debug:~$ ssh admin@sonic
 
 #### LAG
 
-- `teamdctl`
-  - Utility for querying a running instance of teamd for statistics or configuration information, or to make changes. (Ref: https://www.systutorials.com/docs/linux/man/8-teamdctl/)
+- `show interfaces portchannel`
+  - This command displays information regarding port-channel interfaces
   - Example:
   ```
-  admin@sonic:~$ teamdctl PortChannel0 state
-  setup:
-    runner: lacp
-  ports:
-    Ethernet4
-      link watches:
-        link summary: up
-        instance[link_watch_0]:
-          name: ethtool
-          link: up
-          down count: 0
-      runner:
-        aggregator ID: 1317, Selected
-        selected: yes
-        state: current
-    Ethernet0
-      link watches:
-        link summary: up
-        instance[link_watch_0]:
-          name: ethtool
-          link: up
-          down count: 0
-      runner:
-        aggregator ID: 1317, Selected
-        selected: yes
-        state: current
-  runner:
-    active: yes
-    fast rate: no
-  ```
-
-- `teamshow`
-  - This utility displays all teamd instances in a one-shot command.
-  - Example:
-  ```
-  admin@sonic:~$ teamshow
-  Flags: A - active, I - inactive, N/A - Not Available, S - selected, D - deselected
-    No.  Team Dev       Protocol    Ports
-  -----  -------------  ----------  ---------------------------
-     24  PortChannel24  LACP(A)     Ethernet28(S) Ethernet24(S)
-     48  PortChannel48  LACP(A)     Ethernet52(S) Ethernet48(S)
-     16  PortChannel16  LACP(A)     Ethernet20(S) Ethernet16(S)
-     32  PortChannel32  LACP(A)     Ethernet32(S) Ethernet36(S)
-     56  PortChannel56  LACP(A)     Ethernet60(S) Ethernet56(S)
-     40  PortChannel40  LACP(A)     Ethernet44(S) Ethernet40(S)
-      0  PortChannel0   LACP(A)     Ethernet0(S) Ethernet4(S)
-      8  PortChannel8   LACP(A)     Ethernet8(S) Ethernet12(S)
+  admin@sonic:~$ show interfaces portchannel
+  Flags: A - active, I - inactive, Up - up, Dw - Down, N/A - not available, S - selected, D - deselected
+    No.  Team Dev       Protocol     Ports
+  -----  -------------  -----------  ---------------------------
+     24  PortChannel24  LACP(A)(Up)  Ethernet28(S) Ethernet24(S)
+     48  PortChannel48  LACP(A)(Up)  Ethernet52(S) Ethernet48(S)
+     16  PortChannel16  LACP(A)(Up)  Ethernet20(S) Ethernet16(S)
+     32  PortChannel32  LACP(A)(Up)  Ethernet32(S) Ethernet36(S)
+     56  PortChannel56  LACP(A)(Up)  Ethernet60(S) Ethernet56(S)
+     40  PortChannel40  LACP(A)(Up)  Ethernet44(S) Ethernet40(S)
+      0  PortChannel0   LACP(A)(Up)  Ethernet0(S) Ethernet4(S)
+      8  PortChannel8   LACP(A)(Up)  Ethernet8(S) Ethernet12(S)
   ```
 
 #### LLDP
@@ -428,20 +393,6 @@ user@debug:~$ ssh admin@sonic
    Ethernet16   16,679,692,972   13.83 MB/s      0.27%         0    17,605         0   18,206,586,265   17.51 MB/s      0.34%         0         0         0
    Ethernet20   47,983,339,172   35.89 MB/s      0.70%         0     2,174         0   58,986,354,359   51.83 MB/s      1.01%         0         0         0
    Ethernet24   33,543,533,441   36.59 MB/s      0.71%         0     1,613         0   43,066,076,370   49.92 MB/s      0.97%         0         0         0
-  ```
-
-- `show interfaces portchannel`
-  - This command displays information regarding port-channel interfaces
-  - Example:
-  ```
-  admin@sonic:~$ show interfaces portchannel
-  Flags: A - active, I - inactive, Up - up, Dw - Down, N/A - not available, S - selected, D - deselected
-    No.  Team Dev       Protocol     Ports
-  -----  -------------  -----------  --------------
-     01  PortChannel01  LACP(A)(Dw)  Ethernet112(D)
-     02  PortChannel02  LACP(A)(Dw)  Ethernet116(D)
-     03  PortChannel03  LACP(A)(Dw)  Ethernet120(D)
-     04  PortChannel04  LACP(A)(Dw)  Ethernet124(D)
   ```
 
 - `show route`
@@ -643,6 +594,16 @@ user@debug:~$ ssh admin@sonic
   - Example:
   ```
   admin@SONiC:~$ show logging --follow
+  ```
+
+### Configuration
+#### Startup Configuration
+
+- `show startupconfiguration bgp`
+  - This command displays the startup BGP configuration
+  - Example:
+  ```
+  admin@sonic:~$ show startupconfiguration bgp
   ```
 
 ### SONiC Installer
