@@ -8,7 +8,7 @@ user@debug:~$ ssh admin@sonic
 
 ### Software Component Versions
 - `show version`
-  - Displays the SONiC image and Docker image versions. You can find image version format [here](sonic-version).
+  - Displays software component versions of the currently running SONiC image. This includes the SONiC image version as well as Docker image versions. You can find details of the SONiC image version format [here](sonic-version).
   - Example:
   ```
   admin@SONiC:~$ show version
@@ -584,7 +584,7 @@ user@debug:~$ ssh admin@sonic
   ```
 
 - `config bgp shutdown`
-  - Shuts down a BGP session with a neighbor by neighbor IP address or hostname
+  - Shuts down a BGP session with a neighbor by that neighbor's IP address or hostname
   - Examples:
   ```
   admin@sonic:~$ config bgp shutdown 192.168.1.124
@@ -594,7 +594,7 @@ user@debug:~$ ssh admin@sonic
   ```
 
 - `config bgp startup`
-  - Starts up a BGP session with a neighbor by neighbor IP address or hostname
+  - Starts up a BGP session with a neighbor by that neighbor's IP address or hostname
   - Examples:
   ```
   admin@sonic:~$ config bgp startup 192.168.1.124
