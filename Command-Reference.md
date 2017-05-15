@@ -587,20 +587,20 @@ user@debug:~$ ssh admin@sonic
   - Shuts down a BGP session with a neighbor by that neighbor's IP address or hostname
   - Examples:
   ```
-  admin@sonic:~$ config bgp shutdown 192.168.1.124
+  admin@sonic:~$ config bgp shutdown neighbor 192.168.1.124
   ```
   ```
-  admin@sonic:~$ config bgp shutdown SONIC02SPINE
+  admin@sonic:~$ config bgp shutdown neighbor SONIC02SPINE
   ```
 
 - `config bgp startup`
   - Starts up a BGP session with a neighbor by that neighbor's IP address or hostname
   - Examples:
   ```
-  admin@sonic:~$ config bgp startup 192.168.1.124
+  admin@sonic:~$ config bgp startup neighbor 192.168.1.124
   ```
   ```
-  admin@sonic:~$ config bgp startup SONIC02SPINE
+  admin@sonic:~$ config bgp startup neighbor SONIC02SPINE
   ```
 
 
