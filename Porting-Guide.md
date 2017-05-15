@@ -1,5 +1,3 @@
-## NOTE: This page is currently under development; contents subject to change
-
 ## Description/Scope
 
 SONiC is designed to be portable to a variety of network devices. Among devices, the majority of platform-dependent code involves controlling the ASIC, which SONiC handles via the [Switch Abstraction Interface (SAI)](https://github.com/opencomputeproject/SAI).
