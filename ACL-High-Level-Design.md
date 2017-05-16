@@ -50,8 +50,9 @@
     * [3.3 Phase 3](#33-phase-3)
       * [3.3.1 Orchestration Agent](#331-orchestration-agent)
         * [3.3.1.1 ACL Ranges support:](#3311-acl-ranges-support)
-        * [3.3.1.2 ACL and LAG](#3312-acl-and-lag)
-        * [3.3.1.3 ACL mirroring](#3313-acl-mirroring)
+        * [3.3.1.2 Binding ACL Table to Port](#3312-binding-acl-table-to-port)
+        * [3.3.1.3 ACL and LAG](#3313-acl-and-lag)
+        * [3.3.1.4 ACL mirroring](#3314-acl-mirroring)
   * [4 Flows](#4-flows)
     * [4.1 Creating of ACL Objects](#41-creating-of-acl-objects)
     * [4.2 Deleting of ACL Objects](#42-deleting-of-acl-objects)
@@ -428,7 +429,25 @@ In Orchestration Agent in class AclOrch:
 	}
 ```
 Add handling, caching and validation of range matching. This also includes detecting and reusing of identical ranges in order to save hardware resources.
-#### 3.3.1.2 ACL and LAG
+
+#### 3.3.1.2 Binding ACL Table to Port
+While declaring ACL table in a json config file it is mandatory to specify a port or the list of ports this table will be bound to. Starting from the SAI v1.0 multiple tables cannot be bound to one port. To implement this feature tables first have to be added to a group and then group could be bound to the port.  
+Groups will be created and managed by Ports (`class Port`, implemented in `orchagent/port.cpp`). `PortsOrch` class API will be extended with the method `getPort` to return an appropriate Port class instance. The Port class will provide method `bindAclTable` which will handle creation of the group, binding this group to the port and adding given ACL table to the corresponding group.    
+
+Code sample which binds table to the port:
+
+    sai_status_t AclOrch::bindAclTable(sai_object_id_t table_oid,..)
+    {
+        for (const auto& portOid : aclTable.ports)
+        {
+            Port port;
+            gPortsOrch->getPort(portOid, port);
+            
+            sai_object_id_t group_member_oid;
+            status = port.bindAclTable(group_member_oid, table_oid);
+        ...
+
+#### 3.3.1.3 ACL and LAG
 TBD  
 Issues:
 
