@@ -1,6 +1,6 @@
 # ACL in SONiC
 # High Level Design Document
-### Rev 0.3
+### Rev 0.4
 
 # Table of Contents
   * [List of Tables](#list-of-tables)
