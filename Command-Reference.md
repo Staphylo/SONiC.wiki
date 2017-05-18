@@ -6,6 +6,39 @@
 user@debug:~$ ssh admin@sonic
 ```
 
+### Help
+
+To view a list of available `show` commands, you can enter `show`, `show ?`, `show -h` or `show --help`
+- Example:
+```
+user@debug:~$ show
+Usage: show [OPTIONS] COMMAND [ARGS]...
+
+  SONiC command line - 'show' command
+
+Options:
+  -h, ?, --help  Show this message and exit.
+
+Commands:
+  arp                   Show IP ARP table
+  bgp                   Show BGP (Border Gateway Protocol)...
+  environment           Show environmentals (voltages, fans, temps)
+  interfaces            Show details of the network interfaces
+  ip                    Show IP commands
+  lldp                  LLDP (Link Layer Discovery Protocol)...
+  logging               Show system log
+  ntp                   Show NTP information
+  platform              Show platform-specific hardware info
+  processes             Display process information
+  route                 Show ip routing table
+  runningconfiguration  Show current running configuration...
+  startupconfiguration  Show startup configuration information
+  techsupport           Gather information for troubleshooting
+  uptime                Show system uptime
+  users                 Show users
+  version               Show version information
+```
+
 ### Software Component Versions
 - `show version`
   - Displays software component versions of the currently running SONiC image. This includes the SONiC image version as well as Docker image versions. You can find details of the SONiC image version format [here](sonic-version).
