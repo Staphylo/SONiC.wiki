@@ -1,7 +1,6 @@
-## # TESTLAB/TESTBED
-* ### LAB INVENTORY FILE
-* ### TESTBED
-* ### LAB TESTBED GRAPH
+## # Testlab/Testbed
+* ### [Testbed](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md)
+* ### Testbed Fanout Graph File
 
 
 ## # HOW TO RUN TESTS
