@@ -11,7 +11,7 @@
 
 
 * ### Testbed
-    [Understand Sonic Testbed Design](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md)
+      [Sonic Testbed Design, Deploy and Examples](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md)
 * ### Testbed Fanout Graph Files
   * ansible/files/sonic_lab_devices.csv
 
