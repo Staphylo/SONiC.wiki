@@ -1,5 +1,7 @@
 ## Testlab/Testbed
 * ### Ansible Files to Manage Testlab
+  * Ansible Inventory File: ansible/lab
+    include all lab DUTs, fanout switches and testbed server topologies
 
 * ### [Testbed](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md)
 * ### Testbed Fanout Graph Files
