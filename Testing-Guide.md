@@ -30,4 +30,12 @@
      Based on ansible_facts,  you may write ansible playbooks to deploy fanout switches or run test which requires to know the DUT physical connections to fanout switch
 
 ## Run Tests 
-* [Running Tests](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
+Here are some examples
+  * [[ ACL Test Plan ]]
+  * [[ DHCP Relay Agent Test Plan ]]
+  * [[ Everflow Test Plan ]]
+  * [[ FIB Scale Test Plan ]]
+  * [[ IPv4 Decapsulation Test ]]
+  * [[ LAG Feature Test Suite ]]
+  * [[ VLAN Feature Test Suite ]]
+  * [Other Tests](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
