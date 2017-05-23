@@ -10,9 +10,6 @@
        all servers vmset vms
 
 
-* ### Testbed
-    
-  [Testbed Design, Deploy and Examples](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md)
 * ### Testbed Fanout Graph Files
   * ansible/files/sonic_lab_devices.csv
 
@@ -28,6 +25,10 @@
      This is the lab graph file for library/conn_graph_facts.py to parse and get all lab fanout switch connections information
 
      Based on ansible_facts,  you may write ansible playbooks to deploy fanout switches or run test which requires to know the DUT physical connections to fanout switch
+
+  * ### **Testbed**
+    
+      [Testbed Design, Deploy and Examples](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md)
 
 ## Run Tests 
 Here are some examples
