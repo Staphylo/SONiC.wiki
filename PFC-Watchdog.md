@@ -1,6 +1,6 @@
 # Overview
 
-PFC watchdog is designed to detect and mitigate PFC storm received for each port. PFC pause frames is used in lossless Ethernet to pause the link partner from sending packets. Such back-pressure mechanism could propagate to the whole network and cause the network stop forwarding traffic. PFC watchdog is to detect abnormal back-pressure caused by receiving excessive PFC pause frames, and mitigate such situation by disable PFC caused pause temporarily. PFC watchdog has two function blocks, i.e. detection, mitigation and restoration.
+PFC watchdog is designed to detect and mitigate PFC storm received for each port. PFC pause frames is used in lossless Ethernet to pause the link partner from sending packets. Such back-pressure mechanism could propagate to the whole network and cause the network stop forwarding traffic. PFC watchdog is to detect abnormal back-pressure caused by receiving excessive PFC pause frames, and mitigate such situation by disable PFC caused pause temporarily. PFC watchdog has three function blocks, i.e. detection, mitigation and restoration.
 
 # Functional Specification
 
@@ -24,6 +24,10 @@ The default action is drop.
 
 The watchdog should continue count the PFC frames received on the queue. If there is no PFC frame received over T1 period. Then, re-enable the PFC on the queue and stop dropping packets if the previous mitigation was drop. T1 is switch level parameter. T1 should be on the scale of hundred milliseconds.
 
-# Logging requirement
+# Logging Requirement
 
 Print out Notice level log when PFC storm is detected and restored. When PFC is restored, print out the dropped/forwarded packets for both output queue and ingress priority group.
+
+# Testing Requirement
+
+To be filled in the design spec.
