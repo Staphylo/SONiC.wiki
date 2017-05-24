@@ -6,7 +6,7 @@ PFC watchdog is designed to detect and mitigate PFC storm received for each port
 
 ## PFC storm detection
 
-The PFC storm detection is for a switch to detect a lossless queue is receiving PFC storm from its link partner and the queue is in a paused state over T0 amount of time. T0 is a switch level parameter. The detection needs to enable/disable at per queue level. Such detection mechanism is only available for lossless queue. By default, the detection mechanism is disabled. T0 should be on the scale of tens milliseconds.
+The PFC storm detection is for a switch to detect a lossless queue is receiving PFC storm from its link partner and the queue is in a paused state over T0 amount of time. T0 is a switch level parameter. The detection needs to enable/disable at per port level. Such detection mechanism is only available for lossless queue. By default, the detection mechanism is disabled. T0 should be on the scale of tens milliseconds.
 
 ## PFC storm mitigation
 
