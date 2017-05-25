@@ -34,7 +34,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | MAC Aging                          |
 |              |              |             | LACP Fallback                      |
 |              |              |             | MTU Setting                        |
-|              |              |             | Below Best Effort                  |
+|              |              |             | Below are Best Effort Items        |
 |              |              |             | Vlan Trunk                         |
 |              |              |             | IPv6 ACL                           |
 |              |              |             | Egress ACL                         |
