@@ -7,7 +7,6 @@
   * [[Configuration and Minigraph]]
   * [[Command Reference]]
   * [[Troubleshooting Guide]]
-  * [[SONiC Roadmap Planning]]
 * For Developers
   * [[Becoming a Contributor]]
   * [[Architecture]]
