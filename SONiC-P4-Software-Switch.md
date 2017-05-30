@@ -64,7 +64,7 @@ Total number of neighbors 1
 
 - run ```./stop.sh``` to cleanup.
 
-#Explanation of start.sh
+## Explanation of start.sh
 
 We set up the topology in start.sh. First, we start four docker containers in the topology. Take the command for switch1 as an example.
 
