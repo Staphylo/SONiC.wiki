@@ -6,9 +6,12 @@
   * [[SONiC P4 Software Switch]]
   * [[Configuration and Minigraph]]
   * [[Command Reference]]
+  * [[Troubleshooting Guide]]
+  * [[SONiC Roadmap Planning]]
 * For Developers
+  * [[Becoming a Contributor]]
   * [[Architecture]]
-  * [Building SONiC](https://github.com/Azure/sonic-buildimage/blob/master/README.md)
+  * [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md)
   * [[Porting Guide]]
   * [Testing Guide](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
   * [[Developing Guide]]
