@@ -15,5 +15,9 @@
   * [Testing Guide](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
   * [[Developing Guide]]
 * [[Features and Roadmap]]
-* Talks
+* Presentations
   * [SAI/SONiC Talk - OCP 2016](files/talks/SAI-SONiC-OCP-Summit-Mar16-shared.pdf)
+  * [OCP Summit 2017 (YouTube)](https://www.youtube.com/watch?v=DvFTCpwnUQ4&feature=youtu.be)
+* Join Us
+  * [mailing list](https://groups.google.com/forum/#!forum/sonicproject)
+  * [Slack discussion](https://groups.google.com/forum/#!forum/sonicproject)
