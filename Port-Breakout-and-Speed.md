@@ -17,3 +17,7 @@ Use the speed attribute in the minigraph to specify the speed of a port.
 Suggest to use ```create_port``` and ```remove_port``` to do port breakout.  
 
 Use ```SAI_PORT_ATTR_SPEED``` to change the PORT_SPEED.
+
+# Implications
+
+```sfputil``` can works on physical front panel port. In case the user use 4x10G breakout cable to breakout a 40G port into 4x10G port. The ```sfputil``` can only works on physical front panel port as there is only one I2C eeprom to read, the same is true for the modsel, presence pin. However, when the 40G port is physically splited into 4x10G ports on the front panel, then ```sfputil``` should see four EEPROM, one for each breakout port.
