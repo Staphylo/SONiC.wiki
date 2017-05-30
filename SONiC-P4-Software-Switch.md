@@ -1,8 +1,8 @@
-#What is SONiC-P4 Software Switch
+## What is SONiC-P4 Software Switch
 
 SONiC-P4 is a software switch that runs on the P4-emulated software switch ASIC developed by Barefoot. It uses the SAI.P4 to program the P4-emulated switch ASIC to emulate the data plane behavior. On top of that, it runs the real SONiC network stack. The current SONiC-P4 is released as a docker image. You can run it anywhere that docker runs -- inside a bare-metal Linux/Windows machine, inside your favorite virtual machine, or inside your favorite cloud environment. However, because of this choice, we build the various SONiC modules in a single docker image, instead of having them as their own docker image. We find this a very useful tool for developing and testing upper layer features. 
 
-#How to use SONiC-P4 Software Switch
+## How to use SONiC-P4 Software Switch
 
 1. In the following, we explain the usage of SONiC-P4 software switch with a very simple testbed. 
 
@@ -96,7 +96,7 @@ sudo docker exec -d switch1 sh /sonic/scripts/startup.sh
 sudo docker exec -d switch2 sh /sonic/scripts/startup.sh
 ```
 
-#SONiC-P4 Configuration Details
+## SONiC-P4 Configuration Details
 
 In start.sh, we have mounted the configuration folder into the switch container, at ```/sonic```. The most important configurations are at ```/sonic/scripts/startup.sh```, ```/sonic/port_config.ini```, and ```/sonic/etc/quagga/bgpd.conf```.
 
