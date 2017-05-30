@@ -1,4 +1,4 @@
-# ​Investigating packet drops
+## ​Investigating Packet Drops
 Packet drops can be investigated by viewing counters using the `show interfaces counters` command.
 
 - RX_ERR/TX_ERR includes all physical layer (layer-2) related drops, such as FCS error, RUNT frames. If there is RX_ERR or TX_ERR, it usually indicates some physical layer link issues.
@@ -23,7 +23,7 @@ admin@sonic:~$ show interfaces counters
  Ethernet24   33,543,533,441   36.59 MB/s      0.71%         0     1,613         0   43,066,076,370   49.92 MB/s      0.97%         0         0         0
 ```
 
-# Physical Link Signa​​l
+## Physical Link Signa​​l
 Use the following command to get optical signal strength. Note: not all types of links have such channel monitor values. The AOC and DAC cables do not have such values.
 
 Generally, optical power should be greater than -10dBm.
@@ -78,7 +78,7 @@ Ethernet12: SFP detected
                 DataNotReady : Off
 ```
 
-# SONiC Tech-support​​ Dump
+## SONiC Tech-Support​​ Dump
 Generate a dump of troubleshooting data. This is similar to a "show tac" command on other devices. An archive file containing the dump will be saved to the device which can be sent to the SONiC development team for troubleshooting.
 
 - Example:
@@ -86,7 +86,7 @@ Generate a dump of troubleshooting data. This is similar to a "show tac" command
 admin@sonic:~$ show techsupport
 ```
 
-# Isolate SONiC device from the ne​twork
+## Isolate SONiC Device from the Ne​twork
 When there is suspicion that a SONiC device is dropping traffic and behaving abnormally, you may want to isolate the device from the network. Before isolating the device, please generate SONiC tech-support first.
 
 You can shut down BGP sessions to neighbors using a form of the `config bgp shutdown` command. There are a few variations of this command, examples follow.
