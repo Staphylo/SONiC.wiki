@@ -14,7 +14,7 @@ Following is the list of platforms that support SONiC. Last updated Feb 2017.
 | Dell     | Z9100-ON<sup>3</sup>  | Broadcom          | Tomahawk          |  32x100G            | [SONiC-ONIE-Broadcom](https://sonic-jenkins.westus.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all/lastSuccessfulBuild/artifact/target/sonic-broadcom.bin)             |
 | Edge-core| AS7512-32X        | Cavium            | XPliant CNX880**  |  32X100G            | [SONiC-ONIE-Cavium](https://sonic-jenkins.westus.cloudapp.azure.com/job/cavium/job/buildimage-cavm-all/lastSuccessfulBuild/artifact/target/sonic-cavium.bin)             |
 | Embedway | ES6428A-X48Q2H4   | Centec            | Goldengate        | 4x100G + 2x40G + 48x10G | [SONiC-ONIE-Centec](https://sonic-jenkins.westus.cloudapp.azure.com/job/centec/job/buildimage-centec-all/lastSuccessfulBuild/artifact/target/sonic-centec.bin)
-|Facebook  | Wedge 100-32X     | Broadcom          | Tomahawk          |  32x100G            |               |
+|Facebook  | Wedge 100-32X     | Broadcom          | Tomahawk          |  32x100G            | [SONiC-ONIE-Broadcom](https://sonic-jenkins.westus.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all/lastSuccessfulBuild/artifact/target/sonic-broadcom.bin)              |
 | Ingrasys | S9100-32X         | Broadcom          | Tomahawk          |  32x100G            | [SONiC-ONIE-Broadcom](https://sonic-jenkins.westus.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all/lastSuccessfulBuild/artifact/target/sonic-broadcom.bin)             |
 | Marvell  | RD-BC3-4825G6CG-A<sup>4</sup> | Marvell           | Prestera 98CX84xx |  6x100G+48x25G      |            |
 | Marvell  | RD-ARM-48XG6CG-A<sup>4</sup>  | Marvell           | Prestera 98EX54xx |  6x100G+48x10G      |            |
