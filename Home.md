@@ -11,7 +11,7 @@ SONiC is an open source project for network routers and switches.
 * [[Command Reference]]
 * [[Troubleshooting Guide]]
 * [[SONiC Roadmap Planning]]
-* [[OPX SONiC]]
+* [[OS10 SONiC]]
 
 ### For Developers
 
