@@ -5,8 +5,6 @@ _MSFT insert description here_
 
 _MSFT insert architecture drawing here_
 
-See [SONiC](https://github.com/Azure/SONiC/wiki/Home) for complete information.
-
 ## OS10-SONiC
 SONiC currently offers two ASIC switch control software components. OS10-SONiC offers a new object model schema, along with platform abstraction services (PAS), and network adapatation services (NAS). The PAS interacts with the hardware components of the switch (power, fan trays, and LEDs), and the NAS provides APIs to program the NPU/ASIC which support SAI standard ASIC SDKs. 
 
