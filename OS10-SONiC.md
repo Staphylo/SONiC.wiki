@@ -4,6 +4,4 @@ Two ASIC switch control software components are currently available for SONiC. O
 
 The NAS has a number of models for VLAN, LAG, ACL, port management, hashing, and switch attributes. These models are exposed through the NAS — the NAS uses the network device interface (NDI) to communicate directly with the ASIC. 
 
-_insert architecture drawing here_
-
 See [OS10-SONiC](https://github.com/open-switch/opx-docs/wiki) for complete information.
