@@ -1,3 +1,3 @@
-SONiC is an open source network operating system. <<MSFT to add SONiC mission statement here>>
+_MSFT to add SONiC mission statement here_
 
-SONiC has two flavors 
+SONiC in two different versions — ACS-SONiC and OS10-SONiC
