@@ -8,6 +8,8 @@ _MSFT insert architecture drawing here_
 _insert link to ACS-SONiC page_
 
 ## OS10-SONiC
-SONiC currently offers two ASIC switch control software components. OS10-SONiC offers a new object model schema, along with platform abstraction services (PAS), and network adapatation services (NAS). The PAS interacts with the hardware components of the switch (power, fan trays, and LEDs), and the NAS provides APIs to program the NPU/ASIC which support SAI standard ASIC SDKs.
+SONiC currently offers two ASIC switch control software components. OS10-SONiC offers a new object model schema, along with platform abstraction services (PAS), and network adapatation services (NAS). The PAS interacts with the hardware components of the switch (power, fan trays, and LEDs), and the NAS provides APIs to program the NPU/ASIC which support SAI standard ASIC SDKs. 
 
-The NAS has a number of models for VLAN, LAG, ACL, port management, hashing, and switch attributes. These models are exposed through the NAS — the NAS uses the network device interface (NDI) to communicate directly with the ASIC.
+The NAS has a number of models for VLAN, LAG, ACL, port management, hashing, and switch attributes. These models are exposed through the NAS — the NAS uses the network device interface (NDI) to communicate directly with the ASIC. 
+
+See [OpenSwitch OPX Base](https://github.com/open-switch/opx-docs/wiki) for complete information.
