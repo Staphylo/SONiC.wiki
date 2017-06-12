@@ -2,7 +2,9 @@ SONiC is available in two different versions — ACS-SONiC and OS10-SONiC. While
 
 ## ACS-SONiC
 _MSFT insert description here_
+
 _MSFT insert architecture drawing here_
+
 _insert link to ACS-SONiC page_
 
 ## OS10-SONiC
