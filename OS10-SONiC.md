@@ -1,4 +1,4 @@
-SONiC is available in two different flavors — ACS-SONiC and OS10-SONiC. While both versions differ under the hood in architecture — switch state services (Microsoft) and network adaptation services (Dell EMC OS10) — they both share a common goal in providing the community with a reliable, scalable, robust, and open source networking operating system. Both versions are supported by the community.
+SONiC is available in two different flavors — ACS-SONiC and OS10-SONiC. While both versions differ under the hood in architecture — switch state services (Microsoft) and network adaptation services (Dell EMC OS10), they both share a common goal in providing the community with a reliable, scalable, robust, and open source networking operating system. Both versions are supported by the community.
 
 ## ACS-SONiC
 _MSFT insert description here_
