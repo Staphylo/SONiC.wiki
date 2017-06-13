@@ -9,7 +9,7 @@
 
 * ### Testbed
 
-       [Testbed Design, Deploy and Examples](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md) 
+  [Testbed Design, Deploy and Examples](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md) 
 
 * ### Ansible Files to Manage Testlab
   * **Ansible Inventory File**: 
