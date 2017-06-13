@@ -34,7 +34,7 @@
 Tests one should run to validate SONiC on your platform 
   * [Test List](https://github.com/Azure/sonic-mgmt/blob/master/ansible/roles/test/tasks/sonic.yml)
 
-Here are some examples
+Here are some test design docs
   * [[ ACL Test Plan ]]
   * [[ DHCP Relay Agent Test Plan ]]
   * [[ Everflow Test Plan ]]
