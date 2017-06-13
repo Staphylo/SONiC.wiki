@@ -30,10 +30,10 @@
     
       [Testbed Design, Deploy and Examples](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md)
 
-  * ### **Tests One Should Run to Validate SONiC on Your Platform **
-      [Test List](https://github.com/Azure/sonic-mgmt/blob/master/ansible/roles/test/tasks/sonic.yml)
+## Run Tests
+Tests one should run to validate SONiC on your platform 
+  * [Test List](https://github.com/Azure/sonic-mgmt/blob/master/ansible/roles/test/tasks/sonic.yml)
 
-## Test Design
 Here are some examples
   * [[ ACL Test Plan ]]
   * [[ DHCP Relay Agent Test Plan ]]
