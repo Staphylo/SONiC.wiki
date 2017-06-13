@@ -1,4 +1,16 @@
 ## Testlab/Testbed
+* ### Requirement to Setup Sonic Testbed and Run Sonic Test Suite
+  * **Hardware/Software You are going to need** 
+    * one Regular Linux Server that has Python and 'Ansible' installed
+       * We are using Python version is 2.7 
+       * We are using Ansible version 2.0.0.2
+    * At least One 'Fanout' layer2 switch to connect all your Sonic Switch ports testing server port, you may have more 'Fanout' Switches and Sonic as DUT, for more info, please read 'Testbed' section
+    * One high performance Linux Server that act as packet generating testing server sending/receiving packets to/from your Sonic Switch, more Detailed information of testbed design and implementation is available in 'Testbed' section  
+
+* ### Testbed
+
+       [Testbed Design, Deploy and Examples](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md) 
+
 * ### Ansible Files to Manage Testlab
   * **Ansible Inventory File**: 
     * ansible/lab
