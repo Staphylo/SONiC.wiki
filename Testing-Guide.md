@@ -1,7 +1,7 @@
 ## Testlab/Testbed
-* ### Requirement to Setup Sonic Testbed and Run Sonic Test Suite
+* ### Requirement to Setup SONiC Testbed and Run SONiC Test Suite
   * **Hardware/Software You are going to need** 
-    * [Repo that have all sonic tests](https://github.com/azure/sonic-mgmt)
+    * [Repo that have all SONiC tests](https://github.com/azure/sonic-mgmt)
 
     * There are two ways to setup the repo and run test:
       * one Regular Linux Server(Ubuntu) that has Python and 'Ansible' installed 
@@ -16,8 +16,8 @@
              `docker run -it your-newly-built-image`
 
              `git pull/clone` [sonic-mgmt repo](https://github.com/azure/sonic-mgmt) to get most current tests           
-    * At least one 'Fanout' layer-2 switch to connect all your Sonic Switch ports and Linux test server port, you may have more 'Fanout' Switches and Sonic as DUT, for more info, please read 'Testbed' section
-    * One high performance Linux Server that acts as packet generating test server sending/receiving packets to/from your Sonic Switch, if you want to duplicate Sonic test, minimum memory requirement should be 92G for one testbed. We are using 192G. More Detailed information of testbed design and implementation is available in 'Testbed' section  
+    * At least one 'Fanout' layer-2 switch to connect all your SONiC Switch ports and Linux test server port, you may have more 'Fanout' Switches connects to multiple SONiC switches as DUTs. for more info, please read 'Testbed How To' section
+    * One high performance Linux Server that acts as packet generating test server sending/receiving packets to/from your Sonic Switch, if you want to duplicate Sonic test, minimum memory requirement should be 92G for one testbed. We are using 192G. More Detailed information of testbed design and implementation is available in 'Testbed How To' section  
 
 * ### Testbed How To
 
