@@ -45,9 +45,12 @@
 ## Run Tests
 Tests one should run to validate SONiC on your platform 
   * [Test List](https://github.com/Azure/sonic-mgmt/blob/master/ansible/roles/test/tasks/sonic.yml)
+  * general test cases:
+
+      `ansible-playbook -i lab --limit your-dut-name test_sonic.yml --tags your-test-tag
   * run fib test:
 
-      `ansible-playbook -i lab --limit your-dut-name test_sonic.yml -e "ptf_host=10.64.246.19 testbed_type=t1"`
+      `ansible-playbook -i lab --limit your-dut-name test_sonic.yml --tags fib -e "ptf_host=10.64.246.19 testbed_type=t1"`
 
 
 
