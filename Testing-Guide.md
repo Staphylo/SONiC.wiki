@@ -5,9 +5,9 @@
        * We are using Python version is 2.7 
        * We are using Ansible version 2.0.0.2
     * At least One 'Fanout' layer2 switch to connect all your Sonic Switch ports testing server port, you may have more 'Fanout' Switches and Sonic as DUT, for more info, please read 'Testbed' section
-    * One high performance Linux Server that act as packet generating testing server sending/receiving packets to/from your Sonic Switch, more Detailed information of testbed design and implementation is available in 'Testbed' section  
+    * One high performance Linux Server that act as packet generating testing server sending/receiving packets to/from your Sonic Switch, if you want to duplicate Sonic test, minimum memory requirement should be 92G for one testbed. We are using 192G. More Detailed information of testbed design and implementation is available in 'Testbed' section  
 
-* ### Testbed
+* ### Testbed How To
 
   [Testbed Design, Deploy and Examples](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md) 
 
@@ -34,7 +34,7 @@
      Helper file helps you generate a lab_connection_graph.xml based on the device file and link file specified above.   
   * **ansible/files/lab_connection_graph.xml** 
 
-     This is the lab graph file for library/conn_graph_facts.py to parse and get all lab fanout switch connections information
+     This is the lab graph file for library/conn_graph_facts.py to parse and get all lab fanout switch connections information. If you have only one fanout switch, you may go head manually modify the sample lab_connection_graph.xml file to set bot your fanout leaf and fanout root switch management IP point to the same fanout switch management IP and make sure all DUT and Fanout name and IP are matching your testbed.
 
      Based on ansible_facts,  you may write ansible playbooks to deploy fanout switches or run test which requires to know the DUT physical connections to fanout switch
 
