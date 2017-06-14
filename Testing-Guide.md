@@ -1,11 +1,21 @@
 ## Testlab/Testbed
 * ### Requirement to Setup Sonic Testbed and Run Sonic Test Suite
   * **Hardware/Software You are going to need** 
-    * [Repo that have all sonic tests](http://github.com/azure/sonic-mgmt)
+    * [Repo that have all sonic tests](https://github.com/azure/sonic-mgmt)
 
-    * one Regular Linux Server that has Python and 'Ansible' installed
-       * We are using Python version is 2.7 
-       * We are using Ansible version 2.0.0.2
+    * There are two ways to setup the repo and run test:
+      * one Regular Linux Server(Ubuntu) that has Python and 'Ansible' installed 
+         * We are using Python version is 2.7, you may need some Python packages 
+         * We are using Ansible version 2.0.0.2
+         * git pull/clone [sonic-mgmt repo](https://github.com/azure/sonic-mgmt) for most current tests
+      * One Regular Linux Server(Ubuntu) that has docker engine installed (this is the recommend way)
+         * Build sonic-mgmt docker from [sonic-buildimage repo](https://github.com/azure/sonic-buildimage)
+
+             `make sonic-mgmt-build`
+         * then login to docker:
+             `docker run -it your-newly-built-image`
+
+             `git pull/clone '[sonic-mgmt repo](https://github.com/azure/sonic-mgmt) for most current tests`           
     * At least One 'Fanout' layer2 switch to connect all your Sonic Switch ports testing server port, you may have more 'Fanout' Switches and Sonic as DUT, for more info, please read 'Testbed' section
     * One high performance Linux Server that act as packet generating testing server sending/receiving packets to/from your Sonic Switch, if you want to duplicate Sonic test, minimum memory requirement should be 92G for one testbed. We are using 192G. More Detailed information of testbed design and implementation is available in 'Testbed' section  
 
@@ -40,10 +50,7 @@
 
      Based on ansible_facts,  you may write ansible playbooks to deploy fanout switches or run test which requires to know the DUT physical connections to fanout switch
 
-  * ### **Testbed**
-    
-      [Testbed Design, Deploy and Examples](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md)
-
+ 
 ## Run Tests
 Tests one should run to validate SONiC on your platform 
   * [Test List](https://github.com/Azure/sonic-mgmt/blob/master/ansible/roles/test/tasks/sonic.yml)
