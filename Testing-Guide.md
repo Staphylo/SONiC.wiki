@@ -7,7 +7,7 @@
       * one Regular Linux Server(Ubuntu) that has Python and 'Ansible' installed 
          * We are using Python version is 2.7, you may need some Python packages 
          * We are using Ansible version 2.0.0.2
-         * git pull/clone [sonic-mgmt repo](https://github.com/azure/sonic-mgmt) for most current tests
+         * git pull/clone [sonic-mgmt repo](https://github.com/azure/sonic-mgmt) to get most current tests
       * One Regular Linux Server(Ubuntu) that has docker engine installed (this is the recommend way)
          * Build sonic-mgmt docker from [sonic-buildimage repo](https://github.com/azure/sonic-buildimage)
 
@@ -15,7 +15,7 @@
          * then login to docker:
              `docker run -it your-newly-built-image`
 
-             `git pull/clone '[sonic-mgmt repo](https://github.com/azure/sonic-mgmt) for most current tests`           
+             `git pull/clone` [sonic-mgmt repo](https://github.com/azure/sonic-mgmt) to get most current tests           
     * At least One 'Fanout' layer2 switch to connect all your Sonic Switch ports testing server port, you may have more 'Fanout' Switches and Sonic as DUT, for more info, please read 'Testbed' section
     * One high performance Linux Server that act as packet generating testing server sending/receiving packets to/from your Sonic Switch, if you want to duplicate Sonic test, minimum memory requirement should be 92G for one testbed. We are using 192G. More Detailed information of testbed design and implementation is available in 'Testbed' section  
 
