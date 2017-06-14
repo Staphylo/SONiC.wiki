@@ -16,8 +16,8 @@
              `docker run -it your-newly-built-image`
 
              `git pull/clone` [sonic-mgmt repo](https://github.com/azure/sonic-mgmt) to get most current tests           
-    * At least One 'Fanout' layer2 switch to connect all your Sonic Switch ports testing server port, you may have more 'Fanout' Switches and Sonic as DUT, for more info, please read 'Testbed' section
-    * One high performance Linux Server that act as packet generating testing server sending/receiving packets to/from your Sonic Switch, if you want to duplicate Sonic test, minimum memory requirement should be 92G for one testbed. We are using 192G. More Detailed information of testbed design and implementation is available in 'Testbed' section  
+    * At least one 'Fanout' layer-2 switch to connect all your Sonic Switch ports and Linux test server port, you may have more 'Fanout' Switches and Sonic as DUT, for more info, please read 'Testbed' section
+    * One high performance Linux Server that acts as packet generating test server sending/receiving packets to/from your Sonic Switch, if you want to duplicate Sonic test, minimum memory requirement should be 92G for one testbed. We are using 192G. More Detailed information of testbed design and implementation is available in 'Testbed' section  
 
 * ### Testbed How To
 
