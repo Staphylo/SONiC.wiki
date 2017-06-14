@@ -1,6 +1,8 @@
 ## Testlab/Testbed
 * ### Requirement to Setup Sonic Testbed and Run Sonic Test Suite
   * **Hardware/Software You are going to need** 
+    * [Repo that have all sonic tests](http://github.com/azure/sonic-mgmt)
+
     * one Regular Linux Server that has Python and 'Ansible' installed
        * We are using Python version is 2.7 
        * We are using Ansible version 2.0.0.2
