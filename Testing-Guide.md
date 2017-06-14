@@ -45,6 +45,11 @@
 ## Run Tests
 Tests one should run to validate SONiC on your platform 
   * [Test List](https://github.com/Azure/sonic-mgmt/blob/master/ansible/roles/test/tasks/sonic.yml)
+  * run fib test:
+
+      `ansible-playbook -i lab --limit your-dut-name test_sonic.yml -e "ptf_host=10.64.246.19 testbed_type=t1"`
+
+
 
 Here are some test design docs
   * [[ ACL Test Plan ]]
