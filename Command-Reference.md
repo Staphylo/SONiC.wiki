@@ -8,10 +8,10 @@ user@debug:~$ ssh admin@sonic
 
 ### Help
 
-To view a list of available `show` commands, you can enter `show`, `show ?`, `show -h` or `show --help`
+To view a full list of available `show` subcommands, you can enter `show ?`, `show -h` or `show --help`
 - Example:
 ```
-user@debug:~$ show
+user@debug:~$ show ?
 Usage: show [OPTIONS] COMMAND [ARGS]...
 
   SONiC command line - 'show' command
@@ -37,6 +37,22 @@ Commands:
   uptime                Show system uptime
   users                 Show users
   version               Show version information
+```
+
+The same syntax applies to all subcommands of `show` which themselves contain subcommands
+- Example:
+```
+user@debug:~$ show interfaces ?
+
+  Show details of the network interfaces
+
+Options:
+  -h, ?, --help  Show this message and exit.
+
+Commands:
+  counters     Show interface counters
+  portchannel  Show PortChannel information
+  sfp          Show SFP Transceiver information
 ```
 
 ### Software Component Versions
