@@ -114,23 +114,23 @@ Queue configuration must be going through PFC WD proxy in order to make it updat
 ## 3.1 Reading SAI Counters
 All port counters are stored in Counters DB. In order to have all required information from hardware, watchdog needs to extend it by making syncd read following values from SAI: SAI_PORT_STAT_PFC_[queue]_TX_PAUSE_DURATION, SAI_PORT_STAT_PFC_[queue]_RX_PKTS, SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES, SAI_QUEUE_STAT_PACKETS.
 
-# [counters thread flow]
+![](../raw/gh-pages/images/pfc_wd/wd-counters.png)
 
 ## 3.2 Watchdog Main Thread
 Watchdog is a separate thread running as part of orchagent daemon. It is responsible for three main tasks - PFC storm detection, mitigation and restoration.
 
-# [WD thread flow]
+![](../raw/gh-pages/images/pfc_wd/wd-main.png)
 
 ## 3.3 WD Forward Action
 ### 3.3.1 Detect Handler
 Forward action mitigation handler disables PFC on marked queue and sets its reserved buffer to 0.
 
-# [Forward action mark handler flow]
+![](../raw/gh-pages/images/pfc_wd/wd-mitigate-fwd.png)
 
 ### 3.3.2 Restore Handler
 Forward action restoration handler returns reserved buffer value to initial value and enables PFC on unmarked queue.
 
-# [Forward action unmark handler flow]
+![](../raw/gh-pages/images/pfc_wd/wd-restore-fwd.png)
 
 ## 3.3 WD Drop Action
 
