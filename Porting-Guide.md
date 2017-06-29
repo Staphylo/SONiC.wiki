@@ -97,12 +97,14 @@ SONiC distinguishes devices by a hierarchy of two levels, _Platform_ and _Hardwa
   - Requirements:
     - Must configure console port appropriately
   - Format: Key/value pairs in the form `<KEY>=<VALUE>`, one per line
+    - `VAR_LOG_SIZE` (unit MB) can change the default VAR LOG SIZE to 100MB.
   - Example:
     ```
     CONSOLE_PORT=0x2f8
     CONSOLE_DEV=1
     CONSOLE_SPEED=9600
     ONIE_PLATFORM_EXTRA_CMDLINE_LINUX="acpi_enforce_resources=lax acpi=noirq"
+    VAR_LOG_SIZE=100
     ```
   - Testing: Build and install a SONiC image to confirm the installer was configured as expected.
 
