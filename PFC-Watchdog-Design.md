@@ -53,42 +53,14 @@ This document describes the high level design of the PFC WD feature.
     action                                 = "drop"/"forward"      ; action taken by watchdog in case
                                                                    ; of PFC storm detection.
 ## 2.2 Counters DB
-### 2.2.1 PFC WD Port Table
+### 2.2.1 PFC WD Port Queue Table
     ; Defines schema for pause counters
-    key                                    = "COUNTERS":"oid"      ; Port OID
+    key                                    = "COUNTERS":"port oid":"queue oid"  ; Port OID
     ; field                                = value
-    SAI_PORT_STAT_PFC_0_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 0
-    SAI_PORT_STAT_PFC_1_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 1
-    SAI_PORT_STAT_PFC_2_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 2
-    SAI_PORT_STAT_PFC_3_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 3
-    SAI_PORT_STAT_PFC_4_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 4
-    SAI_PORT_STAT_PFC_5_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 5
-    SAI_PORT_STAT_PFC_6_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 6
-    SAI_PORT_STAT_PFC_7_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 7
-    SAI_PORT_STAT_PFC_0_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 0
-    SAI_PORT_STAT_PFC_1_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 1
-    SAI_PORT_STAT_PFC_2_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 2
-    SAI_PORT_STAT_PFC_3_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 3
-    SAI_PORT_STAT_PFC_4_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 4
-    SAI_PORT_STAT_PFC_5_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 5
-    SAI_PORT_STAT_PFC_6_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 6
-    SAI_PORT_STAT_PFC_7_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 7
-    SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES_0  = 1*7DIGIT              ; out queue 0 current occupancy in bytes
-    SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES_1  = 1*7DIGIT              ; out queue 1 current occupancy in bytes
-    SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES_2  = 1*7DIGIT              ; out queue 2 current occupancy in bytes
-    SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES_3  = 1*7DIGIT              ; out queue 3 current occupancy in bytes
-    SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES_4  = 1*7DIGIT              ; out queue 4 current occupancy in bytes
-    SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES_5  = 1*7DIGIT              ; out queue 5 current occupancy in bytes
-    SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES_6  = 1*7DIGIT              ; out queue 6 current occupancy in bytes
-    SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES_7  = 1*7DIGIT              ; out queue 7 current occupancy in bytes
-    SAI_QUEUE_STAT_PACKETS_0               = 1*7DIGIT              ; queue 0 tx packets count
-    SAI_QUEUE_STAT_PACKETS_1               = 1*7DIGIT              ; queue 1 tx packets count
-    SAI_QUEUE_STAT_PACKETS_2               = 1*7DIGIT              ; queue 2 tx packets count
-    SAI_QUEUE_STAT_PACKETS_3               = 1*7DIGIT              ; queue 3 tx packets count
-    SAI_QUEUE_STAT_PACKETS_4               = 1*7DIGIT              ; queue 4 tx packets count
-    SAI_QUEUE_STAT_PACKETS_5               = 1*7DIGIT              ; queue 5 tx packets count
-    SAI_QUEUE_STAT_PACKETS_6               = 1*7DIGIT              ; queue 6 tx packets count
-    SAI_QUEUE_STAT_PACKETS_7               = 1*7DIGIT              ; queue 7 tx packets count
+    SAI_PORT_STAT_PFC_TX_PAUSE_DURATION  = 1*4DIGIT                             ; pause duration on queue
+    SAI_PORT_STAT_PFC_RX_PKTS            = 1*7DIGIT                             ; rx pause frames on queue
+    SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES  = 1*7DIGIT                             ; out queue current occupancy in bytes
+    SAI_QUEUE_STAT_PACKETS               = 1*7DIGIT                             ; queue tx packets count
 
 ## 2.3 Action Handlers
 As different platforms might choose different actions to be performed for mitigation and restoration, PfcWdAction class is defined to provide common interface for these handlers:
