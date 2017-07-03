@@ -40,27 +40,25 @@ This document describes the high level design of the PFC WD feature.
 # 2 Modules Design
 ## 2.1 App DB
 ### 2.1.1 PFC WD Table
-    ; Defines PFC WD configuration
-    key                                    = PFC_WD_TABLE:config   ; configuration for watchdog
-    ; field                                = value
-    state                                  = "enabled"/"disabled"  ; state of WD as configured by user
-    t0                                     = 1*3DIGIT              ; t0 pause duration in msecs time after which
-                                                                   ; queue is considered to be in PFC
-                                                                   ; storm, and watchdog action is triggered.
-    t1                                     = 1*3DIGIT              ; t1 time in msecs after which
-                                                                   ; queue in PFC storm state is
-                                                                   ; restored if no pause frames were received.
-    action                                 = "drop"/"forward"      ; action taken by watchdog in case
-                                                                   ; of PFC storm detection.
+    ; Defines PFC WD configuration on a port
+    key                              = PFC_WD_TABLE:ifname           ; configuration for watchdog on port
+    ; field                          = value
+    state                            = "enabled"/"disabled"          ; state of WD as configured by user
+    t0                               = 1*3DIGIT                      ; t0 pause duration in msecs time after which
+                                                                     ; queue is considered to be in PFC
+                                                                     ; storm, and watchdog action is triggered.
+    t1                               = 1*3DIGIT                      ; t1 time in msecs after which
+                                                                     ; queue in PFC storm state is
+                                                                     ; restored if no pause frames were received.
+    action                           = "drop"/"forward"              ; action taken by watchdog in case
+                                                                     ; of PFC storm detection.
 ## 2.2 Counters DB
-### 2.2.1 PFC WD Port Queue Table
+Orchagent can have different strategies or criteria for storm detection, hence it needs to tell syncd which counters to poll.
+### 2.2.1 PFC WD Counter IDs table
     ; Defines schema for pause counters
-    key                                    = "COUNTERS":"port oid":"queue oid"  ; Port OID
-    ; field                                = value
-    SAI_PORT_STAT_PFC_TX_PAUSE_DURATION  = 1*4DIGIT                             ; pause duration on queue
-    SAI_PORT_STAT_PFC_RX_PKTS            = 1*7DIGIT                             ; rx pause frames on queue
-    SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES  = 1*7DIGIT                             ; out queue current occupancy in bytes
-    SAI_QUEUE_STAT_PACKETS               = 1*7DIGIT                             ; queue tx packets count
+    key                            = "WD_COUNTER_ID":"port"/"queue" ; WD Counters id table, type - port/queue
+    ; field                        = value
+    COUNTER_ID_LIST                = 1*64VCHAR                      ; list of ',' separated counter IDs
 
 ## 2.3 Action Handlers
 As different platforms might choose different actions to be performed for mitigation and restoration, PfcWdAction class is defined to provide common interface for these handlers:
