@@ -60,7 +60,16 @@ Orchagent can have different strategies or criteria for storm detection, hence i
     ; field                        = value
     COUNTER_ID_LIST                = 1*64VCHAR                      ; list of ',' separated counter IDs
 
-## 2.3 Action Handlers
+## 2.3 Criteria for storm detection
+As different vendors support different counters, there must be a way to let every ASIC vendor decide how to tell if queue is stormed. For instance, a possible criteria could be one based on pause duration counter:
+```cpp
+   (SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES > 0 && SAI_QUEUE_STAT_PACKETS.current - SAI_QUEUE_STAT_PACKETS.last == 0 && SAI_PORT_STAT_PFC_[queue]_RX_PKT.current - SAI_PORT_STAT_PFC_[queue]_RX_PKT > 0)
+   ||
+   (SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES ==  0 && SAI_QUEUE_STAT_PACKETS.current - SAI_QUEUE_STAT_PACKETS.last == 0 && SAI_PORT_STAT_PFC_[queue]_RX_PAUSE_DURATION.current == SAI_PORT_STAT_PFC_[queue]_RX_PAUSE_DURATION.last + t0 * delta)
+   // delta is a percentage of time that queue had to be paused (e. g. 0.9)
+```
+
+## 2.4 Action Handlers
 As different platforms might choose different actions to be performed for mitigation and restoration, PfcWdAction class is defined to provide common interface for these handlers:
 ```cpp
 class PfcWdAction
@@ -71,14 +80,48 @@ class PfcWdAction
 ```
 Currently drop and forward actions are defined and provide corresponding mark and unmark handlers.
 
-## 2.4 Events for Resetting PFC WD
+## 2.5 Sections in minigraph
+Watchdog settings are specified per port, in the device minigraph under `DeviceInfos/DeviceInfo/EthernetInterfaces/EthernetInterface`.
+All configuration goes under `DeviceInfos/DeviceInfo/EthernetInterfaces/EthernetInterface/PfcWatchdog` tag. if its absent, watchdog is considered to be disabled for that port.
+`DeviceInfos/DeviceInfo/EthernetInterfaces/EthernetInterface/PfcWatchdog/Action` defines mitigation action to be taken in case of pause storm.
+`DeviceInfos/DeviceInfo/EthernetInterfaces/EthernetInterface/PfcWatchdog/DetectionTime` defines time interval for storm detection.
+`DeviceInfos/DeviceInfo/EthernetInterfaces/EthernetInterface/PfcWatchdog/RestorationTime` defines time interval for restoration queue from storm.
+
+###### Sample of the minigraph with the PFC WD settings for port Ethernet1:
+
+	...
+	<DeviceInfos>
+	...
+		<DeviceInfo>
+			<EthernetInterfaces>
+				...
+				<EthernetInterface>
+					<InterfaceName>Ethernet1</InterfaceName>
+						...
+						<PfcWatchdog>
+							<Action>drop</Action>
+							<DetectionTime>200</DetectionTime>
+							<RestorationTime>5000</RestorationTime>
+						</PfcWatchdog>
+						...
+				</EthernetInterface>
+				...
+			</EthernetInterfaces>
+		</DeviceInfo>
+	</DeviceInfos>
+
+## 2.6 Events for Resetting PFC WD
 There is a set of external events that can fully or partially invalidate current state of watchdog.
-### 2.4.1 Counters Reset
-In case of resetting counters PFC WD is in undefined state and should skip one polling interval.
-### 2.4.2 Port Going Down
+### 2.6.1 Counters Reset
+In case of resetting counters PFC WD is in undefined state and should skip one polling interval. SONiC does not use API to reset counters on ASIC, so this event is ignored.
+### 2.6.2 Port Going Down
 In case if port's state changes to DOWN, all queues marked as stormed, are restored.
-### 2.4.3 Queue Reconfiguration
+### 2.6.3 Queue Reconfiguration
 Queue configuration must be going through PFC WD proxy in order to make it update its internal state. If PFC is disabled on a queue that was marked as stormed, queue will be restored.
+
+## 2.7 PFC proxy
+PFC WD mitigation action can make different configuration settings to port/queue. In order to avoid cases in which other orchagents will apply their configuration on top of watchdog, such calls to SAI API must go through PFC proxy.
+
 
 # 3 Flows
 ## 3.1 Reading SAI Counters
