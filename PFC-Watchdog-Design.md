@@ -60,8 +60,8 @@ Orchagent can have different strategies or criteria for storm detection, hence i
     key                            = "PFC_WD_STATE":""queueId"      ; WD queue entry
     ; field                        = value
     state                          = "enabeld"/"disabled"           ; WD state
-    PORT_COUNTER_ID_LIST           = 1*64VCHAR                      ; list of ',' separated counter IDs
-    QUEUE_COUNTER_ID_LIST          = 1*64VCHAR                      ; list of ',' separated counter IDs
+    port_counter_id_list           = 1*64VCHAR                      ; list of ',' separated counter IDs
+    queue_counter_id_list          = 1*64VCHAR                      ; list of ',' separated counter IDs
 
 ## 2.3 Criteria for storm detection
 As different vendors support different counters, there must be a way to let every ASIC vendor decide how to tell if queue is stormed. For instance, a possible criteria could be one based on pause duration counter:
@@ -120,12 +120,8 @@ There is a set of external events that can fully or partially invalidate current
 In case of resetting counters PFC WD is in undefined state and should skip one polling interval. SONiC does not use API to reset counters on ASIC, so this event is ignored.
 ### 2.6.2 Port Going Down
 In case if port's state changes to DOWN, all queues marked as stormed, are restored.
-### 2.6.3 Queue Reconfiguration
+### 2.6.3 Queue Reconfiguration or Removal
 Queue configuration must be going through PFC WD proxy in order to make it update its internal state. If PFC is disabled on a queue that was marked as stormed, queue will be restored.
-
-## 2.7 PFC proxy
-PFC WD mitigation action can make different configuration settings to port/queue. In order to avoid cases in which other orchagents will apply their configuration on top of watchdog, such calls to SAI API must go through PFC proxy.
-
 
 # 3 Flows
 ## 3.1 Reading SAI Counters
