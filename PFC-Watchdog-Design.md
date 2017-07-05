@@ -56,12 +56,12 @@ This document describes the high level design of the PFC WD feature.
 Orchagent can have different strategies or criteria for storm detection, hence it needs to tell syncd which counters to poll.
 
 ### 2.2.1 PFC WD Queue Table
-   ; Defines schema for queues that must be polled by syncd, and corresponding counters
-   key                            = "PFC_WD_STATE":""queueId"       ; WD state on queue 
-   ; field                        = value
-   state                          = "enabeld"/"disabled"            ; WD state
-   PORT_COUNTER_ID_LIST           = 1*64VCHAR                      ; list of ',' separated counter IDs
-   QUEUE_COUNTER_ID_LIST          = 1*64VCHAR                      ; list of ',' separated counter IDs
+    ; Defines schema for queues that must be polled by syncd, and corresponding counters
+    key                            = "PFC_WD_STATE":""queueId"       ; WD state on queue 
+    ; field                        = value
+    state                          = "enabeld"/"disabled"            ; WD state
+    PORT_COUNTER_ID_LIST           = 1*64VCHAR                      ; list of ',' separated counter IDs
+    QUEUE_COUNTER_ID_LIST          = 1*64VCHAR                      ; list of ',' separated counter IDs
 
 ## 2.3 Criteria for storm detection
 As different vendors support different counters, there must be a way to let every ASIC vendor decide how to tell if queue is stormed. For instance, a possible criteria could be one based on pause duration counter:
