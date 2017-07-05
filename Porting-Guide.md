@@ -64,6 +64,7 @@ SONiC distinguishes devices by a hierarchy of two levels, _Platform_ and _Hardwa
  |   |   |   |-- sfputil.py
  |   |   |-- fancontrol
  |   |   |-- installer.conf
+ |   |   |-- led_proc_init.soc
  |   |   |-- sensors.conf
  ```
 
@@ -107,6 +108,15 @@ SONiC distinguishes devices by a hierarchy of two levels, _Platform_ and _Hardwa
     VAR_LOG_SIZE=100
     ```
   - Testing: Build and install a SONiC image to confirm the installer was configured as expected.
+
+--------------------------------------------------------------------------------
+
+- **led_proc_init.soc**
+  - Initialization file for Broadcom LED microprocessors
+    - NOTE: This file is optional. If your platform does not contain Broadcom LED microprocessors, this file may be omitted
+  - Example:
+    - https://github.com/Azure/sonic-buildimage/blob/master/device/dell/x86_64-dell_s6000_s1220-r0/led_proc_init.soc
+  - Testing: Upon system restart, ensure LED microprocessors are initialized properly
 
 --------------------------------------------------------------------------------
 
