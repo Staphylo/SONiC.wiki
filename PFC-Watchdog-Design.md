@@ -57,9 +57,9 @@ Orchagent can have different strategies or criteria for storm detection, hence i
 
 ### 2.2.1 PFC WD Queue Table
     ; Defines schema for queues that must be polled by syncd, and corresponding counters
-    key                            = "PFC_WD_STATE":""queueId"       ; WD state on queue 
+    key                            = "PFC_WD_STATE":""queueId"      ; WD queue entry
     ; field                        = value
-    state                          = "enabeld"/"disabled"            ; WD state
+    state                          = "enabeld"/"disabled"           ; WD state
     PORT_COUNTER_ID_LIST           = 1*64VCHAR                      ; list of ',' separated counter IDs
     QUEUE_COUNTER_ID_LIST          = 1*64VCHAR                      ; list of ',' separated counter IDs
 
@@ -71,6 +71,7 @@ As different vendors support different counters, there must be a way to let ever
    (SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES ==  0 && SAI_QUEUE_STAT_PACKETS.current - SAI_QUEUE_STAT_PACKETS.last == 0 && SAI_PORT_STAT_PFC_[queue]_RX_PAUSE_DURATION.current == SAI_PORT_STAT_PFC_[queue]_RX_PAUSE_DURATION.last + t0 * delta)
    // delta is a percentage of time that queue had to be paused (e. g. 0.9)
 ```
+Those criteria are coded in .lua script for Redis DB and called periodically based on configured timers by orchagent.
 
 ## 2.4 Action Handlers
 As different platforms might choose different actions to be performed for mitigation and restoration, PfcWdAction class is defined to provide common interface for these handlers:
