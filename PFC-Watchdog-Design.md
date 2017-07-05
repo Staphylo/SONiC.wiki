@@ -136,16 +136,20 @@ Watchdog is a separate thread running as part of orchagent daemon. It is respons
 
 ## 3.3 WD Drop Action
 ### 3.3.1 Detect Handler
-Drop action mitigation handler disables PFC on marked queue and sets its reserved buffer to 0.
+Following mitigation handler disables PFC on marked queue and sets its reserved buffer to 0.
 
 ![](../raw/gh-pages/images/pfc_wd/wd-mitigate-fwd.png)
 
 ### 3.3.2 Restore Handler
-Drop action restoration handler returns reserved buffer value to initial value and enables PFC on unmarked queue.
+Following restoration handler returns reserved buffer value to initial value and enables PFC on unmarked queue.
 
 ![](../raw/gh-pages/images/pfc_wd/wd-restore-fwd.png)
 
-## 3.3 WD FWD Action
+## 3.4 WD Forward Action
+### 3.4.1 Detect Handler
+Following mitigation handler disables PFC on stormed queue. It will no more respect pause frames from link partner, and forward all packets.
 
-# [TBD]
-Disable PFC on a queue
+![](../raw/gh-pages/images/pfc_wd/wd-mitigate-fwd.png)
+
+### 3.4.2 WD Restore Handler
+Following restore handler will reenable PFC on a queue so that it will continue to work in lossless mode as configured by user.
