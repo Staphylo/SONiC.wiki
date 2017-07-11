@@ -24,7 +24,7 @@ The purpose of the test is not to test specific API, but functional testing of B
 
 ### Testbed
 The test will run on the following testbeds:
-- t1
+- tXX
 
 ## Setup configuration
 
