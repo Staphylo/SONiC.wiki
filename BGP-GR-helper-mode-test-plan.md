@@ -73,3 +73,5 @@ Verify that traffic run without changes during neighbor graceful restart.
 ## TODO
 
 ## Open Questions
+- Should tests run for neighbors behind physical interfaces only or behind LAGs as well?
+- On which topologies test should run?
