@@ -4,7 +4,7 @@
     - [Scope](#scope)
     - [Testbed](#testbed)
 - [Setup configuration](#setup-configuration)
-    - [Templates for generating Arista VM configuration](#templates-for-generating-arista-vm-configuration)
+    - [Arista VM configuration](#arista-vm-configuration)
     - [Ansible scripts to setup and run test](#ansible-scripts-to-setup-and-run-test)
         - [everflow_testbed.yml](#everflow-testbed-yml)
 - [PTF Test](#ptf-test)
@@ -28,9 +28,9 @@ The test will run on the following testbeds:
 
 ## Setup configuration
 
-#### Templates for generating Arista VM configuration
+#### Arista VM configuration
 
-There will be two j2 template files for Arista VM configuration: bgp_gr_enable.j2, bgp_gr_disable.j2. They will be used by Ansible playbook to generate Arista VM configuration file and apply it on corresponding VM.
+Test assumes that BGP GR is enabled and preconfigured on Arista VMs. BGP GR timer value should be more than time required for VM reboot.
 
 #### Ansible scripts to setup and run test
 
@@ -38,9 +38,8 @@ There will be two j2 template files for Arista VM configuration: bgp_gr_enable.j
 
 bgp_gr_helper.yml when run with tag "bgp_gr_helper" will do the following:
 
-1. Generate Arista VM configuration file and apply them on corresponding VM.
+1. Randomly choose VM.
 2. Run test.
-3. Apply default configuration on VMs.
 
 BGP GR helper test consists of a number of subtests, and each of them will include the following steps:
 
@@ -65,12 +64,9 @@ Verify that traffic run without changes during neighbor graceful restart.
 #### Test steps
 
 - Randomly choose VM for the test.
-- Set BGP GR timer on VM (timer should be bigger than time required for VM reboot).
-- Enable BGP GR on VM.
 - Reboot VM.
-- Run PTF FIB test while VM is rebooting. Verify that traffic still goes through the interface connected to the neighbor (FIB test should pass).
+- Run FIB test while VM is rebooting. Verify that traffic still goes through the interface connected to the neighbor (FIB test should pass).
 - Verify that BGP session with the VM established.
-- Set default BGP GR configuration on the VM.
 
 ### Other possible tests
 
