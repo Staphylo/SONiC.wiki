@@ -59,16 +59,29 @@ Each test case will be additionally validated by the loganalizer utility.
 
 #### Test objective
 
-Verify that traffic run without changes during neighbor graceful restart.
+Verify that routes are preserved during neighbor graceful restart.
 
 #### Test steps
 
 - Randomly choose VM for the test.
 - Reboot VM.
-- Run FIB test while VM is rebooting. Verify that traffic still goes through the interface connected to the neighbor (FIB test should pass).
+- Verify BGP timeout (at least 115 seconds routes should stay in fib).
+- Verify all routes are preserved (no reinstallation after BGP open message from the neighbor).
 - Verify that BGP session with the VM established.
 
-### Other possible tests
+### Test case \#2 - BGP GR helper mode routes change.
+
+#### Test objective
+
+Verify that traffic run without changes during neighbor graceful restart.
+
+#### Test steps
+
+- Randomly choose VM for the test.
+- Change VM startup config (advertised routes should be different). 
+- Reboot VM.
+- Verify that preserved routes are removed when VM back.
+- Verify that new routes are installed when VM back.
 
 ## TODO
 
