@@ -24,7 +24,8 @@ The purpose of the test is not to test specific API, but functional testing of B
 
 ### Testbed
 The test will run on the following testbeds:
-- tXX
+- t1
+- t1-lag
 
 ## Setup configuration
 
@@ -82,6 +83,7 @@ Verify that traffic run without changes during neighbor graceful restart.
 - Reboot VM.
 - Verify that preserved routes are removed when VM back.
 - Verify that new routes are installed when VM back.
+- Restore VM startup config.
 
 ## TODO
 
