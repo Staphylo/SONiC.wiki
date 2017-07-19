@@ -30,7 +30,7 @@ Report issues [**here**](https://github.com/Azure/SONiC/issues) and provide the 
 ### Presentations
  * [OCP Summit 2016 SONiC Presentation](https://github.com/Azure/SONiC/wiki/files/talks/SAI-SONiC-OCP-Summit-Mar16-shared.pdf)
  * [OCP Summit 2017 SONiC Presentation (YouTube)](https://www.youtube.com/watch?v=DvFTCpwnUQ4&feature=youtu.be)
- * [Community Meetings]
+ * [Community Meetings](https://github.com/Azure/SONiC/wiki/Community-Meetings)
 
 ### Join Us
 
