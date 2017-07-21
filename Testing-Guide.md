@@ -94,4 +94,5 @@ Here are some test design docs
   * [[ VLAN Feature Test Suite ]]
   * [[ FDB Scale Test Plan ]]
   * [[ BGP GR helper mode test plan ]]
+  * [[ BGP MP test plan ]]
   * [Other Tests](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
