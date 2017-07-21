@@ -29,7 +29,9 @@
 
   All local Minigraph files are saved under ansible/minigraph folder. The file name must match your SONiC device name specified in 'lab' inventory file under ansible/ folder
 
-  [Generate Minigraph](https://github.com/Azure/SONiC/wiki/Generate-Minigraph-File-Based-On-Testbed-Type)
+  [[ Configuration and Minigraph ]]
+
+  [[ Generate Minigraph File Based On Testbed Type ]]
 
 * ### Ansible Files to Manage Testlab
   * **Ansible Inventory File**: 
