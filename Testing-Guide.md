@@ -65,8 +65,8 @@
    * Have a Linux(We are using Ubuntu) machine with docker installed and is reachable to your test bed.
       If you are not familiar with Docker, please download and install Docker and follow [Docker Doc](https://docs.docker.com) for detailed instruction and tutorial to help you start
    * Build docker-sonic-mgmt docker from [sonic-buildimage repo](https://github.com/azure/sonic-buildimage)
-   * The instructions of SONiC build [SONiC Build](https://github.com/Azure/sonic-buildimage/blob/master/README.md)
-       * command of make docker-sonic-mgmt docker  
+   * The instruction for build SONiC images [_SONiC Build_](https://github.com/Azure/sonic-buildimage/blob/master/README.md)
+       * command to build SONiC management docker  
 
            `make target/docker-sonic-mgmt.gz`
        * Then start and login to newly started docker
