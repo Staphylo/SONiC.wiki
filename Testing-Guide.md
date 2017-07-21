@@ -1,27 +1,34 @@
 ## Testlab/Testbed
 * ### Requirement to Setup SONiC Testbed and Run SONiC Test Suite
   * **Hardware/Software You are going to need** 
-    * [Repo that have all SONiC tests](https://github.com/azure/sonic-mgmt)
+    * [Repo that has all SONiC tests](https://github.com/azure/sonic-mgmt)
 
     * There are two ways to setup the repo and run test:
-      * one Regular Linux Server(Ubuntu) that has Python and 'Ansible' installed 
-         * We are using Python version is 2.7, you may need some Python packages 
-         * We are using Ansible version 2.0.0.2
-         * git pull/clone [sonic-mgmt repo](https://github.com/azure/sonic-mgmt) to get most current tests
-      * One Regular Linux Server(Ubuntu) that has docker engine installed (this is the recommend way)
-         * Build sonic-mgmt docker from [sonic-buildimage repo](https://github.com/azure/sonic-buildimage)
+       * One Regular Linux Server(Ubuntu) that has docker engine installed (_**this is the recommend method**_)
+          * Build docker-sonic-mgmt docker from [sonic-buildimage repo](https://github.com/azure/sonic-buildimage)
 
-             `make sonic-mgmt-build`
-         * then login to docker:
-             `docker run -it your-newly-built-image`
+             `make target/docker-sonic-mgmt.gz`
+          * then start and login to newly built docker:
+             `docker run -it your-newly-built-image bash`
+                   
+             This docker will automatically sync newest 'https://gitHub.com/azure/sonic-mgmt' repo into '/var/yourloginalias/sonic-mgmt' at build time.
 
-             `git pull/clone` [sonic-mgmt repo](https://github.com/azure/sonic-mgmt) to get most current tests           
+             you may then pactch your own lab information into this folder and start to run test.
+
+
+       * one Regular Linux Server(Ubuntu) that has Python and 'Ansible' installed (Not recommend unless you maintain it by yourself)
+          * We are using Python version is 2.7, you may need some Python packages 
+          * We are using Ansible version 2.0.0.2
+          * git pull/clone [sonic-mgmt repo](https://github.com/azure/sonic-mgmt) to get most current tests
+      
     * At least one 'Fanout' layer-2 switch to connect all your SONiC Switch ports and Linux test server port, you may have more 'Fanout' Switches connects to multiple SONiC switches as DUTs. for more info, please read 'Testbed How To' section
     * One high performance Linux Server that acts as packet generating test server sending/receiving packets to/from your Sonic Switch, if you want to duplicate Sonic test, minimum memory requirement should be 92G for one testbed. We are using 192G. More Detailed information of testbed design and implementation is available in 'Testbed How To' section  
 
 * ### Testbed How To
 
   [Testbed Design, Deploy and Examples](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md) 
+
+  [Generate Minigraph](https://github.com/Azure/SONiC/wiki/Generate-Minigraph-File-Based-On-Testbed-Type)
 
 * ### Ansible Files to Manage Testlab
   * **Ansible Inventory File**: 
