@@ -92,4 +92,6 @@ Here are some test design docs
   * [[ IPv4 Decapsulation Test ]]
   * [[ LAG Feature Test Suite ]]
   * [[ VLAN Feature Test Suite ]]
+  * [[ FDB Scale Test Plan ]]
+  * [[ BGP GR helper mode test plan ]]
   * [Other Tests](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
