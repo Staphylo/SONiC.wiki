@@ -4,19 +4,10 @@
     * [Repo that has all SONiC tests](https://github.com/azure/sonic-mgmt)
 
     * There are two ways to setup the repo and run test:
-       * One Regular Linux Server(Ubuntu) that has docker engine installed (_**this is the recommend method**_)
-          * Build docker-sonic-mgmt docker from [sonic-buildimage repo](https://github.com/azure/sonic-buildimage)
-
-             `make target/docker-sonic-mgmt.gz`
-          * then start and login to newly built docker:
-             `docker run -it your-newly-built-image bash`
-                   
-             This docker will automatically sync newest 'https://gitHub.com/azure/sonic-mgmt' repo into '/var/yourloginalias/sonic-mgmt' at build time.
-
-             you may then pactch your own lab information into this folder and start to run test.
-
-
-       * one Regular Linux Server(Ubuntu) that has Python and 'Ansible' installed (Not recommend unless you maintain it by yourself)
+       * One Regular Linux Server(Ubuntu) that has docker engine installed (_**this is the recommend method and will get support**_)
+          Details please see Run Test
+ 
+       * one Regular Linux Server(Ubuntu) that has Python and 'Ansible' installed (_**NOT RECOMMEND**_, unless you maintain it by yourself)
           * We are using Python version is 2.7, you may need some Python packages 
           * We are using Ansible version 2.0.0.2
           * git pull/clone [sonic-mgmt repo](https://github.com/azure/sonic-mgmt) to get most current tests
@@ -28,6 +19,11 @@
 
   [Testbed Design, Deploy and Examples](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.testbed.md) 
 
+* ### Minigraph
+  Minigraph is the only resource/starting point for configuring a SONiC device.
+  Minigraph is a XML format file. Each SONiC device must have a matching Minigraph file for device configuration and test.
+  SONiC devices Minigraph files could be saved locally or centralized saved in a remote location. 
+  All local Minigraph files are saved under ansible/minigraph folder. The file name must match your SONiC device name specified in 'lab' inventory file under ansible/ folder
   [Generate Minigraph](https://github.com/Azure/SONiC/wiki/Generate-Minigraph-File-Based-On-Testbed-Type)
 
 * ### Ansible Files to Manage Testlab
@@ -37,9 +33,7 @@
        include all lab DUTs, fanout switches and testbed server topologies
     * ansible/veos:
 
-
        all servers vmset vms
-
 
 * ### Testbed Fanout Graph Files
   * ansible/files/sonic_lab_devices.csv
@@ -59,12 +53,26 @@
 
  
 ## Run Tests
+  * Run all tests from docker container 'docker-sonic-mtmt' 
+     * Have a Linux(We are using Ubuntu) machine with docker installed and is reachable to your testbed
+    If you are not familiar with Docker, please download docker and follow https://docs.docker.com/ for general tutorial    
+  * Build docker-sonic-mgmt docker from [sonic-buildimage repo](https://github.com/azure/sonic-buildimage)
+    Follow the instructions https://github.com/Azure/sonic-buildimage/blob/master/README.md 
+         * make docker-sonic-mgmt. docker command 
+             `make target/docker-sonic-mgmt.gz`
+         * then start and login to newly built docker:
+             `docker run -it your-newly-built-image bash`
+                   
+             This docker will automatically sync newest 'https://gitHub.com/azure/sonic-mgmt' repo into '/var/yourloginalias/sonic-mgmt' at build time.
+
+             you may then pactch your own lab information into this folder and start to run test.
+
 Tests one should run to validate SONiC on your platform 
   * [Test List](https://github.com/Azure/sonic-mgmt/blob/master/ansible/roles/test/tasks/sonic.yml)
   * general test cases:
 
-      `ansible-playbook -i lab --limit your-dut-name test_sonic.yml --tags your-test-tag
-  * run fib test:
+      ansible-playbook -i lab --limit your-dut-name test_sonic.yml --tags your-test-tag
+  * Example: run fib test
 
       `ansible-playbook -i lab --limit your-dut-name test_sonic.yml --tags fib -e "ptf_host=10.64.246.19 testbed_type=t1"`
 
