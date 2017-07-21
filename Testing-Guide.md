@@ -4,8 +4,9 @@
     * [Repo that has all SONiC tests](https://github.com/azure/sonic-mgmt)
 
     * There are two ways to setup the repo and run test:
-       * One Regular Linux Server(Ubuntu) that has docker engine installed (_**this is the recommend method and will get support**_)
-          Details please see Run Test
+       * One Regular Linux Server(Ubuntu) that has docker engine installed and run test through build docker-sonic-mgmt. container(_**this is the recommend method and will get support**_)
+          
+         Detailed instruction please see [Run Tests] section
  
        * one Regular Linux Server(Ubuntu) that has Python and 'Ansible' installed (_**NOT RECOMMEND**_, unless you maintain it by yourself)
           * We are using Python version is 2.7, you may need some Python packages 
@@ -21,9 +22,13 @@
 
 * ### Minigraph
   Minigraph is the only resource/starting point for configuring a SONiC device.
+
   Minigraph is a XML format file. Each SONiC device must have a matching Minigraph file for device configuration and test.
+
   SONiC devices Minigraph files could be saved locally or centralized saved in a remote location. 
+
   All local Minigraph files are saved under ansible/minigraph folder. The file name must match your SONiC device name specified in 'lab' inventory file under ansible/ folder
+
   [Generate Minigraph](https://github.com/Azure/SONiC/wiki/Generate-Minigraph-File-Based-On-Testbed-Type)
 
 * ### Ansible Files to Manage Testlab
@@ -52,29 +57,30 @@
      Based on ansible_facts,  you may write ansible playbooks to deploy fanout switches or run test which requires to know the DUT physical connections to fanout switch
 
  
-## Run Tests
-  * Run all tests from docker container 'docker-sonic-mtmt' 
-     * Have a Linux(We are using Ubuntu) machine with docker installed and is reachable to your testbed
-    If you are not familiar with Docker, please download docker and follow https://docs.docker.com/ for general tutorial    
-  * Build docker-sonic-mgmt docker from [sonic-buildimage repo](https://github.com/azure/sonic-buildimage)
-    Follow the instructions https://github.com/Azure/sonic-buildimage/blob/master/README.md 
-         * make docker-sonic-mgmt. docker command 
-             `make target/docker-sonic-mgmt.gz`
-         * then start and login to newly built docker:
-             `docker run -it your-newly-built-image bash`
-                   
-             This docker will automatically sync newest 'https://gitHub.com/azure/sonic-mgmt' repo into '/var/yourloginalias/sonic-mgmt' at build time.
+## **Run Tests**
+### How to Run Test
+   * Run all tests from docker container 'docker-sonic-mtmt' 
+   * Have a Linux(We are using Ubuntu) machine with docker installed and is reachable to your test bed.
+      If you are not familiar with Docker, please download and install Docker and follow [Docker Doc](https://docs.docker.com) for detailed instruction and tutorial to help you start
+   * Build docker-sonic-mgmt docker from [sonic-buildimage repo](https://github.com/azure/sonic-buildimage)
+   * The instructions of SONiC build [SONiC Build](https://github.com/Azure/sonic-buildimage/blob/master/README.md)
+       * command of make docker-sonic-mgmt docker  
 
-             you may then pactch your own lab information into this folder and start to run test.
+           `make target/docker-sonic-mgmt.gz`
+       * Then start and login to newly started docker
 
-Tests one should run to validate SONiC on your platform 
+           `docker run -it your-newly-built-image bash`
+       * At build time, docker-sonic-mgmt will automatically clone the newest [Sonic Management Repo](https://gitHub.com/azure/sonic-mgmt) into docker '/var/your-login-username/sonic-mgmt' at build time for you to run test's Ansible playbook.
+       * After start docker, you would need to patch your own lab information into to /var/your-login-username/sonic-mgmt folder and start to run your test.
+
+### Tests that you may run to validate SONiC switch features of your platform 
   * [Test List](https://github.com/Azure/sonic-mgmt/blob/master/ansible/roles/test/tasks/sonic.yml)
-  * general test cases:
+  * Command to run tests:
 
-      ansible-playbook -i lab --limit your-dut-name test_sonic.yml --tags your-test-tag
+       `ansible-playbook -i lab --limit your-dut-name test_sonic.yml --tags your-test-tag1,test-tag-2`
   * Example: run fib test
 
-      `ansible-playbook -i lab --limit your-dut-name test_sonic.yml --tags fib -e "ptf_host=10.64.246.19 testbed_type=t1"`
+       `ansible-playbook -i lab --limit your-dut-name test_sonic.yml --tags fib -e "ptf_host=10.64.246.19 testbed_type=t1"`
 
 
 
