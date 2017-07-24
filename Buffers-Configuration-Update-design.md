@@ -72,13 +72,13 @@ replaced with the jinja2 template described below.
 Port parameters to profile look-up table:
 
 	{%- set portconfig2profile = {
-		'40000_5m'   : 'pg_lossless_40_G5m_profile',  //name + size?
+		'40000_5m'   : 'pg_lossless_40G_5m_profile',  //name + size?
 		'40000_40m'  : 'pg_lossless_40G_40m_profile',
 		'40000_300m' : 'pg_lossless_40G_300m_profile',
 
 		'50000_5m'   : 'pg_lossless_50G_5m_profile',
 		'50000_40m'  : 'pg_lossless_50G_40m_profile',
-		'50000_300m' : 'pg_lossless_50G300m_profile',
+		'50000_300m' : 'pg_lossless_50G_300m_profile',
 
 		'100000_5m'  : 'pg_lossless_100G_5m_profile',
 		'100000_40m' : 'pg_lossless_100G_40m_profile',
