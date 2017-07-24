@@ -22,7 +22,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | SONiC to SONiC upgrade             |
 |              |              |             | Multiple Images support            |
 |              |              |             | One Image                          |
-| SONiC.201708 | 8/15/2017    | SAI 1.0     | VLAN                               |
+| SONiC.201708 | 9/15/2017    | SAI 1.0     | VLAN                               |
 |              |              |             | ACL permit/deny                    |
 |              |              |             | IPv6                               |
 |              |              |             | Tunnel Decap                       |
@@ -30,6 +30,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | Post Speed Setting                 |
 |              |              |             | Fast Reload                        |
 |              |              |             | SONiC Support SAI 1.0              |
+|              |              |             | ConfigDB                           |
 |              |              |             | TACACS+                            |
 |              |              |             | MAC Aging                          |
 |              |              |             | LACP Fallback                      |
@@ -37,7 +38,6 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | Below are Best Effort Items        |
 |              |              |             | Vlan Trunk                         |
 |              |              |             | IPv6 ACL                           |
-|              |              |             | Egress ACL                         |
 |              |              |             | BGP/Neighbor-down fib-accelerate   |
 | SONiC.201712 | 12/15/17     |   1.2(Candidate)| Control plane packet rate limiting |
 |              |              |             | Port breakout                      |
