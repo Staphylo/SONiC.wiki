@@ -193,4 +193,15 @@ Verify that WD detects storm and restores queue within specified time constraint
 - Verify that WD was triggered within "mitigation_time".
 - Verify that queue was restored after "restoration_time".
 
+### Test case \#7 - Configure on all ports 
+
+#### Test objective
+
+Verify that PFC WD can be enabled on all ports
+
+- Initialize loganalyzer.
+- Apply JSON file with WD configuration for all ports.
+- Verify that no error occurred.
+- Traffic test here?
+
 ## Open Questions
