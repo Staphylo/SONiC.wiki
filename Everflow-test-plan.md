@@ -1,5 +1,3 @@
-## [DRAFT, UNDER DEVELOPMENT]
-
 - [Overview](#overview)
     - [Scope](#scope)
     - [Related **DUT** CLI commands](#related-dut-cli-commands)
