@@ -24,32 +24,6 @@
   [[ Configuration and Minigraph ]]
 
   [[ Generate Minigraph File Based On Testbed Type ]]
-
-* ### Ansible Files to Manage Testlab
-  * **Ansible Inventory File**: 
-    * ansible/lab
-
-       include all lab DUTs, fanout switches and testbed server topologies
-    * ansible/veos:
-
-       all servers vmset vms
-
-* ### Testbed Fanout Graph Files
-  * ansible/files/sonic_lab_devices.csv
-
-     Helper file helps you create lab_connection_graph.xml, list all devices that are physically connected to fanout testbed (all devices should be in ansible/lab)  
-  * ansible/files/sonic_lab_links.csv
-
-     Helper file helps you to create lab_connection_graph.xml, list all physical links between DUT, Fanoutleaf and Fanout root switches, servers and vlan configurations for each link
-  * ansible/files/creategraph.py
-
-     Helper file helps you generate a lab_connection_graph.xml based on the device file and link file specified above.   
-  * **ansible/files/lab_connection_graph.xml** 
-
-     This is the lab graph file for library/conn_graph_facts.py to parse and get all lab fanout switch connections information. If you have only one fanout switch, you may go head manually modify the sample lab_connection_graph.xml file to set bot your fanout leaf and fanout root switch management IP point to the same fanout switch management IP and make sure all DUT and Fanout name and IP are matching your testbed.
-
-     Based on ansible_facts,  you may write ansible playbooks to deploy fanout switches or run test which requires to know the DUT physical connections to fanout switch
-
  
 ## **Run Tests**
 ### How to Run Test
