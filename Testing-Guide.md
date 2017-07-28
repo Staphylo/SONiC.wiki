@@ -3,15 +3,7 @@
   * **Hardware/Software You are going to need** 
     * [Repo that has all SONiC tests](https://github.com/azure/sonic-mgmt)
 
-    * There are two ways to setup the repo and run test:
-       * One Regular Linux Server(Ubuntu) that has docker engine installed and run test through build docker-sonic-mgmt. container(_**this is the recommend method and will get support**_)
-          
-         Detailed instruction please see [Run Tests] section
- 
-       * one Regular Linux Server(Ubuntu) that has Python and 'Ansible' installed (_**NOT RECOMMEND**_, unless you maintain it by yourself)
-          * We are using Python version is 2.7, you may need some Python packages 
-          * We are using Ansible version 2.0.0.2
-          * git pull/clone [sonic-mgmt repo](https://github.com/azure/sonic-mgmt) to get most current tests
+    * Run test in docker-sonic-mgmt docker container
       
     * At least one 'Fanout' layer-2 switch to connect all your SONiC Switch ports and Linux test server port, you may have more 'Fanout' Switches connects to multiple SONiC switches as DUTs. for more info, please read 'Testbed How To' section
     * One high performance Linux Server that acts as packet generating test server sending/receiving packets to/from your Sonic Switch, if you want to duplicate Sonic test, minimum memory requirement should be 92G for one testbed. We are using 192G. More Detailed information of testbed design and implementation is available in 'Testbed How To' section  
@@ -64,11 +56,10 @@
    * Run all tests from docker container 'docker-sonic-mtmt' 
    * Have a Linux(We are using Ubuntu) machine with docker installed and is reachable to your test bed.
       If you are not familiar with Docker, please download and install Docker and follow [Docker Doc](https://docs.docker.com) for detailed instruction and tutorial to help you start
-   * Build docker-sonic-mgmt docker from [sonic-buildimage repo](https://github.com/azure/sonic-buildimage)
-   * The instruction for build SONiC images [_SONiC Build_](https://github.com/Azure/sonic-buildimage/blob/master/README.md)
-       * command to build SONiC management docker  
+   * Download docker-sonic-mgmt from [here](https://sonic-jenkins.westus.cloudapp.azure.com/job/common/job/docker-sonic-mgmt/lastSuccessfulBuild/artifact/target/docker-sonic-mgmt.gz)
+       * Load sonic-mgmt-docker  
 
-           `make target/docker-sonic-mgmt.gz`
+           `docker load -i docker-sonic-mgmt.gz`
        * Then start and login to newly started docker
 
            `docker run -it your-newly-built-image bash`
