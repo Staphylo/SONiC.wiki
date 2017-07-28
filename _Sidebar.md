@@ -12,7 +12,7 @@
   * [[Architecture]]
   * [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md)
   * [[Porting Guide]]
-  * [Testing Guide](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
+  * [[Testing Guide]]
   * [[Developing Guide]]
 * [[Features and Roadmap]]
 * [Report Issues](https://github.com/Azure/SONiC/issues)
