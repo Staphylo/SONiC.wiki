@@ -17,23 +17,23 @@
 - [TODO](#todo)
 - [Open Questions](#open-questions)
 
-##Overview
+## Overview
 The purpose is to test functionality of ACL rules on the SONIC switch DUT with and without LAGs configured, closely resembling production environment.
 The test assumes all necessary configuration, including ACL and LAG configuration, BGP routes, are already pre-configured on the SONIC switch before test runs.
 
-###Scope
+### Scope
 The test is targeting a running SONIC system with fully functioning configuration.
 The purpose of the test is not to test specific SAI API, but functional testing of ACL on SONIC system, making sure that traffic flows correctly, according to BGP routes advertised by BGP peers of SONIC switch, and the LAG configuration.
 
 NOTE: ACL+LAG test will be able to run **only** in the testbed specifically created for LAG.
 
-###Related **DUT** CLI commands
+### Related **DUT** CLI commands
 Manual ACL configuration can be done using swssconfig utility in swss container.
 
     swssconfig <json-file to apply>
 
-##Test structure 
-###Setup configuration
+## Test structure 
+### Setup configuration
 ACL configuration should be created on the DUT before running the test. Configuration could be deployed using ansible sonic test playbook with the tag acltb_configure.
 
 #### Scripts for generating ACL configuration on SONIC
@@ -125,7 +125,7 @@ ACL Rules:
 
 /if needed additionally match src ip/
 
-##PTF Test
+## PTF Test
 
 ### Input files for PTF test
 
@@ -134,7 +134,7 @@ PTF test will generate traffic between ports and make sure it passes according t
 ### Traffic validation in PTF
 Depending on the test PTF test will verify the packet arrived or dropped.
 
-##Test cases
+## Test cases
 
 Each test case will be additionally validated by the loganalizer and counters reading utility.
 
