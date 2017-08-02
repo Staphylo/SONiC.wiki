@@ -64,7 +64,7 @@ pfc_wd.json
     {
         "PFC_WD_TABLE:Ethernet0": {
             "action": "drop",
-            "mitigation_time": "4000",
+            "detection_time": "500",
             "restoration_time": "5000"
         },
         "OP": "SET"
