@@ -54,7 +54,7 @@ PFC WD test consists of a number of subtests, and each of them will include the 
 Subtests will test either a configuration or watchdog functionality.
 
 #### Setup of DUT switch
-Setup of SONIC DUT will be done by Ansible script. During setup, Ansible will copy JSON file containing configuration for Everflow to the swss container on the DUT. the swssconfig utility will be used to push the configuration to the SONiC DB. Data will be consumed by orchagent.
+Setup of SONIC DUT will be done by Ansible script. During setup, Ansible will copy JSON file containing configuration for Watchdog to the swss container on the DUT. the swssconfig utility will be used to push the configuration to the SONiC DB. Data will be consumed by orchagent.
 
 JSON Sample:
 
