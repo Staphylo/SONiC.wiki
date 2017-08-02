@@ -72,6 +72,12 @@ pfc_wd.json
 ]
 ```
 
+## PFC Frames Generation
+
+PFC storm might be generated in 2 ways:
+- Directly on a fanout switch;
+- Generated on a server, encapsulated into IP packet and decapsulated by a fanout;
+
 ## Traffic test
 
 In order to verify both actions (drop/forward), Traffic will be sent through a stormed port and expected to be forwarded or dropped respectively.
@@ -80,7 +86,9 @@ In order to verify both actions (drop/forward), Traffic will be sent through a s
 
 Each test case will be additionally validated by the loganalizer utility.
 
-Some cases will add PFC WD configuration at the beginning and remove them at the end.
+Some cases will add PFC WD configuration at the beginning and remove them at the end. They are grouped into two categories: configuration tests and traffic tests.
+
+### Configuration tests
 
 ### Test case \#1 - Configure forward action
 
@@ -107,11 +115,11 @@ Verify orchagent correctly handles invalid WD action field.
 - Apply JSON file with WD action other than "drop"/"forward".
 - Verify error in logs saying "Invalid PFC WD action".
 
-### Test case \#3 - Invalid mitigation time
+### Test case \#3 - Invalid detection time
 
 #### Test objective
 
-Verify orchagent correctly handles invalid "mitigation_time" field.
+Verify orchagent correctly handles invalid "detection_time" field.
 
 - Initialize log analyzer.
 - Apply JSON file with WD mitigation_time other than unsigned int.
@@ -126,6 +134,8 @@ Verify orchagent correctly handles invalid "restoration_time" field.
 - Initialize log analyzer.
 - Apply JSON file with WD restoration_time other than unsigned int.
 - Verify error in logs saying "Invalid PFC WD action".
+
+### Traffic tests
 
 ### Test case \#5 - Trigger forward action
 
@@ -162,25 +172,7 @@ Verify that WD is triggered under PFC storm and packets are drop on the interfac
 - Verify that logs contain the message that queue was restored from queue.
 - Remove PFC WD configuration from port.
 
-### Test case \#6 - Trigger drop action
-
-#### Test objective
-
-Verify that WD is triggered under PFC storm and packets are drop on the interface.
-
-- Initialize log analyzer.
-- Apply JSON file with WD configuration with the drop action.
-- Verify that log has the message saying that WD started on specified port.
-- Start sending traffic via the specified port.
-- Verify that traffic is forwarded.
-- Initiate PFC storm on the specified port.
-- Verify that traffic is dropped.
-- Stop PFC storm.
-- Verify that logs contain the message that PFC WD was triggered on specified port/queue.
-- Verify that logs contain the message that queue was restored from queue.
-- Remove PFC WD configuration from port.
-
-### Test case \#6 - Timers 
+### Test case \#7 - Timers
 
 #### Test objective
 
@@ -193,15 +185,6 @@ Verify that WD detects storm and restores queue within specified time constraint
 - Verify that WD was triggered within "mitigation_time".
 - Verify that queue was restored after "restoration_time".
 
-### Test case \#7 - Configure on all ports 
-
-#### Test objective
-
-Verify that PFC WD can be enabled on all ports
-
-- Initialize loganalyzer.
-- Apply JSON file with WD configuration for all ports.
-- Verify that no error occurred.
-- Traffic test here?
-
 ## Open Questions
+Default config?
+PFC generation?
