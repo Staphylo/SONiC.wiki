@@ -52,10 +52,6 @@ switch enclosure (chassis). This includes fans, power supplies, status
 LEDs and network transceivers. In SONiC terminology, these are called
 “system devices”.
 
-Platform Adaptation Layer (PAL)
-----------------------------------
-
-
 Switch Abstraction Interface (SAI)
 ----------------------------------
 
