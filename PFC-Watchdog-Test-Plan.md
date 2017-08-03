@@ -2,16 +2,17 @@
     - [Scope](#scope)
     - [Related **DUT** CLI commands](#related-dut-cli-commands)
 - [Setup configuration](#setup-configuration)
-    - [Scripts for generating configuration on SONIC](scripts-for-generating-configuration-on-sonic)
+    - [Scripts for generating configuration on SONIC](#scripts-for-generating-configuration-on-sonic)
     - [Ansible scripts to setup and run test](#ansible-scripts-to-setup-and-run-test)
-        - [pfc_wd.yml](#pfc-wd.yml)
-    - [Setup of DUT switch](#Setup-of-DUT-switch)
-        - [J2 templates](#j2-templates)
+        - [pfc_wd.yml](#pwd_wdyml)
+    - [Setup of DUT switch](#setup-of-dut-switch)
+- [PFC Frames Generation](#pfc-frames-generation)
 - [PTF Test](#ptf-test)
     - [Input files for PTF test](#input-files-for-ptf-test)
     - [Traffic validation in PTF](#traffic-validation-in-ptf)
 - [Test cases](#test-cases)
-- [TODO](#todo)
+- [Configuration Tests](#configuration-tests)
+- [Functional Tests](#functional-tests)
 - [Open Questions](#open-questions)
 
 ## Overview
@@ -78,9 +79,7 @@ PFC storm might be generated in 2 ways:
 - Directly on a fanout switch;
 - Generated on a server, encapsulated into IP packet and decapsulated by a fanout;
 
-## Traffic test
-
-In order to verify both actions (drop/forward), Traffic will be sent through a stormed port and expected to be forwarded or dropped respectively.
+In order to verify both actions (drop/forward), traffic will be sent through a stormed port and expected to be forwarded or dropped respectively.
 
 ##Test cases
 
@@ -88,7 +87,7 @@ Each test case will be additionally validated by the loganalizer utility.
 
 Some cases will add PFC WD configuration at the beginning and remove them at the end. They are grouped into two categories: configuration tests and traffic tests.
 
-### Configuration tests
+### Configuration Tests
 
 ### Test case \#1 - Configure forward action
 
@@ -135,7 +134,7 @@ Verify orchagent correctly handles invalid "restoration_time" field.
 - Apply JSON file with WD restoration_time other than unsigned int.
 - Verify error in logs saying "Invalid PFC WD action".
 
-### Traffic tests
+### Functional Tests
 
 ### Test case \#5 - Trigger forward action
 
@@ -151,8 +150,8 @@ Verify that WD is triggered under PFC storm and packets are forwarded from the i
 - Verify that traffic is forwarded.
 - Stop PFC storm.
 - Verify that logs contain the message that PFC WD was triggered on specified port/queue.
-- Verify that logs contain the message that queue was restored from queue.
-- Remove PFC WD configuration from port.
+- Verify that logs contain the message that queue was restored from the storm.
+- Remove PFC WD configuration from the port.
 
 ### Test case \#6 - Trigger drop action
 
@@ -169,8 +168,8 @@ Verify that WD is triggered under PFC storm and packets are drop on the interfac
 - Verify that traffic is dropped.
 - Stop PFC storm.
 - Verify that logs contain the message that PFC WD was triggered on specified port/queue.
-- Verify that logs contain the message that queue was restored from queue.
-- Remove PFC WD configuration from port.
+- Verify that logs contain the message that queue was restored from the storm.
+- Remove PFC WD configuration from the port.
 
 ### Test case \#7 - Timers
 
@@ -184,7 +183,19 @@ Verify that WD detects storm and restores queue within specified time constraint
 - Stop PFC storm.
 - Verify that WD was triggered within "mitigation_time".
 - Verify that queue was restored after "restoration_time".
+- Remove PFC WD configuration from the port.
 
-## Open Questions
-Default config?
-PFC generation?
+### Test case \#8 - Resources
+
+#### Test objective
+
+Verify that WD is able to mitigate storm on all lossless queues of all ports
+
+- Initialize log analyzer.
+- Apply JSON file with WD configuration.
+- Simulate PFC storm on all queues and ports using DEBUG_STORM field in DB.
+- Verify that WD was triggered on all queues.
+- Stop PFC storm.
+- Remove PFC WD configuration from the port.
+
+Test must be performed for both drop and forward actions.
