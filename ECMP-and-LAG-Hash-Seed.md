@@ -6,6 +6,8 @@ In SAI, two attributes are available - `SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_SEED` 
 
 # Requirement
 
+User only needs to provide one hash seed value. This value will be used on both attributes.
+
 Once the user specifies the seed, it could be picked up and applied when the switch starts or during the run time.
 
 # Implementation
