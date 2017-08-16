@@ -18,6 +18,7 @@ If you are a developer who plans to develop new features for SONiC, you need to 
   * [[ PFC Watchdog ]]
   * [[ LogAnalyzer ]]
   * [[ SONiC to SONiC update ]]
+  * [[ ECMP and LAG Hash Seed ]]
   * [[ ACL Enhancements on SONiC ]]
 
 ## New Tests
