@@ -16,4 +16,8 @@ With the design of CONFIG_DB, SwSS will get notified once the value is updated. 
 
 In order to fit the current design, a `SwitchOrch` class is needed to deal with the switch related tasks.
 
-The schema of the configuration is under discussion and will be decided later.
+The schema of the configuration:
+```
+127.0.0.1:6379[4]> hget "DEVICE_METADATA:localhost" "hash_seed"
+1) "100"
+```
