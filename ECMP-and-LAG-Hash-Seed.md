@@ -10,7 +10,7 @@ Once the user specifies the seed, it could be picked up and applied when the swi
 
 # Implementation
 
-With the design of CONFIG_DB, the change could be notified to SwSS once the value is updated. Orchagent will be able to pick up the change and execute the corresponding SAI function calls.
+With the design of CONFIG_DB, SwSS will get the notification once the value is updated. Orchagent will be able to pick up the change and execute the corresponding SAI function calls.
 
 In order to fit the current design, a `SwitchOrch` class is needed to deal with the switch related tasks.
 
