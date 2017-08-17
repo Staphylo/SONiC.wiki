@@ -55,8 +55,15 @@ pg\_lossless\_50G_300m_profile  |  92K |     1     | ingress\_lossless | 18K |  
 pg\_lossless\_100G_300m_profile | 180K |     1     | ingress\_lossless | 18K | 162K
 ...                             | ...  |    ...    |        ...        | ... |  ...
 
-#### PG Profiles declaration
-PG Profiles declaration might need require some changes
+#### Profiles declaration (table BUFFER_PROFILE_TABLE)
+- PG Profiles for all combinations of supported speed and cable length should be declared.
+- new field `status` will be added to the profile table to indicate profile status. Values for the field "active" or "inactive". Value will be set to "active" when profile is created in SAI and used by one or more ports. Value "inactive" means profile is not used and not created in SAI.
+
+```
+; field   = value
+status    = "active/inactive"   ; Session state.
+```
+Initially all profiles should be declared with status "inactive".
 
 #### BUFFER\_PG\_TABLE update
 
