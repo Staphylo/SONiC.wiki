@@ -22,10 +22,10 @@ ACL table binding information currently lies in MINIGRAPH. There needs to be a *
 
 ## Work Items
 * [P0] Move ACL_TABLE, ACL_RULE_TABLE, and PORT_MIRROR_TABLE to config DB, rename to ACL_TABLE, ACL_RULE and MIRROR_SESSION correspondingly.
-* [P0] "src_ip", "gre_type", "dscp", and "queue" fields in MIRROR_SESSION_TABLE will become optional. Orchagent will fill them with platform-dependent default values if they are not specified in config DB.
+* [P0] "src_ip", "gre_type", "dscp", and "queue" fields in MIRROR_SESSION_TABLE will become optional. Orchagent will fill them with [platform-dependent default values](https://github.com/Azure/sonic-buildimage/blob/master/dockers/docker-orchagent/mirror.json.j2) if they are not specified in config DB.
 * [P0] "ports" field in ACL_TABLE will need to support port channels and vlans.
-* [P0] Modify existing Minigraph Parser, so that it outputs in ACL_TABLE and MIRROR_SESSION schema instead of current "minigraph_acl" and "erspan_destination" dictionaries. The data pipeline to load parser output into config DB is already ready.
-* [P0] Modify existing translate_acl tool to form an ACL Loader that will manipulate ACL_RULE table in config DB instead of generating swssconfig json files. 
+* [P0] Modify existing [Minigraph Parser](https://github.com/Azure/sonic-buildimage/blob/master/src/sonic-config-engine/minigraph.py), so that it outputs in ACL_TABLE and MIRROR_SESSION schema instead of current "minigraph_acl" and "erspan_destination" dictionaries. The data pipeline to load parser output into config DB is already ready.
+* [P0] Modify existing [translate_acl](https://github.com/Azure/sonic-buildimage/blob/master/src/sonic-config-engine/translate_acl) tool to form an ACL Loader that will manipulate ACL_RULE table in config DB instead of generating swssconfig json files. 
 * [P1] ACL Loader should support an option to compare between target rules and current rules and to only apply diff instead of to erase and reconfigure everything.
 * [P0] Orchagent needs to subscribe on ConfigDB instead of AppDB. As currently only a python version of configDB SDK is available (py-swsssdk), an effort will be needed to migrate the SDK to C similar to the AppDB SDK (swss-common).
 * [P2] Design CLI grammar for ACL configuration, and implement in sonic-utilities.
