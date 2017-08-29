@@ -20,6 +20,7 @@ If you are a developer who plans to develop new features for SONiC, you need to 
   * [[ SONiC to SONiC update ]]
   * [[ ECMP and LAG Hash Seed ]]
   * [[ ACL Enhancements on SONiC ]]
+  * [[ Enable ECN on lossless queues ]]
   * [ECMP Convergence Acceleration](https://github.com/Azure/SONiC/blob/gh-pages/doc/sonic-ecmp-acceleration.docx)
   * [TACACS](https://github.com/Azure/SONiC/blob/gh-pages/doc/AAA_with_SONiC_v2.docx)
   * [Vlan Trunk](https://github.com/Azure/SONiC/blob/gh-pages/doc/VLAN%20trunk%20in%20SONiC_v0.5.docx)
