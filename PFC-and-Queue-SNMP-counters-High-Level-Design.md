@@ -65,7 +65,7 @@ This document describes the high level design of the PFC and Queue SNMP counters
 # 1 Overview
 ## 1.1 System Chart
 Following diagram describes a top level overview of the SONiC SNMP architecture:
-![](https://github.com/andrii-savka/SONiC/blob/gh-pages/images/snmp_hdl/snmp-counters-main.png)
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/snmp_hdl/snmp-counters-main.png)
 ## 1.2 Modules description
 ### 1.2.1 SNMP agent
 Stores the information from Counter DB in the local cash and handles the SNMP requests.
@@ -142,7 +142,7 @@ No update is needed.
 
 # 4 Flows
 ## 4.1 Update the ports and queues counters
-![](https://github.com/andrii-savka/SONiC/blob/gh-pages/images/snmp_hdl/update_port_and_queue_counters.png)
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/snmp_hdl/update_port_and_queue_counters.png)
 
 # 5 Open Questions
 1. Would it better to introduce new SAI counters for cpfcIfRequests and cpfcIfIndications counters per port instead of summarizing PFC counter per priority?
