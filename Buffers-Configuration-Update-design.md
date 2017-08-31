@@ -9,14 +9,10 @@ Port speed supported: 10G, 25G, 40G, 50G, 100G
 Cable length supported: 5m, 40m, 300m  
 
 Port speed is explicitly specified in the minigraph configuration file.  
-Cable length for each port can be specified in the minigraph or determined from the device port role and the port neighbor device role. This is also stored in the minigraph under PngDec/Devices/Device:  
+Cable length for each port can be specified in the minigraph or determined from the device port role and the port neighbor device role. This is also stored in the minigraph under PngDec/Devices/Device, tag 'type':  
 
       <Device i:type="ToRRouter">
-        <Hostname>str-msn2700-04</Hostname>
-        <HwSku>ACS-MSN2700</HwSku>
-        <ManagementAddress xmlns:a="Microsoft.Search.Autopilot.NetMux">
-           <a:IPPrefix>10.3.147.47</a:IPPrefix>
-        </ManagementAddress>
+          ...
       </Device>
 
 Table below shows mapping of neighbor ports roles to cable length:  
@@ -29,17 +25,20 @@ Table below shows mapping of neighbor ports roles to cable length:
 
 Buffers Configuration profiles for all combinations of port speed + cable length should be defined. Profile for each port is selected basing on port speed and attached cable length. If no exactly matching mapping found, the closest option will be used with the greater parameters.
 
-Buffers Configuration update will be done in two stages. The first part of the update includes changing of the data model and the buffers configuration json generation. Second part implements port buffer profile update in run time. Update is triggered by the port speed change.
+Buffers Configuration update will be done in two stages. The first part of the update includes changing of the data model and the buffers configuration json generation. Second part implements port buffer profile update in run time. Update is triggered by the port speed change.  
 
-## Components to be updated (Part1)
+## Components to be updated
+Implementation of this feature consists of two parts. Part 1 includes initial buffers configuration performed only on switch start. Part 2 allows buffer configuration change on port speed change.
+
+### Part 1: Initial configuration
 
 Changes in Part1 implement port buffers configuration on switch initialization.
 
-### Data Model Update
-#### Update buffers configuration in json file
+#### Data Model Update
+##### Update buffers configuration in json file
  Files `*buffers.json` (e.g. `msn2700.32ports.buffers.json`) located at `sonic-buildimage/src/sonic-swss/swssconfig/sample/` contain buffers related switch configuration (pools, profiles, binding of profiles to ports, etc).  
 
-#### New profiles
+##### New profiles
 The number of profiles as well as their parameters are hardware specific and should be calculated for every switch model separately. The table below contains the list of profiles for Mellanox MSN2700
 
  Profile Name                   | Size | threshold |  Pool Name        | Xon | Xoff
@@ -55,17 +54,21 @@ pg\_lossless\_50G_300m_profile  |  92K |     1     | ingress\_lossless | 18K |  
 pg\_lossless\_100G_300m_profile | 180K |     1     | ingress\_lossless | 18K | 162K
 ...                             | ...  |    ...    |        ...        | ... |  ...
 
-#### Profiles declaration (table BUFFER_PROFILE_TABLE)
+##### Profiles declaration (table BUFFER_PROFILE_TABLE)
 - PG Profiles for all combinations of supported speed and cable length should be declared.
-- new field `status` will be added to the profile table to indicate profile status. Values for the field "active" or "inactive". Value will be set to "active" when profile is created in SAI and used by one or more ports. Value "inactive" means profile is not used and not created in SAI.
+- PG Profiles declared as map in the j2 template like this:
 
-```
-; field   = value
-status    = "active/inactive"   ; Session state.
-```
-Initially all profiles should be declared with status "inactive".
+	    {% set pg_profiles = {
+	        'pg_lossless_10G_5m_profile':   { 'xon': 18432, 'xoff': 16384, 'size': 34816, 'dynamic_th': 1 },
+	        'pg_lossless_25G_5m_profile':   { 'xon': 18432, 'xoff': 16384, 'size': 34816, 'dynamic_th': 1 },
+	        'pg_lossless_40G_5m_profile':   { 'xon': 18432, 'xoff': 16384, 'size': 34816, 'dynamic_th': 1 },
+	        'pg_lossless_50G_5m_profile':   { 'xon': 18432, 'xoff': 16384, 'size': 34816, 'dynamic_th': 1 },
+	        ...
+		%}
 
-#### BUFFER\_PG\_TABLE update
+- "SET" block will be generated only for those profiles which were actually used for at least one port.
+
+##### BUFFER\_PG\_TABLE update
 
 Existing PG configuration in json file:
 
@@ -145,7 +148,7 @@ Loop to generate Ethernet port-to-profile mapping tables:
 	{% endfor %}
 
 
-#### BUFFER\_POOL\_TABLE update
+##### BUFFER\_POOL\_TABLE update
 Buffers pool ingress_lossless_pool previously used for all ingress lossless profiles is now split into two parts:
 
 - static part with the same name ingress_lossless_pool and size decreased but enough to serve all lossless profiles except the PG
@@ -166,7 +169,7 @@ Example:
 
 ingress_lossless_pg_pool_size calculation is covered in chapter "BUFFER\_PG\_TABLE update"
 
-#### Other changes
+##### Other changes
 
 The declaration of the following tables could be replaced with the template in the interfaces list part. This will make config file more generic
 
@@ -191,43 +194,21 @@ Changes in part #2 implement port buffers configuration in run time.
 
 ### Data Model Update
 
-#### New table BUFFER\_PORT\_CONFIG\_TO\_PG\_PROFILE_TABLE
-Generated from minigraph's portconfig2profile dictionary:
+##### Profiles declaration (table BUFFER_PROFILE_TABLE)
+- All profiles will be declared in the initial json file.
+- new field `status` will be added to the profile table to indicate profile status. Values for the field "active" or "inactive". Value will be set to "active" when profile is created in SAI and used by one or more ports. Value "inactive" means profile is not used and not created in SAI.
 
-	"BUFFER_PORT_CONFIG_TO_PG_PROFILE_TABLE": {
-		"40000_5m" : "[BUFFER_PROFILE_TABLE:pg_lossless_40000_5m_profile]"
-		"50000_5m" : "[BUFFER_PROFILE_TABLE:pg_lossless_40000_5m_profile]"
-		"100000_5m" : "[BUFFER_PROFILE_TABLE:pg_lossless_100G_5m_profile]"
-		...
-	},
-	"OP": "SET"
+```
+; field   = value
+status    = "active/inactive"   ; Session state.
+```
+Initially all profiles should be declared with status "inactive".
 
-This table is used to pick buffers profile for port by port speed and cable length.  
-Port speed could be read from the PORT_TABLE table (or in update handlers).
 
-TBD: where to get cable length (port role) in run time?
-Possible solution:  (Until CONFIG_DB is implemented)
-On switch configuration stage generate table:
 
-	"BUFFER_PORT_CABLE_LENGTH_TABLE": {
-		"Ethernet0" : "5m"
-		"Ethernet4" : "5m"
-		"Ethernet8" : "40m"
-		...
-	},
-	"OP": "SET"
 
 ### Orchagent Update
-BufferOrch component updates port buffer profile on port parameters change. Buffer profile update is done by changing "profile" parameter in the appropriate BUFFER_PG_TABLE table.  
-Currently it is planned to update buffer configuration only on port speed change.  
-Existing BUFFER_PG_TABLE updates handler will take care of setting new parameter on the port.  
-To handle this event bufferorch uses existing Observer mechanism (PortsOrch will notify about actual speed change)
-
-Alternative #1:  
-- subscribe to the PORT_TABLE updates and on port speed change update port's buffer profile
-	- pros: it is simpler(?) (it is not, actually) and no changes in other components code
-	- cons: changes in APP DB happens before parameters actually applied (pro?).
-
-Handler of BUFFER_PORT_CONFIG_TO_PG_PROFILE_TABLE table in bufferorch handling includes only storing locally (std::map) a look-up table which helps to convert speed/cable to buffer profile name.
+BufferOrch component should be updated to create only profiles which were actually used. Field status should be updated accordingly.
 
 ## Open questions
+- Where to get cable length and port_config-2-buffer profile mapping in run-time (Part 2)?
