@@ -88,8 +88,8 @@ The following counters should be supported in the SNMP agent:
 |------------------------------------------|------------------------|----------------------------------------------|
 | 1.3.6.1.4.1.9.9.813.1.1                  | cpfcIfTable            |                                              |
 | 1.3.6.1.4.1.9.9.813.1.1.1                | cpfcIfEntry            |                                              |
-| 1.3.6.1.4.1.9.9.813.1.1.1.1.ifindex      | cpfcIfRequests         | sum of SAI_PORT_STAT_PFC_[0-7]_RX_PKTS |
-| 1.3.6.1.4.1.9.9.813.1.1.1.2.ifindex      | cpfcIfIndications      | sum of SAI_PORT_STAT_PFC_[0-7]_RX_PKTS |
+| 1.3.6.1.4.1.9.9.813.1.1.1.1.ifindex      | cpfcIfRequests         | sum of SAI_PORT_STAT_PFC_[PG]_RX_PKTS |
+| 1.3.6.1.4.1.9.9.813.1.1.1.2.ifindex      | cpfcIfIndications      | sum of SAI_PORT_STAT_PFC_[PG]_RX_PKTS |
 | 1.3.6.1.4.1.9.9.813.1.2                  | cpfcIfPriorityTable    |                                              |
 | 1.3.6.1.4.1.9.9.813.1.2.1                | cpfcIfPriorityEntry    |                                              |
 | 1.3.6.1.4.1.9.9.813.1.2.1.2.ifindex.prio | requestsPerPriority    | SAI_PORT_STAT_PFC_[prio]_RX_PKTS             |
@@ -145,4 +145,4 @@ No update is needed.
 ![](https://github.com/Azure/SONiC/blob/gh-pages/images/snmp_hdl/update_port_and_queue_counters.png)
 
 # 5 Open Questions
-1. Would it better to introduce new SAI counters for cpfcIfRequests and cpfcIfIndications counters per port instead of summarizing PFC counter per priority?
+1. Do we need to introduce new SAI counters for cpfcIfRequests and cpfcIfIndications counters per port instead of summarizing PFC counter per priority group?
