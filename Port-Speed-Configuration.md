@@ -95,4 +95,4 @@ Orchagent (portsorch) handles `PORT_TABLE` updates.
 ## Input validation
 Before applying speed on port Orchestration Agent will perform input string validation. This includes the following:
 - speed string could be converted to integer without errors
-- speed value is in the list of supported port speeds (requested via SAI using attribute SAI_PORT_ATTR_SUPPORTED_SPEED)
+- speed value is in the list of supported port speeds (requested via SAI using attribute SAI_PORT_ATTR_SUPPORTED_SPEED). If SAI returns result indicating this attribute is not supported, orchagent will attempt to apply the speed anyway.
