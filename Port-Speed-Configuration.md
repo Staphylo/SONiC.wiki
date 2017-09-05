@@ -10,7 +10,7 @@ If no speed specified, port will remain configured to the default value specifie
 Port speed specified in the minigraph will be processed by the `sonic-cfggen` which using a ports configuration template will generate port configuration json file. Json file is applied using swssconfig utility after orchagent start, similar to mirror, ipinip and other configs.  
 Command to be executed in the run-time to fetch port properties from the minigraph and create a ports configuration json file.  
 
-    sonic-cfggen -m /etc/sonic/minigraph.xml -t /usr/share/sonic/templates/ports_config.json.j2 > /etc/swss/config.d/ports_config.json
+    sonic-cfggen -m /etc/sonic/minigraph.xml -t /usr/share/sonic/templates/ports.json.j2 > /etc/swss/config.d/ports.json
 
 ### Components to be updated
 #### Minigraph changes
@@ -39,8 +39,17 @@ Speed should be specified in Mbits per second. E.g. for 100G need to specify 100
 		</DeviceInfo>
 	</DeviceInfos>
 
+#### Minigraph parser
+`src/sonic-config-engine/minigraph.py` updated to parse new minigraph section. Result stored in the exported variable `ethernet_interfaces` of type list. Elements of the list are dictionaries which contains so far only two key-value records:
+
+	'name'  : '<interface name>'
+	'speed' : '<interface speed>'
+
+More records will likely be added as minigraph has other values in this section (negotiation, interface type, index, priority, etc).  
+A new unit test in `src/sonic-config-engine/tests/test_cfggen.py` is added to validate new parser functionality. Unit tests for minigraph parser executed during the sonic image build.
+
 #### Ports configuration JSON
- Template location and name is `sonic-buildimage/dockers/docker-orchagent/ports_config.json.j2`
+ Template location and name is `sonic-buildimage/dockers/docker-orchagent/ports.json.j2`
 
 ###### Sample of the ports configuration template:
 
@@ -57,7 +66,7 @@ Speed should be specified in Mbits per second. E.g. for 100G need to specify 100
 
 
 
-###### Sample of the produced ports_config.json
+###### Sample of the produced ports.json
 
 	[
 	    {
@@ -74,6 +83,7 @@ Speed should be specified in Mbits per second. E.g. for 100G need to specify 100
 
 #### Applying generated configuration on the switch
 Json file is applied using swssconfig utility after orchagent start similar to mirror, ipinip and other configs.  
+swssconfig.sh is updated to apply generated ports.json  
 
 ###### An example of the PORT_TABLE content after applying the json:
 
