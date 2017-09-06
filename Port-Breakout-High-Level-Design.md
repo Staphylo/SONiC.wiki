@@ -125,10 +125,10 @@ Below is an example of new port_config.ini file, which specifies different port 
 ```
 # name          lanes             speed
 Ethernet0       0,1               50000
-Ethernet1       2,3               50000
+Ethernet2       2,3               50000
 Ethernet4       4,5               50000
-Ethernet5       6                 25000
-Ethernet6       7                 25000
+Ethernet6       6                 25000
+Ethernet7       7                 25000
 Ethernet8       8                 25000
 Ethernet9       9                 25000
 Ethernet10      10                25000
