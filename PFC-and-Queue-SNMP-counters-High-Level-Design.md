@@ -145,4 +145,3 @@ No update is needed.
 ![](https://github.com/Azure/SONiC/blob/gh-pages/images/snmp_hdl/update_port_and_queue_counters.png)
 
 # 5 Open Questions
-1. Do we need to introduce new SAI counters for cpfcIfRequests and cpfcIfIndications counters per port instead of summarizing PFC counter per priority group?
