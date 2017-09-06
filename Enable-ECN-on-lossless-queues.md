@@ -9,6 +9,8 @@ Enabling ECN on lossless queue is considered necessary and it should be enabled 
 For non-ECN capable packet in lossless queue, if threshold is exceeded it should be dropped.
 Design test cases to ensure ECN works on lossless queue.
 
+ECN shall always go out before PFC packets got generated on the same link.
+
 # Example change #
 
 [QoS configuration for TD2](https://github.com/Azure/sonic-swss/blob/master/swssconfig/sample/td2.32ports.qos.json#L144)
