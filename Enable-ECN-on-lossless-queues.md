@@ -16,3 +16,6 @@ ECN shall always go out before PFC packets got generated on the same link.
 [QoS configuration for TD2](https://github.com/Azure/sonic-swss/blob/master/swssconfig/sample/td2.32ports.qos.json#L144)
 
 Change queue 0-1 at the end of the line to 3-4.
+
+# Reference #
+Please reference section 4 of [Congestion Control for Large-Scale RDMA Deployments](http://conferences.sigcomm.org/sigcomm/2015/pdf/papers/p523.pdf)
