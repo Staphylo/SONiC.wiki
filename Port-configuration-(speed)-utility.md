@@ -58,4 +58,5 @@ Port speed change via `config` utility syntax:
 ## Open questions
 - Alternative utility names: sonicport, sonic_portconfig... doesn't really matter as it will be available via `config` anyway.
 - input speed validation (need to get list of supported speeds). hard code [10, 25, 50...]?
+- if no options specified - error or read and print current settings?
 
