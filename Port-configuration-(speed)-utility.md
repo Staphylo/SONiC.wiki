@@ -50,10 +50,10 @@ An example how to set speed 56G ton port Ethernet0:
 
 #### Connection with 'config' shorthand
 Utility `config` (`sonic-buildimage/src/sonic-utilities/config/main.py`) needs to be updated in order to provide unified system configuration.  
-Command to be used with the `config` to invoke `portconfig` utility is `port`.  
-Port speed change via `config` utility syntax:
+New command is added under existing group `interface`. New command name is `speed`. It will invoke the `portconfig` utility to set speed.  
+Port speed change via `config` utility syntax is:
 
-		config port Ethernet0 -s 100G
+		config interface speed Etherbet0 100G
 
 ## Open questions
 - Alternative utility names: sonicport, sonic_portconfig... doesn't really matter as it will be available via `config` anyway.
