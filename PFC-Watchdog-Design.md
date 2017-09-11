@@ -134,6 +134,15 @@ In case if port's state changes to DOWN, all queues marked as stormed, are resto
 ### 2.7.3 Queue Reconfiguration or Removal
 Queue configuration must be going through PFC WD proxy in order to make it update its internal state. If PFC is disabled on a queue that was marked as stormed, queue will be restored.
 
+## 2.8 CLI
+In order to provide user an ability to set/view PFC WD configuration/statistics, pfcwatchdog CLI tool should provide following functionality:
+* Show watchdog configuration (per port).
+* Show watchdog statistics (per port/queue).
+* Enable watchdog on a specified port(s).
+* Disable watchdog on a specified port(s).
+
+CLI tool should provide the ability to filter any option by a list of ports on which command is being applied, or apply to all ports if the list is not provided.
+
 # 3 Flows
 ## 3.1 Reading SAI Counters
 All port counters are stored in Counters DB. In order to have all required information from hardware, watchdog needs to extend it by making syncd read following values from SAI: SAI_PORT_STAT_PFC_[queue]_TX_PAUSE_DURATION, SAI_PORT_STAT_PFC_[queue]_RX_PKTS, SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES, SAI_QUEUE_STAT_PACKETS.
