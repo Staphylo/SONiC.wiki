@@ -59,11 +59,22 @@ Orchagent can have different strategies or criteria for storm detection, hence i
     ; Defines schema for queues that must be polled by syncd, and corresponding counters
     key                            = "PFC_WD_STATE":""queueId"      ; WD queue entry
     ; field                        = value
-    state                          = "enabeld"/"disabled"           ; WD state
-    port_counter_id_list           = 1*64VCHAR                      ; list of ',' separated counter IDs
-    queue_counter_id_list          = 1*64VCHAR                      ; list of ',' separated counter IDs
+    PORT_COUNTER_ID_LIST           = 1*64VCHAR                      ; list of ',' separated counter IDs
+    QUEUE_COUNTER_ID_LIST          = 1*64VCHAR                      ; list of ',' separated counter IDs
 
-## 2.3 Criteria for storm detection
+## 2.3 COUNTERS DB
+### 2.3.1 COUNTERS table
+    ; Defines schema for queue counters that are updated by PFC WD
+    key                                            = "COUNTERS":""queueId"  ; WD queue entry
+    ; field                                        = value
+    PFC_WD_QUEUE_STATS_DEADLOCK_DETECTED           = 1*4DIGIT               ; deadlock counter
+    PFC_WD_QUEUE_STATS_DEADLOCK_RESTORED           = 1*4DIGIT               ; restoration counter
+    PFC_WD_QUEUE_STATS_TX_PACKETS                  = 1*20DIGIT              ; total packets transmitted during deadlock
+    PFC_WD_QUEUE_STATS_TX_DROPPED_PACKETS          = 1*20DIGIT              ; total Tx packets dropped due to deadlock
+    PFC_WD_QUEUE_STATS_RX_PACKETS                  = 1*20DIGIT              ; total packets received during deadlock
+    PFC_WD_QUEUE_STATS_RX_DROPPED_PACKETS          = 1*20DIGIT              ; total Rx packets dropped due to deadlock
+
+## 2.4 Criteria for storm detection
 As different vendors support different counters, there must be a way to let every ASIC vendor decide how to tell if queue is stormed. For instance, a possible criteria could be one based on pause duration counter:
 ```cpp
    (SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES > 0 && SAI_QUEUE_STAT_PACKETS.current - SAI_QUEUE_STAT_PACKETS.last == 0 && SAI_PORT_STAT_PFC_[queue]_RX_PKT.current - SAI_PORT_STAT_PFC_[queue]_RX_PKT > 0)
@@ -73,7 +84,7 @@ As different vendors support different counters, there must be a way to let ever
 ```
 Those criteria are coded in .lua script for Redis DB and called periodically based on configured timers by orchagent.
 
-## 2.4 Action Handlers
+## 2.5 Action Handlers
 As different platforms might choose different actions to be performed for mitigation and restoration, PfcWdAction class is defined to provide common interface for these handlers:
 ```cpp
 class PfcWdAction
@@ -84,7 +95,7 @@ class PfcWdAction
 ```
 Currently drop and forward actions are defined and provide corresponding mark and unmark handlers.
 
-## 2.5 Sections in minigraph
+## 2.6 Sections in minigraph
 Watchdog settings are specified per port, in the device minigraph under `DeviceInfos/DeviceInfo/EthernetInterfaces/EthernetInterface`.
 All configuration goes under `DeviceInfos/DeviceInfo/EthernetInterfaces/EthernetInterface/PfcWatchdog` tag. if its absent, watchdog is considered to be disabled for that port.
 `DeviceInfos/DeviceInfo/EthernetInterfaces/EthernetInterface/PfcWatchdog/Action` defines mitigation action to be taken in case of pause storm.
@@ -114,13 +125,13 @@ All configuration goes under `DeviceInfos/DeviceInfo/EthernetInterfaces/Ethernet
 		</DeviceInfo>
 	</DeviceInfos>
 
-## 2.6 Events for Resetting PFC WD
+## 2.7 Events for Resetting PFC WD
 There is a set of external events that can fully or partially invalidate current state of watchdog.
-### 2.6.1 Counters Reset
+### 2.7.1 Counters Reset
 In case of resetting counters PFC WD is in undefined state and should skip one polling interval. SONiC does not use API to reset counters on ASIC, so this event is ignored.
-### 2.6.2 Port Going Down
+### 2.7.2 Port Going Down
 In case if port's state changes to DOWN, all queues marked as stormed, are restored.
-### 2.6.3 Queue Reconfiguration or Removal
+### 2.7.3 Queue Reconfiguration or Removal
 Queue configuration must be going through PFC WD proxy in order to make it update its internal state. If PFC is disabled on a queue that was marked as stormed, queue will be restored.
 
 # 3 Flows
