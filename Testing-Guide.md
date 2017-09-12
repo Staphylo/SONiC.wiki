@@ -35,11 +35,11 @@ Please find testlab setup instructions [here](https://github.com/Azure/sonic-mgm
 
      based on your testbed topology, here is summary of what test can be run in which deployed testbed type
 
-             t0: [acl, bgp_facts, bgp_speaker, decap, dhcp_relay, fast_reboot, fdb, lldp, lag_2]
+             t0: [bgp_facts, bgp_speaker, decap, dhcp_relay, fast_reboot, fdb, lldp, lag_2]
  
-             common: [ link_flap, mem_check, ntp, snmp, sensors_check, syslog, reboot ]   
+             common: [link_flap, mem_check, ntp, snmp, sensors_check, syslog, reboot ]   
 
-             t1: [ acl, bgp_fact, decap, everflow_testbed, fib, link_flap, lldp ]
+             t1: [acl, bgp_fact, decap, everflow_testbed, fib, link_flap, lldp ]
 
              t1_lag: [ acl, bgp_fact, everflow_testbed, decap, fib, lldp, lag_2 ]   
 
