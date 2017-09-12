@@ -65,4 +65,5 @@ Here are some test design docs
   * [[ FDB Scale Test Plan ]]
   * [[ BGP GR helper mode test plan ]]
   * [[ BGP MP test plan ]]
+  * [[ IPv4 Decapsulation test ]]
   * [Other Tests](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
