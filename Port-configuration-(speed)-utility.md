@@ -54,7 +54,7 @@ Utility `config` (`sonic-buildimage/src/sonic-utilities/config/main.py`) needs t
 New command is added under existing group `interface`. New command name is `speed`. It will invoke the `portconfig` utility to set speed.  
 Port speed change via `config` utility syntax is:
 
-		config interface speed Etherbet0 100
+		config interface speed Ethernet0 100
 
 ## Open questions
 - input speed validation (need to get list of supported speeds). hard code [10, 25, 50...]? If split?
