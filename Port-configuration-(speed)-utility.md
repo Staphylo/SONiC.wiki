@@ -8,20 +8,21 @@ Currently only speed set is covered in this design
 
 ### General utility design
 - Like many other SONiC CLI utilities implemented in Python.
+- Return code: 0 if succeeded, not 0 otherwise.  
 - Set parameters as a value of an appropriate command line option.  
-E.g. '-s' for speed ('-m' for MTU, '-a' for auto negotiation, etc)
+E.g. '-s' for speed ('-m' for MTU, '-a' for auto negotiation, etc)  
+It is mandatory to specify [at least one] option. If no options specified, help is printed and return code is not 0.  
 
 #### Usage syntax
 
-		portconfig <portname> [options]
-		Optional arguments:  
-		  -s <speed> - set port speed. Speed should be specified in megabits or gigabits with units (G)
+		portconfig <portname> <options>
+		Options:  
+		  -s <speed> - set port speed. Speed should be specified in gigabits
 		  -h         - display this help and exit
 
 #### Usage examples
 
-		portconfig Ethernet0 -s 10000
-		portconfig Ethernet4 -s 40G
+		portconfig Ethernet4 -s 40  # Set speed 40G for port Ethernet4
 
 ### Implementation details
 Utility parses and validates input arguments. If no error field `speed` in table `PORT_TABLE:<portname>` is updated with the provided value.
@@ -53,10 +54,9 @@ Utility `config` (`sonic-buildimage/src/sonic-utilities/config/main.py`) needs t
 New command is added under existing group `interface`. New command name is `speed`. It will invoke the `portconfig` utility to set speed.  
 Port speed change via `config` utility syntax is:
 
-		config interface speed Etherbet0 100G
+		config interface speed Etherbet0 100
 
 ## Open questions
-- Alternative utility names: sonicport, sonic_portconfig... doesn't really matter as it will be available via `config` anyway.
 - input speed validation (need to get list of supported speeds). hard code [10, 25, 50...]? If split?
-- if no options specified - error or read and print current settings?
+- lossless buffers profile update
 
