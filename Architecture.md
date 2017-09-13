@@ -264,122 +264,26 @@ applications could be used.
 
 Figure 4 – Learn bgp route
 
-<!---
-Network Abstraction Services (NAS) Switch Control
-=================================================
+Platform Management Service
+============================================
+Platform management service manages the peripheral devices such as Fan, PDU, LED and Transceivers. 
+Common switch platform leverages I2C bus and usually has one or more I2C masters to manage 
+these peripheral devices. These devices are usually connected to I2C master via a series of
+[I2C muxes](https://i2c.wiki.kernel.org/index.php/I2C_bus_multiplexing). 
 
-The Network Adaptation Service (NAS) manages the high level network
-processor (NPU) abstraction and adaptation. The NAS abstracts
-and aggregates the core functionality required for networking access at
-Layer 1 (physical layer), Layer 2 (VLAN, link aggregation), Layer 3
-(routing), ACL, QoS and network monitoring. The NAS enables adaptation
-of the low level switch abstraction provided by the Switch Abstraction
-Interface to:
+Linux kernel has very mature [I2C subsystem](https://www.kernel.org/doc/html/v4.12/driver-api/i2c.html) and well-defined API. It supports almost all commonly used I2C devices (master, muxes, sensors).
+SONiC then leverages the Linux kernel to expose interfaces to manage these devices. In this
+approach, SONiC first installs kernel drivers for these I2C devices, use [instantiate](https://github.com/torvalds/linux/blob/master/Documentation/i2c/instantiating-devices) those devices
+to build the I2C tree topology, and expose the [sysfs](https://www.kernel.org/doc/Documentation/filesystems/sysfs.txt) interface such as [hwmon](https://www.kernel.org/doc/Documentation/hwmon/sysfs-interface) to manage those devices.
 
--   Standard Linux networking APIs and Linux Interfaces
+SONiC provide a few services and utilities to manage these devices
+- *decode-syseeprom*: show system eeprom information
+- *sensors*: monitor temperature and fan speed
+- *fancontrol*: adjust fan speed based on the sensor temperature
+- *ledd*: change LED lights based on the link or system status
+- *sfputil*: manage transceivers such as show transceiver eeprom, detect presence, reset, change lpmode
 
-
--   SONiC specific Object Library API functionality.
-
-In addition, the NAS is responsible for providing packet I/O services,
-using the Linux kernel IP stack.
-
-![NAS Design](images/sonic-nas-design.png)
-
-Networking Features
--------------------
-
-The SONiC NAS Host-adapter allows you to model and configure various
-networking features in the network processing unit (NPU) using two
-methods: Linux commands and SONiC Object Library APIs. See the
-[NAS Application Programming guide](https://github.com/Azure/sonic-nas-manifest/) 
-for a description of the SONiC Object Library framework.
-
-The Network Adaptation Service (NAS) handles networking functionality.
-The NAS daemon accepts commands from the object library and listens
-to netlink events for Layer 2 and Layer 3 configurations, and programs
-the NPU.
-
-Supported NAS Features 
-------------------------------
-
-
-  --------------------------------------------------------------------------------------
-  **Networking Feature**     **Configure with Linux Commands/**   **Configure with SONiC Library API**
-                                                                  
-                             **Linux Native APIs**                
-  -------------------------- ------------------------------------ --------------------------------------
-  **Interfaces**
-
-  Physical                   Yes                                  Yes
-
-  Link Aggregation           Yes (Bond)                           Yes
-
-  VLAN                       Yes                                  Yes
-
-  Fanout (4x10G)             No                                   Yes (script)
-
-  **Layer 2 Bridging**
-
-  LLDP                       Yes                                  Yes
-
-  MAC Address Table          No                                   Yes
-
-  STP                        Yes                                  Yes
-
-  VLAN                       Yes                                  Yes
-
-  **Layer 3 Routing**
-
-  ECMP                       Yes                                  Yes
-
-  IPv4                       Yes                                  Yes
-
-  IPv6                       Yes                                  Yes
-
-  Unicast Routing            Yes                                  Yes
-
-  **QoS**                    No                                   Yes
-
-  **ACL**                    No                                   Yes
-
-  **Monitoring**
-
-  Port Mirroring             No                                   Yes
-
-  sFlow                      No                                   Yes
-
-  Port and VLAN statistics   No                                   Yes
-  ------------------------------------------------------------------------------------------------------
-
-Layer 3 Features 
------------------
-
-The SONiC NAS Host-Adaptor supports unicast routing over Linux
-interfaces using routes in the Linux kernel routing table. Applications
-can also use the SONiC Object Library API to configure routes.
-
-The SONiC NAS Host-Adaptor routing subsystem manages the forwarding
-information base (FIB). The routing subsystem programs routes with
-resolved next hops using ARP/Neighbor table entries received from the
-Linux kernel.
-
-Both IPv4 and IPv6 are supported. Adding routes can be done via the
-Linux “ip” command or through the Object Library. See the [NAS Application Programming guide](https://github.com/Azure/sonic-nas-manifest/) for more details.
-
-Object Model
-------------
-
-[Object model
-definitions](https://github.com/Azure/sonic-object-model-schema) are
-used to generate C header files included by client and server
-applications. The SONiC C/C++ representation of objects and their
-attributes is designed to ensure compatibility between multiple versions
-of the object model.
-
-SONiC provides both C/C++ and Python programming interfaces for the
-Object Library.
---->
+The platform supplier is expected develop the their platform modules to build the I2C tree, expose the sysfs interface and develop plugins to hook their devices to SONiC platform management service. Detailed information can be found at the [Platform Porting Guide](Porting-Guide).
 
 Appendix
 ========
