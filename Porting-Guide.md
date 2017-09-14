@@ -301,5 +301,9 @@ SONiC distinguishes devices by a hierarchy of two levels, _Platform_ and _Hardwa
   - Format: Format: Python module that must implement the class `SfpUtil` which must inherit from `sonic_sfp.sfputilbase.SfpUtilBase` which communicates with your SFP device driver
   - Example:
     - https://github.com/Azure/sonic-buildimage/blob/master/device/dell/x86_64-dell_s6000_s1220-r0/plugins/sfputil.py
-  - Testing: Call the `sfputil` application and confirm the functionality is as expected.
-    - NOTE: The `sfputil` application is currently a work-in-progress. Some QSFP functionality is not yet implemented.
+  - Testing: Call the `sfputil` application and confirm the following functionality is as expected:
+    - `sfputil show eeprom` : Verify all transceivers' EEPROM data is displayed properly
+    - `sfputil show presence` : Verify all transceivers' presence status is displayed properly
+    - `sfputil show lpmode` : Verify all transceivers' low-power mode status is displayed properly
+    - `sfputil reset ...` : Attempt to reset every transceiver, verify all transceivers reset properly
+    - `sfputil lpmode ...` : Enable low-power mode on all transceivers, verify all transceivers have low-power mode enabled. Disable low-power mode on all transceivers, verify all transceivers have low-power mode disabled.
