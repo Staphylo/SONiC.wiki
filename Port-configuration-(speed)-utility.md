@@ -25,7 +25,7 @@ It is mandatory to specify [at least one] option. If no options specified, help 
 		portconfig Ethernet4 -s 40  # Set speed 40G for port Ethernet4
 
 ### Implementation details
-Utility parses and validates input arguments. If no error field `speed` in table `PORT_TABLE:<portname>` is updated with the provided value.
+Utility parses and validates input arguments. If no error field `speed` in table `PORT_TABLE:<portname>` is updated with the provided value. In the future utility will rely on the validation implemented in the trigger activated by write to database. The database speed is written to is CONF_DB.  
 
 #### Arguments parsing
 `argparse` module can be used to parse utility input arguments. It is easy to utilize and provides ~automatic~ program help message.  
@@ -47,7 +47,7 @@ An example how to set speed 56G ton port Ethernet0:
 		import swsssdk
 		db = swsssdk.SonicV2Connector(host="127.0.0.1")
 		db.connect(db.APPL_DB)
-		db.set(db.APPL_DB, "PORT_TABLE:Ethernet0", "speed", "56000")
+		db.set(db.CONF_DB, "PORT_TABLE:Ethernet0", "speed", "56000")
 
 #### Connection with 'config' shorthand
 Utility `config` (`sonic-buildimage/src/sonic-utilities/config/main.py`) needs to be updated in order to provide unified system configuration.  
@@ -55,8 +55,4 @@ New command is added under existing group `interface`. New command name is `spee
 Port speed change via `config` utility syntax is:
 
 		config interface speed Ethernet0 100
-
-## Open questions
-- input speed validation (need to get list of supported speeds). hard code [10, 25, 50...]? If split?
-- lossless buffers profile update
 
