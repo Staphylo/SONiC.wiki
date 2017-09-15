@@ -22,25 +22,27 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | SONiC to SONiC upgrade             |
 |              |              |             | Multiple Images support            |
 |              |              |             | One Image                          |
-| SONiC.201708 | 9/15/2017    | SAI 1.0     | VLAN                               |
+| SONiC.201709 | 9/15/2017    | 0.9.4       | VLAN                               |
 |              |              |             | ACL permit/deny                    |
 |              |              |             | IPv6                               |
 |              |              |             | Tunnel Decap                       |
 |              |              |             | Mirroring                          |
 |              |              |             | Post Speed Setting                 |
-|              |              |             | Fast Reload                        |
+|              |              |             | BGP Graceful restart helper        |
+|              |              |             | BGP MP                             |
+|SONiC.201709  | 12/15/2017   | 1.0         | Fast Reload                        |
+|              |              |             | PFC WD                             |
 |              |              |             | SONiC Support SAI 1.0              |
-|              |              |             | ConfigDB                           |
 |              |              |             | TACACS+                            |
 |              |              |             | MAC Aging                          |
 |              |              |             | LACP Fallback                      |
 |              |              |             | MTU Setting                        |
-|              |              |             | Below are Best Effort Items        |
 |              |              |             | Vlan Trunk                         |
 |              |              |             | IPv6 ACL                           |
 |              |              |             | BGP/Neighbor-down fib-accelerate   |
-| SONiC.201712 | 12/15/17     |   1.2(Candidate)| Control plane packet rate limiting |
 |              |              |             | Port breakout                      |
-|              |              |             | BGP Graceful restart helper        |
-|              |              |             | BGP MP                             |
-|              |              |             | PFC WD                             |
+|              |              |             | Dynamic ACL Upgrade                |
+|              |              |             | SWSS Unit Test Framework (best effort)|
+|              |              |             | CobfigDB framework                 |
+| SONiC.201893 | 03/15/18     | 1.2         | Critical Resource Monitoring       |
+|              |              |             | TBD                                |
