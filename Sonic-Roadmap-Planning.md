@@ -30,7 +30,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | Post Speed Setting                 |
 |              |              |             | BGP Graceful restart helper        |
 |              |              |             | BGP MP                             |
-|SONiC.201709  | 12/15/2017   | 1.0         | Fast Reload                        |
+|SONiC.201712  | 12/15/2017   | 1.0         | Fast Reload                        |
 |              |              |             | PFC WD                             |
 |              |              |             | SONiC Support SAI 1.0              |
 |              |              |             | TACACS+                            |
@@ -44,5 +44,5 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | Dynamic ACL Upgrade                |
 |              |              |             | SWSS Unit Test Framework (best effort)|
 |              |              |             | CobfigDB framework                 |
-| SONiC.201893 | 03/15/18     | 1.2         | Critical Resource Monitoring       |
+| SONiC.201803 | 03/15/18     | 1.2         | Critical Resource Monitoring       |
 |              |              |             | TBD                                |
