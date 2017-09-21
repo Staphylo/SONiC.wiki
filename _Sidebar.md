@@ -4,7 +4,7 @@
   * [[Quick Start]]
   * [[Supported Devices and Platforms]]
   * [[SONiC P4 Software Switch]]
-  * [[Configuration and Minigraph]]
+  * [[Configuration]]
   * [[Command Reference]]
   * [[Troubleshooting Guide]]
 * For Developers
