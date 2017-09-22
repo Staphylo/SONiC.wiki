@@ -8,6 +8,9 @@ In current version of SONiC, ConfigDB is implemented as database 4 of local redi
 
 We keep a way to load configuration from minigraph and write into ConfigDB for backward compatibility. To do that, run `config load_minigraph`.
 
-# Incremental Configuration
+## Incremental Configuration
+
+The design of ConfigDB supports incremental configuration - application could subscribe to changes in ConfigDB and response correspondingly. However, this feature is not implemented by all applications yet. By Sep 2017 now, the only application that supports incremental configuration is BGP (docker-fpm-quagga). For other applications, a manual restart is required after configuration changes in ConfigDB.
 
 # Json Schema and DB Schema
+A sample config_db.json file is available at [here](https://github.com/Azure/SONiC/blob/gh-pages/doc/config_db.json).
