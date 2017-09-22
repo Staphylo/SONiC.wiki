@@ -649,26 +649,39 @@ Commands:
   admin@sonic:~$ show runningconfiguration snmp
   ```
 
-- `config bgp shutdown`
+- `sudo config bgp shutdown (<ip-address> | <hostname>)`
   - Shuts down a BGP session with a neighbor by that neighbor's IP address or hostname
   - Examples:
   ```
-  admin@sonic:~$ config bgp shutdown neighbor 192.168.1.124
+  admin@sonic:~$ sudo config bgp shutdown neighbor 192.168.1.124
   ```
   ```
-  admin@sonic:~$ config bgp shutdown neighbor SONIC02SPINE
+  admin@sonic:~$ sudo config bgp shutdown neighbor SONIC02SPINE
   ```
 
-- `config bgp startup`
+- `sudo config bgp shutdown all`
+  - Shuts down all BGP sessions
+  - Examples:
+  ```
+  admin@sonic:~$ sudo config bgp shutdown all
+  ```
+
+- `sudo config bgp startup (<ip-address> | <hostname>)`
   - Starts up a BGP session with a neighbor by that neighbor's IP address or hostname
   - Examples:
   ```
-  admin@sonic:~$ config bgp startup neighbor 192.168.1.124
+  admin@sonic:~$ sudo config bgp startup neighbor 192.168.1.124
   ```
   ```
-  admin@sonic:~$ config bgp startup neighbor SONIC02SPINE
+  admin@sonic:~$ sudo config bgp startup neighbor SONIC02SPINE
   ```
 
+- `sudo config bgp startup all`
+  - Starts up all BGP sessions
+  - Examples:
+  ```
+  admin@sonic:~$ sudo config bgp startup all
+  ```
 
 ### Troubleshooting
 
