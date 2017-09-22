@@ -67,12 +67,17 @@ Orchagent can have different strategies or criteria for storm detection, hence i
     ; Defines schema for queue counters that are updated by PFC WD
     key                                            = "COUNTERS":""queueId"  ; WD queue entry
     ; field                                        = value
-    PFC_WD_QUEUE_STATS_DEADLOCK_DETECTED           = 1*4DIGIT               ; deadlock counter
-    PFC_WD_QUEUE_STATS_DEADLOCK_RESTORED           = 1*4DIGIT               ; restoration counter
-    PFC_WD_QUEUE_STATS_TX_PACKETS                  = 1*20DIGIT              ; total packets transmitted during deadlock
-    PFC_WD_QUEUE_STATS_TX_DROPPED_PACKETS          = 1*20DIGIT              ; total Tx packets dropped due to deadlock
-    PFC_WD_QUEUE_STATS_RX_PACKETS                  = 1*20DIGIT              ; total packets received during deadlock
-    PFC_WD_QUEUE_STATS_RX_DROPPED_PACKETS          = 1*20DIGIT              ; total Rx packets dropped due to deadlock
+    PFC_WD_QUEUE_STATS_STORM_DETECTED              = 1*4DIGIT               ; deadlock counter
+    PFC_WD_QUEUE_STATS_STORM_RESTORED              = 1*4DIGIT               ; restoration counter
+    PFC_WD_QUEUE_STATS_TX_PACKETS                  = 1*20DIGIT              ; total packets transmitted during storm
+    PFC_WD_QUEUE_STATS_TX_DROPPED_PACKETS          = 1*20DIGIT              ; total Tx packets dropped due to storm
+    PFC_WD_QUEUE_STATS_RX_PACKETS                  = 1*20DIGIT              ; total packets received during storm
+    PFC_WD_QUEUE_STATS_RX_DROPPED_PACKETS_LAST     = 1*20DIGIT              ; total Rx packets dropped due to storm
+    PFC_WD_QUEUE_STATS_TX_PACKETS_LAST             = 1*20DIGIT              ; packets transmitted during last storm
+    PFC_WD_QUEUE_STATS_TX_DROPPED_PACKETS_LAST     = 1*20DIGIT              ; Tx packets dropped due to last storm
+    PFC_WD_QUEUE_STATS_RX_PACKETS_LAST             = 1*20DIGIT              ; packets received during last storm
+    PFC_WD_QUEUE_STATS_RX_DROPPED_PACKETS_LAST     = 1*20DIGIT              ; Rx packets dropped due to last storm
+
 
 ## 2.4 Criteria for storm detection
 As different vendors support different counters, there must be a way to let every ASIC vendor decide how to tell if queue is stormed. For instance, a possible criteria could be one based on pause duration counter:
