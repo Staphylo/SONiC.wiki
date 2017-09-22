@@ -21,16 +21,15 @@ Options:
 
 Commands:
   arp                   Show IP ARP table
-  bgp                   Show BGP (Border Gateway Protocol)...
   environment           Show environmentals (voltages, fans, temps)
   interfaces            Show details of the network interfaces
-  ip                    Show IP commands
+  ip                    Show IP (IPv4) commands
+  ipv6                  Show IPv6 commands
   lldp                  LLDP (Link Layer Discovery Protocol)...
   logging               Show system log
   ntp                   Show NTP information
   platform              Show platform-specific hardware info
   processes             Display process information
-  route                 Show ip routing table
   runningconfiguration  Show current running configuration...
   startupconfiguration  Show startup configuration information
   techsupport           Gather information for troubleshooting
@@ -391,11 +390,11 @@ Commands:
    Ethernet24   33,543,533,441   36.59 MB/s      0.71%         0     1,613         0   43,066,076,370   49.92 MB/s      0.97%         0         0         0
   ```
 
-- `show route`
+- `show ip route`
   - Displays the IP routing table
   - Example:
   ```
-  admin@sonic:~$ show route
+  admin@sonic:~$ show ip route
   Codes: K - kernel route, C - connected, S - static, R - RIP,
          O - OSPF, I - IS-IS, B - BGP, P - PIM, A - Babel,
          > - selected route, * - FIB route
@@ -426,11 +425,11 @@ Commands:
 
 #### BGP
 
-- `show bgp summary`
-  - Displays a summary of BGP sessions
+- `show ip bgp summary`
+  - Displays a summary of the status of all IPv4 Border Gateway Protocol (BGP) sessions
   - Example:
   ```
-  admin@sonic:~$ show bgp summary
+  admin@sonic:~$ show ip bgp summary
   BGP router identifier 1.2.3.4, local AS number 65061
   RIB entries 6124, using 670 KiB of memory
   Peers 16, using 143 KiB of memory
@@ -456,11 +455,11 @@ Commands:
   Total number of neighbors 16
   ```
 
-- `show bgp neighbor`
-  - Displays details of BGP neighbors
+- `show ip bgp neighbor`
+  - Displays details of IPv4 Border Gateway Protocol (BGP) neighbors
   - Example:
   ```
-  admin@sonic:~$ show bgp neighbor
+  admin@sonic:~$ show ip bgp neighbor
   BGP neighbor is 192.168.1.161, remote AS 65501, local AS 65061, external link
    Description: ARISTA01T0
     BGP version 4, remote router ID 1.2.3.4
@@ -509,6 +508,24 @@ Commands:
   - Example:
   ```
   admin@sonic:~$ show bgp neighbor 192.168.1.161
+  ```
+
+- `show ipv6 bgp summary`
+  - Displays a summary of the status of all IPv6 Border Gateway Protocol (BGP) sessions
+  - Example:
+  ```
+  admin@sonic:~$ show ipv6 bgp summary
+  BGP router identifier 10.1.0.32, local AS number 65100
+  RIB entries 12809, using 1401 KiB of memory
+  Peers 8, using 36 KiB of memory
+
+  Neighbor        V         AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+  fc00::72        4 64600   12588   12591        0    0    0 06:51:17     6402
+  fc00::76        4 64600   12587    6190        0    0    0 06:51:28     6402
+  fc00::7a        4 64600   12587    9391        0    0    0 06:51:23     6402
+  fc00::7e        4 64600   12589   12592        0    0    0 06:51:25     6402
+
+  Total number of neighbors 4
   ```
 
 ### Application Layer
