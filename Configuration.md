@@ -13,7 +13,8 @@ We keep a way to load configuration from minigraph and write into ConfigDB for b
 The design of ConfigDB supports incremental configuration - application could subscribe to changes in ConfigDB and response correspondingly. However, this feature is not implemented by all applications yet. By Sep 2017 now, the only application that supports incremental configuration is BGP (docker-fpm-quagga). For other applications, a manual restart is required after configuration changes in ConfigDB.
 
 # Json Schema and DB Schema
-A sample config_db.json file is available at [here](https://github.com/Azure/SONiC/blob/gh-pages/doc/config_db.json).
+Sample config_db.json files are availables at [here](https://github.com/Azure/SONiC/blob/gh-pages/doc/config_db.json)
+ and [here](https://github.com/Azure/SONiC/blob/gh-pages/doc/config_db_t0.json).
 
 ### Device Metadata
 The **DEVICE_METADATA** table contains only one object named _localhost_. In this table the device metadata such as hostname, hwsku, deployment envionment id and deployment type are specified. BGP local AS number is also specified in this table as current only single BGP instance is supported in SONiC.
@@ -48,95 +49,86 @@ In this table the physical port configurations are defined. Each object will hav
     }
 ```
 
+### Port Channel
+Port channels are defined in **PORTCHANNEL** table with port channel name as object key and member list as attribute.
+```
+    "PORTCHANNEL": {
+        "PortChannel02": {
+            "members": [
+                "Ethernet116"
+            ]
+        }, 
+        "PortChannel01": {
+            "members": [
+                "Ethernet112"
+            ]
+        }, 
+    },
+```
+
+### VLAN 
+This table is where VLANs are defined. Vlan name is used as object key, and member list as well as an integer id are defined as attributes.
+```
+    "VLAN": {
+        "Vlan1000": {
+            "members": [
+                "Ethernet0", 
+                "Ethernet4", 
+                "Ethernet8", 
+                "Ethernet12"
+            ], 
+            "vlanid": "1000"
+        }
+    }, 
+```
+
+### Data Plane L3 Interfaces
+IP configuration for data plane are defined in **INTERFACE**, **PORTCHANNEL_INTERFACE**, and **VLAN_INTERFACE** table. The objects in all three tables have the interface (could be physical port, port channel, or vlan) that IP address is attached to as first-level key, and IP prefix as second-level key. IP interface objects don't have any attributes.
+
 ```
     "INTERFACE": {
         "Ethernet0|10.0.0.0/31": {},
         "Ethernet4|10.0.0.2/31": {},
         "Ethernet8|10.0.0.4/31": {},
         ...
-    }
-    "PORTCHANNEL_INTERFACE": {},
-    "VLAN_INTERFACE": {},
+    },
+    "PORTCHANNEL_INTERFACE": {
+        "PortChannel01|10.0.0.56/31": {}, 
+        "PortChannel01|FC00::71/126": {}, 
+        "PortChannel02|10.0.0.58/31": {}, 
+        "PortChannel02|FC00::75/126": {}
+        ...
+    }, 
+    "VLAN_INTERFACE": {
+        "Vlan1000|192.168.0.1/27": {}
+    }, 
 ```
 
+### Loopback Interface
+Loopback interface configuration lies in **LOOPBACK_INTERFACE** table and has similar schema with data plane interfaces. The loopback device name and loopback IP prefix act as multi-level key for loopback interface objects.
 ```
-    "MGMT_INTERFACE": {
-        "eth0|10.3.147.195/23": {
-            "forced_mgmt_routes": [
-                "10.3.145.98/31", 
-                "10.3.145.0/24", 
-                "100.127.20.16/28", 
-                "10.3.149.170/31", 
-                "40.122.216.24", 
-                "13.91.48.226", 
-                "10.20.6.16", 
-                "10.20.8.128/25", 
-                "10.64.5.5"
-            ], 
-            "gwaddr": "10.3.146.1"
-        }
-    }
     "LOOPBACK_INTERFACE": {
         "Loopback0|10.1.0.32/32": {}, 
         "Loopback0|FC00:1::32/128": {}
     }, 
-    "ACL_TABLE": {},
-    "MIRROR_SESSION": {
-        "everflow0": {
-            "src_ip": "10.1.0.32",
-            "dst_ip": "2.2.2.2"
+```
+
+### Management Interface 
+Management interfaces are defined in **MGMT_INTERFACE** table. Object key is composed of management interface name and IP prefix. Attribute **_gwaddr_** specify the gateway address of the prefix. **_forced_mgmt_routes_** attribute can be used to specify addresses / prefixes traffic to which are forced to go through management network instead of data network.
+```
+    "MGMT_INTERFACE": {
+        "eth0|10.3.100.3/23": {
+            "forced_mgmt_routes": [
+                "10.0.10.0/29", 
+                "10.0.20.5" 
+            ], 
+            "gwaddr": "10.3.100.1"
         }
-    },
-
-    "PORTCHANNEL": {},
-    "MGMT_INTERFACE": {},
-    "DHCP_SERVER": {},
-    "SYSLOG_SERVER": {},
-    "NTP_SERVER": {
-        "2.debian.pool.ntp.org": {},
-        "1.debian.pool.ntp.org": {},
-        "3.debian.pool.ntp.org": {},
-        "0.debian.pool.ntp.org": {}
-    },
+    }, 
 ```
 
-```
-    "DEVICE_NEIGHBOR": {
-        "ARISTA04T1": {
-            "mgmt_addr": "10.64.246.163", 
-            "hwsku": "Arista", 
-            "lo_addr": null, 
-            "local_port": "Ethernet124", 
-            "type": "LeafRouter", 
-            "port": "Ethernet1"
-        }, 
-        "ARISTA03T1": {
-            "mgmt_addr": "10.64.246.162", 
-            "hwsku": "Arista", 
-            "lo_addr": null, 
-            "local_port": "Ethernet120", 
-            "type": "LeafRouter", 
-            "port": "Ethernet1"
-        }, 
-        "ARISTA02T1": {
-            "mgmt_addr": "10.64.246.161", 
-            "hwsku": "Arista", 
-            "lo_addr": null, 
-            "local_port": "Ethernet116", 
-            "type": "LeafRouter", 
-            "port": "Ethernet1"
-        }, 
-        "ARISTA01T1": {
-            "mgmt_addr": "10.64.246.160", 
-            "hwsku": "Arista", 
-            "lo_addr": null, 
-            "local_port": "Ethernet112", 
-            "type": "LeafRouter", 
-            "port": "Ethernet1"
-        }
-    }
-```
-
+### BGP Sessions
+BGP session configuration is defined in **BGP_NEIGHBOR** table. BGP neighbor address is used as key of bgp neighbor objects. Object attributes include remote AS number, neighbor router name, and local peering address. Dynamic neighbor is also supported by defining peer group name and IP ranges in **BGP_PEER_RANGE** table.
 ```
     "BGP_NEIGHBOR": {
         "10.0.0.61": {
@@ -149,4 +141,92 @@ In this table the physical port configurations are defined. Each object will hav
             "asn": 64009,
             "name": "ARISTA09T0"
         },
+        ...
+    },
+    "BGP_PEER_RANGE": {
+        "PeerGroup": {
+            "name": "PeerGroup", 
+            "ip_range": [
+                "192.168.0.0/27"
+            ]
+        } 
+    }, 
+```
+
+### L2 Neighbors
+The L2 neighbor and connection information can be configured in **DEVICE_NEIGHBOR** table. Those information are used mainly for LLDP. While mandatory fields include neighbor name acting as object key and remote port / local port information in attributes, optional information about neighbor device such as device type, hwsku, management address and loopback address can also be defined.
+ 
+```
+    "DEVICE_NEIGHBOR": {
+        "ARISTA04T1": {
+            "mgmt_addr": "10.20.0.163", 
+            "hwsku": "Arista", 
+            "lo_addr": null, 
+            "local_port": "Ethernet124", 
+            "type": "LeafRouter", 
+            "port": "Ethernet1"
+        }, 
+        "ARISTA03T1": {
+            "mgmt_addr": "10.20.0.162", 
+            "hwsku": "Arista", 
+            "lo_addr": null, 
+            "local_port": "Ethernet120", 
+            "type": "LeafRouter", 
+            "port": "Ethernet1"
+        }, 
+        "ARISTA02T1": {
+            "mgmt_addr": "10.20.0.161", 
+            "hwsku": "Arista", 
+            "lo_addr": null, 
+            "local_port": "Ethernet116", 
+            "type": "LeafRouter", 
+            "port": "Ethernet1"
+        }, 
+        "ARISTA01T1": {
+            "mgmt_addr": "10.20.0.160", 
+            "hwsku": "Arista", 
+            "lo_addr": null, 
+            "local_port": "Ethernet112", 
+            "type": "LeafRouter", 
+            "port": "Ethernet1"
+        }
+    }, 
+```
+
+
+### NTP, SYSLOG, and DHCP servers 
+These information are configured in individual tables. Domain name or IP address of the server is used as object key. Currently there is no attributes in those objects.
+```
+    "NTP_SERVER": {
+        "2.debian.pool.ntp.org": {},
+        "1.debian.pool.ntp.org": {},
+        "3.debian.pool.ntp.org": {},
+        "0.debian.pool.ntp.org": {}
+    },
+    "DHCP_SERVER": {},
+    "SYSLOG_SERVER": {}，
+```
+
+### ACL and Mirroring
+ACL and mirroring related configuration are defined in **MIRROR_SESSION**, **ACL_TABLE** and **ACL_RULE** tables. Those tables are in progress of migrating from APPDB. Please refer to their schema in APPDB [here](https://github.com/Azure/sonic-swss/blob/4c56d23b9ff4940bdf576cf7c9e5aa77adcbbdcc/doc/swss-schema.md) and migration plan [here](https://github.com/Azure/SONiC/wiki/ACL-Configuration-Requirement-Description).
+
+```
+    "MIRROR_SESSION": {
+        "everflow0": {
+            "src_ip": "10.1.0.32",
+            "dst_ip": "2.2.2.2"
+        }
+    },
+    "ACL_TABLE": {
+         "data_acl": {
+            "policy_desc" : "data_acl",
+            "type": "l3",
+            "port": [
+                "Ethernet0", 
+                "Ethernet4", 
+                "Ethernet8", 
+                "Ethernet12"
+            ], 
+        }
+    },
 ```
