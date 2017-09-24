@@ -4,7 +4,7 @@ SONiC is managing configuration in a single source of truth - a redisDB instance
 
 # Config Load and Save
 
-In current version of SONiC, ConfigDB is implemented as database 4 of local redis. When system boots, configurations will be loaded from `/etc/sonic/config_db.json` file into redis. Please note that ConfigDB content won't be written back into `/etc/sonic/config_db.json` file automatically. In order to do that, a `config save` command need to be manually executed from CLI. Similarly, `config load` will trigger a force load of json file into DB. 
+In current version of SONiC, ConfigDB is implemented as database 4 of local redis. When system boots, configurations will be loaded from `/etc/sonic/config_db.json` file into redis. Please note that ConfigDB content won't be written back into `/etc/sonic/config_db.json` file automatically. In order to do that, a `config save` command need to be manually executed from CLI. Similarly, `config load` will trigger a force load of json file into DB. Generally, content in `/etc/sonic/config_db.json` can be considered as starting config, and content in redisDB running config.
 
 We keep a way to load configuration from minigraph and write into ConfigDB for backward compatibility. To do that, run `config load_minigraph`.
 
@@ -12,8 +12,45 @@ We keep a way to load configuration from minigraph and write into ConfigDB for b
 
 The design of ConfigDB supports incremental configuration - application could subscribe to changes in ConfigDB and response correspondingly. However, this feature is not implemented by all applications yet. By Sep 2017 now, the only application that supports incremental configuration is BGP (docker-fpm-quagga). For other applications, a manual restart is required after configuration changes in ConfigDB.
 
-# Json Schema and DB Schema
-Sample config_db.json files are availables at [here](https://github.com/Azure/SONiC/blob/gh-pages/doc/config_db.json)
+# Redis and Json Schema
+ConfigDB uses a table-object schema that is similar with [AppDB](https://github.com/Azure/sonic-swss/blob/4c56d23b9ff4940bdf576cf7c9e5aa77adcbbdcc/doc/swss-schema.md), and `config_db.json` is a straight-forward serialization of DB. As an example, the following fragments could be BGP-related configuration in redis and json, correspondingly:
+
+```
+    127.0.0.1:6379[4]> keys BGP_NEIGHBOR:*
+     1) "BGP_NEIGHBOR:10.0.0.31"
+     2) "BGP_NEIGHBOR:10.0.0.39"
+     3) "BGP_NEIGHBOR:10.0.0.11"
+     4) "BGP_NEIGHBOR:10.0.0.7"
+     ...
+
+    127.0.0.1:6379[4]> hgetall BGP_NEIGHBOR:10.0.0.3
+    1) "admin_status"
+    2) "up"
+    3) "peer_addr"
+    4) "10.0.0.2"
+    5) "asn"
+    6) "65200"
+    7) "name"
+    8) "ARISTA07T2"
+```
+
+```
+    "BGP_NEIGHBOR": {
+        "10.0.0.61": {
+            "local_addr": "10.0.0.60",
+            "asn": 64015,
+            "name": "ARISTA15T0"
+        },
+        "10.0.0.49": {
+            "local_addr": "10.0.0.48",
+            "asn": 64009,
+            "name": "ARISTA09T0"
+        },
+       ...
+    }
+```
+
+Full sample config_db.json files are availables at [here](https://github.com/Azure/SONiC/blob/gh-pages/doc/config_db.json)
  and [here](https://github.com/Azure/SONiC/blob/gh-pages/doc/config_db_t0.json).
 
 ### Device Metadata
@@ -230,3 +267,11 @@ ACL and mirroring related configuration are defined in **MIRROR_SESSION**, **ACL
         }
     },
 ```
+
+# For Developers
+## Generating Application Config by Jinja2 Template
+To be added.
+
+## Incremental Configuration by Subscribing to ConfigDB
+Detail instruction to be added. A sample could be found in this [PR](https://github.com/Azure/sonic-buildimage/pull/861) that implemented dynamic configuration for BGP.
+
