@@ -45,10 +45,10 @@ All files that contain configuration or diagnostic information that are specific
 
 ### Device-Specific File Directory Structure
 
-SONiC distinguishes devices by a hierarchy of two levels, _Platform_ and _Hardware SKU_. Some devices share the majority of the same hardware and only differ in, for example, the number/type of front panel ports (due to breakout configurations, etc.). In other words, multiple _hardware SKUs_ can be built on top of the same _platform_. While the front panel port configurations of these devices may differ, they still share common platform hardware like fans, sensors and system EEPROMs. The SONiC directory structure for device-specific files reflects this hierarchy and is designed to reduce the need for duplicate files as follows:
+SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardware SKU*. Some devices share the majority of the same hardware and only differ in, for example, the number/type of front panel ports (due to breakout configurations, etc.). In other words, multiple *hardware SKUs* can be configured on top of the same *platform*. While the front panel port configurations of these devices may differ, they still share common platform hardware like fans, sensors and system EEPROMs. The SONiC directory structure for device-specific files reflects this hierarchy and is designed to reduce the need for duplicate files as follows:
 
 - The `device/` directory contains one subdirectory per switch vendor, named `<VENDOR_NAME>/` (e.g., `dell`, `mellanox`).
-  - Each `<VENDOR_NAME>/` directory contains one subdirectory per unique ONIE platform string, named `<ONIE_PLATFORM_STRING>/` (e.g., `x86_64-dell_s6000_s1220-r0`, `x86_64-mlnx_msn2700-r0`) and contains configuration files shared by _all_ hardware SKUs built upon that platform.
+  - Each `<VENDOR_NAME>/` directory contains one subdirectory per unique ONIE platform string, named `<ONIE_PLATFORM_STRING>/` (e.g., `x86_64-dell_s6000_s1220-r0`, `x86_64-mlnx_msn2700-r0`) and contains configuration files shared by *all* hardware SKUs built upon that platform.
     - Each `<ONIE_PLATFORM_STRING>/` directory contains one subdirectory per unique hardware SKU, named `<HARDWARE_SKU>/` (e.g., `Force10-S6000`, `ACS-MSN2700`) and contains configuration files specific to that individual hardware SKU.
 
  ```
@@ -214,45 +214,46 @@ SONiC distinguishes devices by a hierarchy of two levels, _Platform_ and _Hardwa
 
 - **port_config.ini**
   - Text file providing a SKU-specific mapping between SONiC port names, ASIC lanes and vendor port aliases.
-  - Format: One line per port; Two or three columns, each separated by whitespace, as described below:
-    - Column 1: SONiC port name (required - Naming convention is at your discretion; just note that minigraph files must reference ports by these names)
-    - Column 2: Comma-delimited list of the ASIC lanes connected to port (required)
-    - Column 3: Vendor's alias for port (optional - this is helpful if converting an active switch from OEM software to SONiC. If the device was previously responding to SNMP queries using vendor port names, adding this alias will allow the device to continue responding to the SNMP queries)
+  - Format: One line per port; variable number of columns, each separated by whitespace. Column order is also variable and must be specified by the mandatory first line comment, as described below:
+    - name: SONiC port name (required - Naming convention is at your discretion)
+    - lanes: Comma-delimited list of the ASIC lanes connected to port (required)
+    - alias: Vendor's alias for port (optional - this is helpful if converting an active switch from OEM software to SONiC. If the device was previously responding to SNMP queries using vendor port names, adding this alias will allow the device to continue responding to the SNMP queries). If alias column is omitted, SONiC will use port name as alias. Note that if aliases are provided, these aliases should be used to reference ports in the minigraph, **not** port names.
+    - port: Physical index of port (optional - needed if ports do not begin with index zero or increment by one)
   - Example:
     ```
-    # name          lanes             alias
-    Ethernet0       29,30,31,32       fortyGigE0/0
-    Ethernet4       25,26,27,28       fortyGigE0/4
-    Ethernet8       37,38,39,40       fortyGigE0/8
-    Ethernet12      33,34,35,36       fortyGigE0/12
-    Ethernet16      41,42,43,44       fortyGigE0/16
-    Ethernet20      45,46,47,48       fortyGigE0/20
-    Ethernet24      5,6,7,8           fortyGigE0/24
-    Ethernet28      1,2,3,4           fortyGigE0/28
-    Ethernet32      9,10,11,12        fortyGigE0/32
-    Ethernet36      13,14,15,16       fortyGigE0/36
-    Ethernet40      21,22,23,24       fortyGigE0/40
-    Ethernet44      17,18,19,20       fortyGigE0/44
-    Ethernet48      49,50,51,52       fortyGigE0/48
-    Ethernet52      53,54,55,56       fortyGigE0/52
-    Ethernet56      61,62,63,64       fortyGigE0/56
-    Ethernet60      57,58,59,60       fortyGigE0/60
-    Ethernet64      65,66,67,68       fortyGigE0/64
-    Ethernet68      69,70,71,72       fortyGigE0/68
-    Ethernet72      77,78,79,80       fortyGigE0/72
-    Ethernet76      73,74,75,76       fortyGigE0/76
-    Ethernet80      105,106,107,108   fortyGigE0/80
-    Ethernet84      109,110,111,112   fortyGigE0/84
-    Ethernet88      117,118,119,120   fortyGigE0/88
-    Ethernet92      113,114,115,116   fortyGigE0/92
-    Ethernet96      121,122,123,124   fortyGigE0/96
-    Ethernet100     125,126,127,128   fortyGigE0/100
-    Ethernet104     85,86,87,88       fortyGigE0/104
-    Ethernet108     81,82,83,84       fortyGigE0/108
-    Ethernet112     89,90,91,92       fortyGigE0/112
-    Ethernet116     93,94,95,96       fortyGigE0/116
-    Ethernet120     97,98,99,100      fortyGigE0/120
-    Ethernet124     101,102,103,104   fortyGigE0/124
+    # name          lanes             alias         port
+    Ethernet0       9,10,11,12        Ethernet5/1   5
+    Ethernet4       13,14,15,16       Ethernet6/1   6
+    Ethernet8       17,18,19,20       Ethernet7/1   7
+    Ethernet12      21,22,23,24       Ethernet8/1   8
+    Ethernet16      29,30,31,32       Ethernet9/1   9
+    Ethernet20      25,26,27,28       Ethernet10/1  10
+    Ethernet24      33,34,35,36       Ethernet11/1  11
+    Ethernet28      37,38,39,40       Ethernet12/1  12
+    Ethernet32      45,46,47,48       Ethernet13/1  13
+    Ethernet36      41,42,43,44       Ethernet14/1  14
+    Ethernet40      49,50,51,52       Ethernet15/1  15
+    Ethernet44      53,54,55,56       Ethernet16/1  16
+    Ethernet48      69,70,71,72       Ethernet17/1  17
+    Ethernet52      65,66,67,68       Ethernet18/1  18
+    Ethernet56      73,74,75,76       Ethernet19/1  19
+    Ethernet60      77,78,79,80       Ethernet20/1  20
+    Ethernet64      93,94,95,96       Ethernet21/1  21
+    Ethernet68      89,90,91,92       Ethernet22/1  22
+    Ethernet72      97,98,99,100      Ethernet23/1  23
+    Ethernet76      101,102,103,104   Ethernet24/1  24
+    Ethernet80      109,110,111,112   Ethernet25/1  25
+    Ethernet84      105,106,107,108   Ethernet26/1  26
+    Ethernet88      121,122,123,124   Ethernet27/1  27
+    Ethernet92      125,126,127,128   Ethernet28/1  28
+    Ethernet96      61,62,63,64       Ethernet29    29
+    Ethernet100     57,58,59,60       Ethernet30    30
+    Ethernet104     81,82,83,84       Ethernet31    31
+    Ethernet108     85,86,87,88       Ethernet32    32
+    Ethernet112     117,118,119,120   Ethernet33    33
+    Ethernet116     113,114,115,116   Ethernet34    34
+    Ethernet120     1,2,3,4           Ethernet35    35
+    Ethernet124     5,6,7,8           Ethernet36    36
     ```
   - Testing: TODO
 
