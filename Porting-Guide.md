@@ -218,10 +218,10 @@ SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardwa
     - name: SONiC port name (required - Naming convention is at your discretion)
     - lanes: Comma-delimited list of the ASIC lanes connected to port (required)
     - alias: Vendor's alias for port (optional - this is helpful if converting an active switch from OEM software to SONiC. If the device was previously responding to SNMP queries using vendor port names, adding this alias will allow the device to continue responding to the SNMP queries). If alias column is omitted, SONiC will use port name as alias. Note that if aliases are provided, these aliases should be used to reference ports in the minigraph, **not** port names.
-    - port: Physical index of port (optional - needed if ports do not begin with index zero or increment by one)
+    - index: Physical index of port (optional - needed if ports do not begin with index zero or increment by one)
   - Example:
     ```
-    # name          lanes             alias         port
+    # name          lanes             alias         index
     Ethernet0       9,10,11,12        Ethernet5/1   5
     Ethernet4       13,14,15,16       Ethernet6/1   6
     Ethernet8       17,18,19,20       Ethernet7/1   7
