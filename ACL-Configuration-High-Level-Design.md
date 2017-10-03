@@ -1,4 +1,3 @@
-# Draft. Under development
 # ACL Configuration in SONiC
 # High Level Design Document
 ### Revision 0.1
