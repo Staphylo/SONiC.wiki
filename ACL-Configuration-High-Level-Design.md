@@ -15,7 +15,7 @@ This document provides general information about the ACL configuration implement
 This document describes the high-level design of the ACL configuration.
 ## 1.1 System Chart
 Following diagram describes a top level overview of the SONiC ACL configuration components:
-![](https://github.com/oleksandrivantsiv/SONiC/blob/gh-pages/images/acl_conf_hld/system_chart.png)
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/acl_conf_hld/system_chart.png)
 # 2 Subsystem Requirements Overview
 https://github.com/Azure/SONiC/wiki/ACL-Configuration-Requirement-Description
 # 2.1 Requirements implementation schedule
@@ -115,8 +115,8 @@ Commands:
 ```
 # 4 Flows
 ## 4.1 Create ACL table/Mirror session from minigraph
-![](https://github.com/oleksandrivantsiv/SONiC/blob/gh-pages/images/acl_conf_hld/minigrapth_parser.png)
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/acl_conf_hld/minigrapth_parser.png)
 ## 4.2 Install ACL rules
-![](https://github.com/oleksandrivantsiv/SONiC/blob/gh-pages/images/acl_conf_hld/acl_loader_install.png)
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/acl_conf_hld/acl_loader_install.png)
 ## 4.3 Update ACL rules
-![](https://github.com/oleksandrivantsiv/SONiC/blob/gh-pages/images/acl_conf_hld/acl_loader_update.png)
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/acl_conf_hld/acl_loader_update.png)
