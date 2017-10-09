@@ -13,6 +13,8 @@ ECN shall always go out before PFC packets got generated on the same link.
 
 ECN threshold will be calculated and push down to SAI. It is not SAI's responsibility to auto-calculate ECN threshold.
 
+SAI client should be able to change ECN on the flight without restarting service.
+
 # Example change #
 
 [QoS configuration for TD2](https://github.com/Azure/sonic-swss/blob/master/swssconfig/sample/td2.32ports.qos.json#L144)
