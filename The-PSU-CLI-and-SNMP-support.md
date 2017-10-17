@@ -57,7 +57,7 @@ This document describes the high level design of the PSU CLI and SNMP support fe
 ## 1.1 PSU Chart
 Following diagram describes a top level overview of the SONiC PSU architecture:
 
-![](https://github.com/andrii-savka/SONiC/blob/gh-pages/images/snmp_hdl/PSU_chart.png)
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/psu_hld/PSU_chart.png)
 ## 1.2 Modules description
 ### 1.2.1 SNMP agent
 The agent handles the SNMP requests and takes the PSU status from PSU API. 
@@ -109,10 +109,10 @@ The following components should be implemented:
 # 4 Flows
 ## 4.1 Get the PSU status by CLI
 
-![](https://github.com/andrii-savka/SONiC/blob/gh-pages/images/snmp_hdl/PSU_cli_flow.png)
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/psu_hld/PSU_cli_flow.png)
 ## 4.2 Get the PSU status by SNMP
 
-![](https://github.com/andrii-savka/SONiC/blob/gh-pages/images/snmp_hdl/PSU_snmp_flow.png)
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/psu_hld/PSU_snmp_flow.png)
 # 5 Open Questions
 1. How to get the number of available PSU because it's vendor specific info? 
 I would like to suggest to add appropriate get function to PSU API. 
