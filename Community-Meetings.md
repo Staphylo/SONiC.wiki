@@ -5,3 +5,6 @@
 
 ### SONiC ConfigureDB Design Discussion (09/26/2017)
 - [Slides (PDF)](https://github.com/Azure/SONiC/blob/gh-pages/doc/Sonic_ConfigDB_0926_community_talk.pdf)
+
+### Fast Reboot Discussion (10/10/2017)
+- [Slides (PDF)](https://github.com/Azure/SONiC/blob/gh-pages/doc/fastreboot.pdf)
