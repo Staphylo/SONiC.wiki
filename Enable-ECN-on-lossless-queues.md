@@ -29,7 +29,6 @@ Change queue 0-1 at the end of the line to 3-4.
 1. Enable dynamic ECN configuration change when the switch is already up and running.
 2. Move QoS configuration to conf_DB. So dynamic configuration changes will be persisted.
 3. Move away from APP_DB gradually.
-4. Apply similar concept to MMU buffer management.
 
 ## Requirements ##
 1. Dynamic ECN configuration
@@ -67,16 +66,6 @@ Change queue 0-1 at the end of the line to 3-4.
    3.3. Orchagent will apply the latest change to SAI.
 
    3.4. [information only, out of scope of this design] Broadcom platform will continue using the existing configuration management until the relevant j2 files is produced. Then move to the common infrastructure by this design.
-
-4. Apply similar design to MMU.
-
-   4.1. Same design could be applied to MMU buffer management. Particularly, the link speed change handling.
-
-   4.2. Intelligence of auto configuration change in reaction to port attribute change should remain with an independent entity, it could be administrator, or a process subscribe to state_DB.
-
-   4.3. When relevant changes happens in state_DB, e.g. link speed change, a new buffer configuration will be calculated by the subscribing process, and push to conf_DB. Preferrably use the cli command or a common service of the cli command. Avoid duplicate logic in this process and the cli command.
-
-   4.4. Requirement for state_DB is outside scope of this document.
 
 # Reference #
 Please reference section 4 of [Congestion Control for Large-Scale RDMA Deployments](http://conferences.sigcomm.org/sigcomm/2015/pdf/papers/p523.pdf)
