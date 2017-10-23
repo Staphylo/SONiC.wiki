@@ -114,9 +114,7 @@ The following components should be implemented:
 
 ![](https://github.com/Azure/SONiC/blob/gh-pages/images/psu_hld/PSU_snmp_flow.png)
 # 5 Open Questions
-1. How to get the number of available PSU because it's vendor specific info? 
-I would like to suggest to add appropriate get function to PSU API. 
-2. Where should the vendor API plugin be placed ? 
+1. Where should the vendor API plugin be placed ? 
 I would like to suggest following place: "sonic-buildimage/device/[vendor]/[platform]/plugins/"
-3. Should we add the PSU cli to "show" command as it's done for eeprom? 
+2. Should we add the PSU cli to "show" command as it's done for eeprom? 
 For example, "show platform psustatus" command displays the status of each PSU. 
