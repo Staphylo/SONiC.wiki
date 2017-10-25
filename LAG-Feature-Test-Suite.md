@@ -1,5 +1,3 @@
-## [DRAFT, UNDER DEVELOPMENT]
-
 
 - [Overview](#overview)
 - [Test structure](#test-structure)
