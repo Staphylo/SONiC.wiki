@@ -118,3 +118,4 @@ The following components should be implemented:
 I would like to suggest following place: "sonic-buildimage/device/[vendor]/[platform]/plugins/"
 2. Should we add the PSU cli to "show" command as it's done for eeprom? 
 For example, "show platform psustatus" command displays the status of each PSU. 
+3. Can we extend the "sensor" test to cover the psuutil and rename the test to be more general, for example "platform" test ?
