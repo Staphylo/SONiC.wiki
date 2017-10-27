@@ -28,7 +28,7 @@ It is mandatory to specify [at least one] option. If no options specified, help 
 Utility parses and validates input arguments. If no error field `speed` in table `PORT_TABLE:<portname>` is updated with the provided value. In the future utility will rely on the validation implemented in the trigger activated by write to database. The database speed is written to is CONF_DB.  
 
 #### Arguments parsing
-`argparse` module can be used to parse utility input arguments. It is easy to utilize and provides ~automatic~ program help message.  
+`argparse` module can be used to parse utility input arguments. It is easy to utilize and provides auto generated program help(usage) message.  
 Initialization example: 
 
 		import argparse
