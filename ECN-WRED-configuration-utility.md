@@ -32,7 +32,7 @@ Configure ECN WRED parameters.
 
 #### Usage and output examples
 
-		root@arc-switch1028:/home/admin# portconfig -l
+		root@arc-switch1028:/home/admin# ecnconfig -l
 		Profile: AZURE_LOSSY
 		--------------------
 		green_max_threshold: 184320
@@ -52,7 +52,7 @@ Configure ECN WRED parameters.
 		yellow_min_threshold: 512000
 
 		root@arc-switch1028:/home/admin#
-		root@arc-switch1028:/home/admin# portconfig -p AZURE_LOSSLESS -gmax 184416
+		root@arc-switch1028:/home/admin# ecnconfig -p AZURE_LOSSLESS -gmax 184416
 		root@arc-switch1028:/home/admin#
 		
 ### Implementation details
@@ -65,7 +65,7 @@ Initialization example:
 
 		import argparse
 		...
-		parser = argparse.ArgumentParser(description='Set SONiC port parameters',
+		parser = argparse.ArgumentParser(description='Set ECN WRED parameters',
                                      version='1.0.0',
                                      formatter_class=argparse.RawTextHelpFormatter)
 		parser.add_argument('-l', '--list', type='store_true', help='List available profiles and values')
