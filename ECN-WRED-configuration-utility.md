@@ -98,3 +98,4 @@ Config command syntax to set ecn wred value:
 ## Open questions
 - create wred profiles?
 - assign to ports/queues?
+- configure red and yellow thresholds?
