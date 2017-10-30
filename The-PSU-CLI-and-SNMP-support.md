@@ -86,7 +86,7 @@ The CLI should has following behavior:
 | No Input parameters | Provide the status of all PSUs which are available in the platform  | 
 | PSU ID | Provide the status for specific PSU  | 
 
-The CLI has a following output for :
+The CLI has a following output:
 
 | Module | Status |                
 |--------|--------|
@@ -115,8 +115,8 @@ The support for the new PSU OID should be added.
 ### 3.1.2 SONiC-utilities
 The following components should be implemented:
 - The PSU plugin-style API for SONiC that takes a zero-based PSU ID and returns a boolean value indicating the status of the PSU.
-- The Python command-line utility that provides the PSU(s) status. 
-- Each vendor needs to implement the PSU module for API which should provide the status whether specified PSU has correct functioning.
+- The Python command-line utility that provides the PSU(s) status. Also PSU status should be available in general "show platform psustatus" command.   
+- Each vendor needs to provide the PSU module which should consists the implementation of PSU API. The module should be placed under "sonic-buildimage/device/[vendor]/[platform]/plugins/psuutil.py" directory and will be loaded by CLI. 
 
 # 4 Flows
 ## 4.1 Get the PSU status by CLI
@@ -126,8 +126,3 @@ The following components should be implemented:
 
 ![](https://github.com/Azure/SONiC/blob/gh-pages/images/psu_hld/PSU_snmp_flow.png)
 # 5 Open Questions
-1. Where should the vendor API plugin be placed ? 
-I would like to suggest following place: "sonic-buildimage/device/[vendor]/[platform]/plugins/"
-2. Should we add the PSU cli to "show" command as it's done for eeprom? 
-For example, "show platform psustatus" command displays the status of each PSU. 
-3. Can we extend the "sensor" test to cover the psuutil and rename the test to be more general, for example "platform" test ?
