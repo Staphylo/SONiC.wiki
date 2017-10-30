@@ -36,9 +36,10 @@
 * [Table 2: Abbreviations](#definitionsabbreviation)
 
 ###### Revision
-| Rev |     Date    |       Author       | Change Description                |
-|:---:|:-----------:|:------------------:|-----------------------------------|
-| 0.1 |             | Andrii Savka       | Initial version                   |
+| Rev |     Date    |       Author       | Change Description                   |
+|:---:|:-----------:|:------------------:|--------------------------------------|
+| 0.1 |             | Andrii Savka       | Initial version                      |
+| 0.2 |             | Andrii Savka       | Added presence status to API and CLI |
 
 # About this Manual
 This document provides general information about the PSU CLI and SNMP support feature. 
@@ -66,13 +67,26 @@ The command-line utilities for SONiC
 
 # 2 Requirements
 ## 2.1 Platform PSU API 
-Microsoft will develop a simple plugin-style API in the vein of sfputil.py and led_control.py. Initial functionality will consist of a function that takes a zero-based integer parameter which specifies the ID of the PSU and returns a boolean value indicating the status of the PSU:
-- true if the PSU is functioning correctly 
-- false if not. 
+Microsoft will develop a simple plugin-style API in the vein of sfputil.py and led_control.py. 
+Each vendor needs to implement the PSU module for API which should consist the implementation of each function. 
+The API has following functions:
+
+| API | Return value | Description |               
+|-----|--------------|-------------|
+| get_num_psus() | integer | the number of PSUs which are available in the platform |
+| get_psu_status(psu_index) | True if PSU has correct functioning, False if not. | Function takes a zero-based PSU index and provides the status |
+| get_psu_presence(psu_index) | True if PSU is plugged, False if not. | Function takes a zero-based PSU index and provides the presence info |
+
+
+
+status whether specified PSU has correct functioning.
+
+Initial functionality will consist of a  integer parameter which specifies the ID of the PSU and returns a boolean value indicating the status of the PSU:
+
 
 In this function, any platform-specific appropriate voltage/amperage/temperature calculations should be carried out to determine whether the PSU is operating properly or not. 
 
-Each vendor needs to implement the PSU module for API which should provide the status whether specified PSU has correct functioning.
+
 ## 2.2 Command-line utility for querying PSU status 
 Mellanox will implement a simple Python command-line utility which implements the plugin and can output the status of each PSU/all PSUs. The CLI will use PSU API to get PSU status. 
 The CLI should has following behavior:
