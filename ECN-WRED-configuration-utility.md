@@ -30,6 +30,8 @@ Configure ECN WRED parameters.
 		  -gmax      - specify max threshold for packets marked 'green'
 		  -gmin      - specify min threshold for packets marked 'green'
 
+If needed, parameters for configuring red and yellow thresholds can be added (-rmax/-rmin, -ymax/-ymin).
+
 #### Usage and output examples
 
 		root@arc-switch1028:/home/admin# ecnconfig -l
@@ -57,7 +59,7 @@ Configure ECN WRED parameters.
 		
 ### Implementation details
 Utility operates in two modes: list and set. In "list" mode utility shows WRED profiles available in the CONFIG_DB and the threshold values in these tables. In "set" mode the value(s) for specified threshold and profile is set to CONFIG_DB database.
-At start utility parses and validates input arguments. Invalid parameter or combination of parameters is reported to user and return code is non-zero.  
+At start utility parses and validates input arguments. Invalid parameter or combination of parameters is reported to user and return code is non-zero. For example, `-l` for list and `-gmax` to set green max threshold specified together will cause error.  
 
 #### Arguments parsing
 `argparse` module can be used to parse utility input arguments. It is easy to utilize and provides auto generated program help(usage) message.  
