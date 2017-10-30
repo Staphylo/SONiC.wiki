@@ -37,7 +37,7 @@ Almost all users could build SONiC image by following guide on [Building Guide](
 1. Start the SONiC build slave following instruction in step 7 of prepare build environment step, if you haven't done so.
 2. If you haven't succeeded in "Build opennsl", please do so first.
 3. cd /var/src
-4. clone/unzip SAI package here.
+4. clone/unzip SAI package here. Checkout the branch matches the opennsl if you cloned the SAI repo.
 5. cd into SAI repo root, say /var/log/sai/
 6. When building from source code packages directly downloaded from Broadcom, you need to setup environment variable OPENNSL_BASE, if you had to use 'sudo' to build opennsl in step 5, issue `sudo bash` and do everything afterwards as root.
 
