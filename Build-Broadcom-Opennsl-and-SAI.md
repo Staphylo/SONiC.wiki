@@ -16,7 +16,7 @@ Almost all users could build SONiC image by following guide on [Building Guide](
 
 8. Inside the socket build slave, issue following command:
 
-`docker run -t -i -v /home/<user name>/src:/var/src <image name, e.g. admiring_pare> bash`
+`sudo apt-get -y install linux-kbuild-3.16 linux-compiler-gcc-4.8-x86`
 
 9. cd to /sonic/target/debs, install following 2 debian packages into the build slave:
 
