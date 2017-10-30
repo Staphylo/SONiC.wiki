@@ -49,7 +49,7 @@ Almost all users could build SONiC image by following guide on [Building Guide](
 # Use newly created packages to build a new SONiC image
 1. Clone [SONiC Build Image Repo](https://github.com/Azure/sonic-buildimage)
 2. Follow [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md), issue `make init`, `make config PLATFORM=broadcom`.
-3. copy the newly built opennsl and SAI debian packages to <build image repo root>/target/debs/
-4. Edit <build image repo root>/platform/broadcom/sdk.mk, change BRCM_OPENNSL_KERNEL to match the name of the new opennsl package.
-5. Edit <build image repo root>/platform/broadcom/sai.mk, change BRCM_SAI and BRCM_SAI_DEV respectively to match the new SAI packages names.
+3. copy the newly built opennsl and SAI debian packages to `<build image repo root>/target/debs/`
+4. Edit `<build image repo root>/platform/broadcom/sdk.mk`, change BRCM_OPENNSL_KERNEL to match the name of the new opennsl package.
+5. Edit `<build image repo root>/platform/broadcom/sai.mk`, change BRCM_SAI and BRCM_SAI_DEV respectively to match the new SAI packages names.
 6. Follow normal build procedure to build SONiC image.
