@@ -8,7 +8,7 @@ Almost all users could build SONiC image by following guide on [Building Guide](
 4. While the build is running, issue "docker ps" and note down the name of docker image "sonic-slave-<user name>:<sha>". The name is usually a two word combo, like "admiring_pare".
 5. After build is done, the container will disappear from "docker ps", but will still be visible from "docker ps -a".
 6. check out Makefile to revert the change we made in step 2. We don't need to leave any other docker images behind.
-7. Restart the docker image and map your local source code repos in the docker image, suppose your source code repos are all under /home/<user name>/src/, following one of the following 2 commands to map this folder to /var/src in container:
+7. Restart the docker image and map your local source code repos in the docker image, suppose your source code repos are all under `/home/<user name>/src/`, following one of the following 2 commands to map this folder to /var/src in container:
 
   `docker run -t -i -v /home/<user name>/src:/var/src <image name, e.g. admiring_pare> bash`
 
