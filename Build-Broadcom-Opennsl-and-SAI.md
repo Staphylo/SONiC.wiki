@@ -5,7 +5,7 @@ Almost all users could build SONiC image by following guide on [Building Guide](
 1. Clone [SONiC Build Image Repo](https://github.com/Azure/sonic-buildimage)
 2. Edit buildimage repo root/Makefile, change DOCKER_RUN variable, remove option "--rm=true".
 3. Then follow [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md) to finish one full build of SONiC image. This build takes long time, but some built packages are needed for next steps, so be patient.
-4. While the build is running, issue "docker ps" and note down the name of docker image "sonic-slave-<user name>:<sha>". The name is usually a two word combo, like "admiring_pare".
+4. While the build is running, issue "docker ps" and note down the name of docker image "`sonic-slave-<user name>:<sha>`". The name is usually a two word combo, like "admiring_pare".
 5. After build is done, the container will disappear from "docker ps", but will still be visible from "docker ps -a".
 6. check out Makefile to revert the change we made in step 2. We don't need to leave any other docker images behind.
 7. Restart the docker image and map your local source code repos in the docker image, suppose your source code repos are all under `/home/<user name>/src/`, following one of the following 2 commands to map this folder to /var/src in container:
