@@ -74,27 +74,25 @@ The API has following functions:
 | API | Return value | Description |               
 |-----|--------------|-------------|
 | get_num_psus() | integer | the number of PSUs which are available in the platform |
-| get_psu_status(psu_index) | True if PSU has correct functioning, False if not. | Function takes a zero-based PSU index and provides the status |
+| get_psu_status(psu_index) | True if PSU has correct functioning, False if not. | Function takes a zero-based PSU index and provides the status. Any platform-specific appropriate voltage/amperage/temperature calculations should be carried out to determine whether the PSU is operating properly or not.  |
 | get_psu_presence(psu_index) | True if PSU is plugged, False if not. | Function takes a zero-based PSU index and provides the presence info |
 
-
-
-status whether specified PSU has correct functioning.
-
-Initial functionality will consist of a  integer parameter which specifies the ID of the PSU and returns a boolean value indicating the status of the PSU:
-
-
-In this function, any platform-specific appropriate voltage/amperage/temperature calculations should be carried out to determine whether the PSU is operating properly or not. 
-
-
 ## 2.2 Command-line utility for querying PSU status 
-Mellanox will implement a simple Python command-line utility which implements the plugin and can output the status of each PSU/all PSUs. The CLI will use PSU API to get PSU status. 
+Mellanox will implement a simple Python command-line utility which implements the plugin and can output the status of each PSU/all PSUs. The CLI will use PSU API to show the PSU status and presence info. 
 The CLI should has following behavior:
 
 | Input parameters | CLI expected result |                
 |-----------------|----------------------------------|
 | No Input parameters | Provide the status of all PSUs which are available in the platform  | 
 | PSU ID | Provide the status for specific PSU  | 
+
+The CLI has a following output for :
+
+| Module | Status |                
+|--------|--------|
+| PSU 1 | OK (status == True, presence == True) | 
+| PSU 2 | NOT OK (status == False, presence == True) | 
+| PSU X | NOT PRESENT (presence == False) | 
 
 ## 2.3 SNMP agent support
 Mellanox will add the PSU support to SNMP agent for retrieving PSU statuses. Querying below OID should return the status of PSU/PSUs in the platform. The response has following integer values:
