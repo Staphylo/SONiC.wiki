@@ -8,7 +8,8 @@ PG profile update on port speed change includes:
 
 -	Get cable length for this port
 -	Get speed for this port (speed )
--	Using speed&cable-to-pg\_profile look-up table determine new profile
+-	Using speed&cable-to-pg\_profile look-up table determine new profile.  
+Port speed and cable length are the two parameters which uniquely define the profile to be used on the port.
 -	If profile is different from the old one – replace profile configuration on port  
     This also includes:
 	- Check whether old profile is still used on other ports – if not – delete it
@@ -80,7 +81,7 @@ swssconfig utility will write information to this DB. The following data will go
 
             {
                 "BUFFER_PROFILE_TABLE:pg_lossless_100G_300m_profile": {
-                    "pool":"[BUFFER_POOL_TABLE:ingress_lossless_pg_pool]",
+                    "pool":"[BUFFER_POOL_TABLE:ingress_lossless_pool]",
                     "xon":"18432",
                     "xoff":"165888",
                     "size":"184320",
@@ -88,8 +89,9 @@ swssconfig utility will write information to this DB. The following data will go
                 },
                 "OP": "SET"
             }
-	Memory Pool used for PG lossless profiles BUFFER\_POOL\_TABLE is generated in run-time and set directly to CONFIG_DB
+Optionally The last two configs can be combined to one file.  
 
+BUFFERS\_DB is owned and used by the Buffer Configuration Daemon #1 (see chapter 3.4)
 
 ##### 3.2.2 CONFIG\_DB
 Buffer Config Daemon performs unconditional copy of the tables added to BUFFERS\_DB from json msn27xx.buffers.json to the CONFIG\_DB.  
@@ -274,4 +276,16 @@ Second part is responsible for the following:
 - delete profiles from ASIC and STATE\_DB on delete from CONFIG\_DB
 - handle pool size update in CONFIG\_DB
 
-## 4. Open questions
+## 4. Testing and validation
+### 4.1 Unit testing
+Initial buffers configuration is validated on compile stage by the unit test.  
+Validations to be implemented:
+
+- no unused pools defined
+- all profiles referenced in the look-up table are declared
+- all pools referenced by profiles are declared
+
+### 4.2 Run time validations
+?
+
+## 5. Open questions
