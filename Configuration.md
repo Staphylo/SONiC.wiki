@@ -119,6 +119,21 @@ This table is where VLANs are defined. Vlan name is used as object key, and memb
     }, 
 ```
 
+### VLAN_MEMBER 
+VLAN member table has Vlan name together with physical port or port channel name as object key, and tagging mode as attributes.
+```
+    "VLAN_MEMBER": {
+        "Vlan1000|PortChannel47": {
+            "tagging_mode": "untagged"
+        }, 
+        "Vlan1000|Ethernet8": {
+            "tagging_mode": "untagged"
+        }, 
+        "Vlan2000|PortChannel47": {
+            "tagging_mode": "tagged"
+        }
+    }, 
+```
 ### Data Plane L3 Interfaces
 IP configuration for data plane are defined in **INTERFACE**, **PORTCHANNEL_INTERFACE**, and **VLAN_INTERFACE** table. The objects in all three tables have the interface (could be physical port, port channel, or vlan) that IP address is attached to as first-level key, and IP prefix as second-level key. IP interface objects don't have any attributes.
 
