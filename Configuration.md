@@ -63,7 +63,8 @@ The **DEVICE_METADATA** table contains only one object named _localhost_. In thi
             "deployment_id": null,
             "hostname": "switch1",
             "type": "LeafRouter",
-            "hwsku": "Force10-S6000"
+            "hwsku": "Force10-S6000",
+            "mac": ""90:b1:1c:f4:a8:51"
         }
     },
 ```
