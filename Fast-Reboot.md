@@ -1,4 +1,6 @@
-# SONiC Fast-Reboot (Fast-Reload) procedure
+# SONiC Fast-Reboot (Fast-Reload) Design 
+## Definition
+Fast-reboot feature enables a switch to reboot up quickly, with minimum disruption to the data plane. It is important for data center networking operation where infrastructure maintenance and upgrade are unavoidable. Fast-reboot is one of the features to minimize traffic impact.  
 
 ## Requirements
 1. Fast-Reboot must be initiated by a cli command on a SONiC device, e.g. /usr/bin/fast-reboot
