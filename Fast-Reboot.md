@@ -11,8 +11,6 @@ Fast-reboot feature enables a switch to reboot up quickly, with minimum disrupti
 6. Fast-Reboot must support at least 6000 ipv4 bgp routes and 3000 ipv6 /64 bgp routes
 7. LACP mode must be in SLOW mode for all LAG interfaces on a SONiC device
 
-## Scale/performance
-To have better performance, SONiC should support bulk operations for adding routing, FDB, and ARP entries. Currently, routing bulk is supported. FDB and ARP will come. 
 
 ## Interaction with other modules
 Fast-Reboot must save FDB and ARP entries right before the reboot. Both FDB and ARP information should be dumped from SONiC DBs.
@@ -49,3 +47,6 @@ After Fast-Reboot is initiated by the cli command the fast-reboot procedure:
 11. BGP daemon restores BGP sessions with its neighbors.
 12. After that the SONiC works in a normal mode. Fast-Reboot is completed
 
+
+## Scale/performance
+To have better performance, SONiC should support bulk operations for adding routing, FDB, and ARP entries. Currently, routing bulk is supported. FDB and ARP will come. 
