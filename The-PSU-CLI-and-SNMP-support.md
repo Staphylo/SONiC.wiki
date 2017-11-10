@@ -73,7 +73,7 @@ The API has following functions:
 
 | API | Return value | Description |               
 |-----|--------------|-------------|
-| get_psus_indexes() | integer | the number of PSUs which are supportedin the platform |
+| get_psus_indexes() | tuple| the indexes of PSUs which are supported in the platform |
 | get_psu_status(psu_index) | True if PSU has correct functioning, False if not. | Function takes a zero-based PSU index and provides the status. Any platform-specific appropriate voltage/amperage/temperature calculations should be carried out to determine whether the PSU is operating properly or not.  |
 | get_psu_presence(psu_index) | True if PSU is plugged, False if not. | Function takes a zero-based PSU index and provides the presence info |
 
