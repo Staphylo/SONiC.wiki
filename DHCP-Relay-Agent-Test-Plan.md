@@ -1,6 +1,6 @@
 # Overview
 
-This test is aimed at confirming some of the features in the isc-dhcp-relay implementation. We must insure the basic objective the dhcp relay agent is met. This involves validating that DHCP discover, offer, request, and ack packets are successfully relayed from client to server(s). We must also insure that features such as attaching an Option 82 header are supported by this agent. 
+This test is aimed at confirming proper operation of certain features of the isc-dhcp-relay implementation. We must ensure the basic objective the DHCP relay agent is met. This involves validating that DHCP discover, offer, request, and ack packets are successfully relayed from client to server(s). We must also insure that features such as the proper attachment of an Option 82 field are supported by this agent.
 
 # PTF Test
 * Basic DHCP packet construction functions have been added to p4/ptf/testutils (DHCPDISCOVER, DHCPOFFER, DHCPREQUEST, DHCPACK)
@@ -25,25 +25,24 @@ This test is aimed at confirming some of the features in the isc-dhcp-relay impl
 * **sonic-mgmt/ansible/roles/sonic-common/templates/dhcp_relay.yml.j2**
   * Jinja2 template used to dynamically populate DHCP server IP addresses into sonic-mgmt/ansible/roles/test/tasks/dhcp_relay.yml.
 
-DHCP servers should be defined in the device's minigraph file as a property of the device's metadata, in a semicolon-delimited list similar to the following:
+DHCP servers should be defined in the device's minigraph file as a sub-object of each VLAN interface, using the `<DhcpRelays>` tag, in a semicolon-delimited list similar to the following:
 ```
-<MetadataDeclaration>
-  <Devices xmlns:a="http://schemas.datacontract.org/2004/07/Microsoft.Search.Autopilot.Evolution">
-    <a:DeviceMetadata>
-      <a:Name>switch2</a:Name>
-      <a:Properties>
-        <a:DeviceProperty>
-          <a:Name>DhcpResources</a:Name>
-          <a:Reference i:nil="true"/>
-          <a:Value>192.0.0.1;192.0.0.2;192.0.0.3;192.0.0.4</a:Value>
-        </a:DeviceProperty>
-      </a:Properties>
-    </a:DeviceMetadata>
-  </Devices>
-</MetadataDeclaration>
+<VlanInterfaces>
+        <VlanInterface>
+          <Name>Vlan1000</Name>
+          <AttachTo>fortyGigE0/4;fortyGigE0/8;fortyGigE0/12;fortyGigE0/16;fortyGigE0/20;fortyGigE0/24</AttachTo>
+          <NoDhcpRelay>False</NoDhcpRelay>
+          <StaticDHCPRelay>0.0.0.0/0</StaticDHCPRelay>
+          <Type i:nil="true"/>
+          <DhcpRelays>192.0.0.1;192.0.0.2;192.0.0.3;192.0.0.4</DhcpRelays>
+          <VlanID>1000</VlanID>
+          <Tag>1000</Tag>
+          <Subnets>192.168.0.0/27</Subnets>
+        </VlanInterface>
+      </VlanInterfaces>
 ```
 
-The number of DHCP servers you define is up to you and your testing requirements. **However, the test is currently hardcoded to expect 48 DHCP servers. Until this limitation is remedied, you should define 48 DHCP server IPs.**
+The number of DHCP servers you define is up to you and your testing requirements.
 
 # How to Run Test
 ```
