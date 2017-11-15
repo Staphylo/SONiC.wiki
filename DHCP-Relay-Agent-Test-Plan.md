@@ -28,18 +28,18 @@ This test is aimed at confirming proper operation of certain features of the isc
 DHCP servers should be defined in the device's minigraph file as a sub-object of each VLAN interface, using the `<DhcpRelays>` tag, in a semicolon-delimited list similar to the following:
 ```
 <VlanInterfaces>
-        <VlanInterface>
-          <Name>Vlan1000</Name>
-          <AttachTo>fortyGigE0/4;fortyGigE0/8;fortyGigE0/12;fortyGigE0/16;fortyGigE0/20;fortyGigE0/24</AttachTo>
-          <NoDhcpRelay>False</NoDhcpRelay>
-          <StaticDHCPRelay>0.0.0.0/0</StaticDHCPRelay>
-          <Type i:nil="true"/>
-          <DhcpRelays>192.0.0.1;192.0.0.2;192.0.0.3;192.0.0.4</DhcpRelays>
-          <VlanID>1000</VlanID>
-          <Tag>1000</Tag>
-          <Subnets>192.168.0.0/27</Subnets>
-        </VlanInterface>
-      </VlanInterfaces>
+  <VlanInterface>
+    <Name>Vlan1000</Name>
+    <AttachTo>fortyGigE0/4;fortyGigE0/8;fortyGigE0/12;fortyGigE0/16;fortyGigE0/20;fortyGigE0/24</AttachTo>
+    <NoDhcpRelay>False</NoDhcpRelay>
+    <StaticDHCPRelay>0.0.0.0/0</StaticDHCPRelay>
+    <Type i:nil="true"/>
+    <DhcpRelays>192.0.0.1;192.0.0.2;192.0.0.3;192.0.0.4</DhcpRelays>
+    <VlanID>1000</VlanID>
+    <Tag>1000</Tag>
+    <Subnets>192.168.0.0/27</Subnets>
+  </VlanInterface>
+</VlanInterfaces>
 ```
 
 The number of DHCP servers you define is up to you and your testing requirements.
