@@ -19,14 +19,14 @@ Almost all users could build SONiC image by following guide on [Building Guide](
 
 `sudo apt-get -y install linux-kbuild-3.16 linux-compiler-gcc-4.8-x86`
 
-9. cd to /sonic/target/debs, install following 2 debian packages into the build slave:
+10. cd to /sonic/target/debs, install following 2 debian packages into the build slave:
 
 `sudo dpkg -i linux-headers-3.16.0-4-amd64_3.16.36-1+deb8u2_amd64.deb linux-headers-3.16.0-4-common_3.16.36-1+deb8u2_amd64.deb`
 
-10. You can issue "docker rm <image name, e.g. admiring_pare>" to remove this image, when you are done with building SAI.
+11. You can issue "docker rm <image name, e.g. admiring_pare>" to remove this image, when you are done with building SAI.
 
 # Build opennsl
-1. Start the SONiC build slave following instruction in step 2 or 7 of previous step depending on your checkout point, if you haven't done so.
+1. Start the SONiC build slave following instruction in step 2 or 8 of previous step depending on your checkout point, if you haven't done so.
 2. cd into /var/src
 3. You can choose to clone/unzip opennsl repo from inside the docker, or from your base image.
 4. If you cloned a git repo, make sure you check out the right branch to build. SAI and opennsl are tightly coupled, their versions needs to match.
@@ -35,7 +35,7 @@ Almost all users could build SONiC image by following guide on [Building Guide](
 7. cd to /var/src, issue `sudo dpkg -i libopennsl*` to install the newly built opennsl debian packages to get ready for SAI compile.
 
 # Build SAI
-1. Start the SONiC build slave following instruction in step 2 or 7 of prepare build environment step depending on your checkout point, if you haven't done so.
+1. Start the SONiC build slave following instruction in step 2 or 8 of prepare build environment step depending on your checkout point, if you haven't done so.
 2. If you haven't succeeded in "Build opennsl", please do so first.
 3. cd /var/src
 4. clone/unzip SAI package here. Checkout the branch matches the opennsl if you cloned the SAI repo.
