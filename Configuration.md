@@ -1,6 +1,6 @@
 SONiC is managing configuration in a single source of truth - a redisDB instance that we refer as ConfigDB. Applications subscribe to ConfigDB and generate their running configuration correspondingly.
 
-(Before Sep 2017, we were using an xml file named Minigraph to configure SONiC devices. For historical documentation, please refer to [Configuration with Minigraph](https://github.com/Azure/SONiC/wiki/Configuration-with-Minigraph-(~Sep-2017)))
+(Before Sep 2017, we were using an XML file named minigraph.xml to configure SONiC devices. For historical documentation, please refer to [Configuration with Minigraph](https://github.com/Azure/SONiC/wiki/Configuration-with-Minigraph-(~Sep-2017)))
 
 # Config Load and Save
 
@@ -105,10 +105,16 @@ Port channels are defined in **PORTCHANNEL** table with port channel name as obj
 ```
 
 ### VLAN 
-This table is where VLANs are defined. Vlan name is used as object key, and member list as well as an integer id are defined as attributes.
+This table is where VLANs are defined. VLAN name is used as object key, and member list as well as an integer id are defined as attributes. If a DHCP relay is required for this VLAN, a `dhcp_servers` attribute must be specified for that VLAN, the value of which is a list that must contain the domain name or IP address of one or more DHCP servers.
 ```
     "VLAN": {
         "Vlan1000": {
+            "dhcp_servers": [
+                "192.0.0.1", 
+                "192.0.0.2", 
+                "192.0.0.3", 
+                "192.0.0.4" 
+            ],
             "members": [
                 "Ethernet0", 
                 "Ethernet4", 
@@ -247,8 +253,8 @@ The L2 neighbor and connection information can be configured in **DEVICE_NEIGHBO
 ```
 
 
-### NTP, SYSLOG, and DHCP servers 
-These information are configured in individual tables. Domain name or IP address of the server is used as object key. Currently there is no attributes in those objects.
+### NTP and SYSLOG servers 
+These information are configured in individual tables. Domain name or IP address of the server is used as object key. Currently there are no attributes in those objects.
 ```
     "NTP_SERVER": {
         "2.debian.pool.ntp.org": {},
@@ -256,7 +262,6 @@ These information are configured in individual tables. Domain name or IP address
         "3.debian.pool.ntp.org": {},
         "0.debian.pool.ntp.org": {}
     },
-    "DHCP_SERVER": {},
     "SYSLOG_SERVER": {}，
 ```
 
