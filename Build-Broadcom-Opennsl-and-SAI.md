@@ -3,7 +3,7 @@ Almost all users could build SONiC image by following guide on [Building Guide](
 
 # Prepare build environment
 1. Clone [SONiC Build Image Repo](https://github.com/Azure/sonic-buildimage)
-2. If you are using a branch with [pull request #1155](https://github.com/Azure/sonic-buildimage/pull/1155), follow [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md) to finish one full build of SONiC image. But when issue make, make sure provide two options: `KEEP_SLAVE_ON=yes SOURCE_FOLDER=<your source folder, e.g. /home/<username>/src>` Then skip step 3-8, start following from step 9.
+2. If you are using a branch with [pull request #1155](https://github.com/Azure/sonic-buildimage/pull/1155), follow [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md) to finish one full build of SONiC image. But when issuing make, make sure provide two options: `KEEP_SLAVE_ON=yes SOURCE_FOLDER=<your source folder, e.g. /home/<username>/src>` Then skip step 3-8, start following from step 9.
 3. Edit buildimage repo root/Makefile, change DOCKER_RUN variable, remove option "--rm=true".
 4. Then follow [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md) to finish one full build of SONiC image. This build takes long time, but some built packages are needed for next steps, so be patient.
 5. While the build is running, issue "docker ps" and note down the name of docker image "`sonic-slave-<user name>:<sha>`". The name is usually a two word combo, like "admiring_pare".
@@ -23,7 +23,7 @@ Almost all users could build SONiC image by following guide on [Building Guide](
 
 `sudo dpkg -i linux-headers-3.16.0-4-amd64_3.16.36-1+deb8u2_amd64.deb linux-headers-3.16.0-4-common_3.16.36-1+deb8u2_amd64.deb`
 
-11. You can issue "docker rm <image name, e.g. admiring_pare>" to remove this image, when you are done with building SAI.
+11. You can issue "docker rm <image name, e.g. admiring_pare>" to remove this image, when you are done with building SAI. (If you've skipped step 3-8, then when you quit form build slave, the container will be removed automatically, you don't have to follow this step to cleanup.)
 
 # Build opennsl
 1. Start the SONiC build slave following instruction in step 2 or 8 of previous step depending on your checkout point, if you haven't done so.
