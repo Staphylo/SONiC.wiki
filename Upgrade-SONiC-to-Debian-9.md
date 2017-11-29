@@ -50,9 +50,9 @@ What has been done so far
 
 # Timeline
 
-- Allow user to specify the build environment in Build system on Jan 15th, 2017.
-- Plan to merge Debian 9 based SONiC to master on Feb 15th, 2017.
-- Plan to relase Debian 9 based SONiC March 15th, 2017.
+- Allow user to specify the build environment in Build system on Jan 15th, 2018.
+- Plan to merge Debian 9 based SONiC to master on Feb 15th, 2018.
+- Plan to relase Debian 9 based SONiC March 15th, 2018.
 
 # Development model
 
