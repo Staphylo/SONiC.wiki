@@ -607,7 +607,11 @@ Ansible + PTF
 	        "ACL_TABLE:0d41db739a2cc107": {
 			"policy_desc" : "Permit some traffic, for the customer #4",
 			"type" : "L3"
-			"ports" : "port1, port2, port3" # physical port names
+			"ports" : [
+                            "port1", 
+                            "port2", 
+                            "port3"
+                        ] # physical port names
 	        },
 	        "OP": "SET"
 	    },
