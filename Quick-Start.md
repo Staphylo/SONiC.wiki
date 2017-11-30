@@ -124,31 +124,12 @@ sonic login:
 
 ## Configuration
 
-SONiC uses a device minigraph file to configure the box. The minigraph file is at `/etc/sonic/minigraph.xml`. SONiC generates the actual configuration for each docker based on this file. 
+SONiC is managing configuration in a single source of truth - a redisDB instance that we refer as ConfigDB. Applications subscribe to ConfigDB and generate their running configuration correspondingly.
 
-The device minigraph contains all the information about a given device. In particular, it has all the information required to generate the device configuration as well as other data plane and control plane related information. At a high level, the device minigraph contains following information. You can find a detailed description of the device minigraph [here](https://github.com/Azure/SONiC/wiki/Configuration-with-Minigraph-(~Sep-2017))
+Details about ConfigDB and schema design, please find it [here](https://github.com/Azure/SONiC/wiki/Configuration) 
 
-- Device information
-  - Type/Role
-  - SKU
-  - Loopback address (IPV4 and IPV6)
-  - Management address (IPV4 and IPV6)
-- Device Metadata 
-  - Syslog servers
-  - DHCP relay servers
-  - NTP servers
-- Device Links
-  - All the links start and end at the device.
-  - Link Metadata 
-     - Metadata associated with all the links (name value pairs).
-- DeviceDataPlaneInfo
-  - Port channel
-  - Vlan
-  - ACL
-  - IP addresses
-- BGP information 
-  - BGP AS Number
-  - Peers and Peering sessions 
+Before Sep 2017, we were using an XML file named minigraph.xml to configure SONiC devices. For historical documentation, please refer to [Configuration with Minigraph](https://github.com/Azure/SONiC/wiki/Configuration-with-Minigraph-(~Sep-2017))
+ 
 
 ## Command line
 
