@@ -126,7 +126,7 @@ sonic login:
 
 SONiC uses a device minigraph file to configure the box. The minigraph file is at `/etc/sonic/minigraph.xml`. SONiC generates the actual configuration for each docker based on this file. 
 
-The device minigraph contains all the information about a given device. In particular, it has all the information required to generate the device configuration as well as other data plane and control plane related information. At a high level, the device minigraph contains following information. You can find a detailed description of the device minigraph [here](https://github.com/Azure/SONiC/wiki/Configuration-and-Minigraph)
+The device minigraph contains all the information about a given device. In particular, it has all the information required to generate the device configuration as well as other data plane and control plane related information. At a high level, the device minigraph contains following information. You can find a detailed description of the device minigraph [here](https://github.com/Azure/SONiC/wiki/Configuration-with-Minigraph-(~Sep-2017))
 
 - Device information
   - Type/Role
