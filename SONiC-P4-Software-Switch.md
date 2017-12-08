@@ -18,7 +18,7 @@ switch1 and switch2 are two SONiC-P4 switches in two different BGP AS, peering w
 
 - Run ```./install_docker_ovs.sh``` to install docker and open-vswitch.
 
-- Run ```./load_image.sh``` to load the SONiC-P4 image. Currently, we specify loading build [278](https://sonic-jenkins.westus.cloudapp.azure.com/job/p4/job/buildimage-p4-all/278/). You may specify other builds later than 278 if needed.
+- Run ```./load_image.sh``` to load the SONiC-P4 image. Currently, we specify loading build [278](https://sonic-jenkins.westus2.cloudapp.azure.com/job/p4/job/buildimage-p4-all/278/). You may specify other builds later than 278 if needed.
 
 - Run ```./start.sh``` to setup the testbed. You should see the four dockers when finish.
 
