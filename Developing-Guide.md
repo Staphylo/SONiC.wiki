@@ -24,7 +24,7 @@ If you are a developer who plans to develop new features for SONiC, you need to 
   * [ECMP Convergence Acceleration](https://github.com/Azure/SONiC/blob/gh-pages/doc/sonic-ecmp-acceleration.docx)
   * [TACACS](https://github.com/Azure/SONiC/blob/gh-pages/doc/AAA_with_SONiC_v2.docx)
   * [Vlan Trunk](https://github.com/Azure/SONiC/blob/gh-pages/doc/VLAN%20trunk%20in%20SONiC_v0.5.docx)
-  * [LACP Fallback](https://github.com/Azure/SONiC/blob/gh-pages/doc/LACP%20Fallback%20Feature%20for%20SONiC_v0.3.docx)
+  * [LACP Fallback](https://github.com/Azure/SONiC/blob/gh-pages/doc/LACP%20Fallback%20Feature%20for%20SONiC_v0.5.md)
   * [IPv6 ACL](https://github.com/Azure/SONiC/blob/gh-pages/doc/ACL-enhancements-on-SONIC.docx)
   * [Critical Resource Monitoring](https://github.com/Azure/SONiC/blob/gh-pages/doc/CRM_requirements.md)
   * [[Upgrade SONiC to Debian 9]]
