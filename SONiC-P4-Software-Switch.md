@@ -1,6 +1,6 @@
 ## What is SONiC-P4 Software Switch
 
-SONiC-P4 is a software switch that runs on the P4-emulated software switch ASIC developed by Barefoot. It uses the SAI.P4 to program the P4-emulated switch ASIC to emulate the data plane behavior. On top of that, it runs the real SONiC network stack. The current SONiC-P4 is released as a docker image. You can run it anywhere that docker runs -- inside a bare-metal Linux/Windows machine, inside your favorite virtual machine, or inside your favorite cloud environment. However, because of this choice, we build the various SONiC modules in a single docker image, instead of having them as their own docker image. We find this a very useful tool for developing and testing upper layer features. 
+SONiC-P4 is a software switch that runs on the P4-emulated SAI behavioral model software switch ASIC ([can be viewed here](https://github.com/Mellanox/SAI-P4-BM)). It uses the sai_bm.p4 to program the P4-emulated switch ASIC to emulate the data plane behavior. On top of that, it runs the real SONiC network stack. The current SONiC-P4 is released as a docker image. You can run it anywhere that docker runs -- inside a bare-metal Linux/Windows machine, inside your favorite virtual machine, or inside your favorite cloud environment. However, because of this choice, we build the various SONiC modules in a single docker image, instead of having them as their own docker image. We find this a very useful tool for developing and testing upper layer features. 
 
 ## How to use SONiC-P4 Software Switch
 
@@ -18,7 +18,7 @@ switch1 and switch2 are two SONiC-P4 switches in two different BGP AS, peering w
 
 - Run ```./install_docker_ovs.sh``` to install docker and open-vswitch.
 
-- Run ```./load_image.sh``` to load the SONiC-P4 image. Currently, we specify loading build [278](https://sonic-jenkins.westus2.cloudapp.azure.com/job/p4/job/buildimage-p4-all/278/). You may specify other builds later than 278 if needed.
+- Run ```./load_image.sh``` to load the SONiC-P4 image. Currently, we specify loading build [543](https://sonic-jenkins.westus2.cloudapp.azure.com/job/p4/job/buildimage-p4-all/543/). You may specify other builds later than 543 if needed.
 
 - Run ```./start.sh``` to setup the testbed. You should see the four dockers when finish.
 
@@ -36,7 +36,7 @@ aed19d76cd3a        docker-sonic-p4:latest   "/bin/bash"         2 minutes ago  
       switch1
 ```
 
-- Wait for ~30 seconds of bootup time. Then run ```./test.sh```, which pings host2 from host1.
+- Wait for ~60 seconds of bootup time. Then run ```./test.sh```, which pings host2 from host1.
 
 ```
 lgh@acs-p4:~/sonic$ ./test.sh                 
@@ -98,23 +98,16 @@ sudo docker exec -d switch2 sh /sonic/scripts/startup.sh
 
 ## SONiC-P4 Configuration Details
 
-In start.sh, we have mounted the configuration folder into the switch container, at ```/sonic```. The most important configurations are at ```/sonic/scripts/startup.sh```, ```/sonic/port_config.ini```, and ```/sonic/etc/quagga/bgpd.conf```.
+In start.sh, we have mounted the configuration folder into the switch container, at ```/sonic```. The most important configurations are at ```/sonic/scripts/startup.sh```, ```/sonic/etc/config_db/vlan_config.json```, and ```/sonic/etc/quagga/bgpd.conf```.
 
-In ```/sonic/scripts/startup.sh```, we start all SONiC services and a P4 software switch. The P4 software switch is started by this line:
+In ```/sonic/scripts/startup.sh```, we start all SONiC services and a P4 software switch. The P4 software switch is started by this line (see supervisord.conf)
 
 ```
 simple_switch --log-console -i 1@eth1 -i 2@eth2 ...
 ```
 
-It binds interface eth1 to P4 software switch's port 1, eth2 to port 2, and so on. These ethX interfaces are usually referred as *front-panel interfaces*, and directly used by the P4 switches for carrying data plane packets. However, SONiC operates on another type of interfaces, called *host interfaces*. *Host interfaces* are for SONiC control plane, and are NOT carrying data plane packets. The *host interfaces* are named as EthernetX, as shown in ```/sonic/scripts/startup.sh```: 
-
-```
-ip link set Ethernet0 up
-ip address add 10.0.0.0/31 broadcast + dev Ethernet0
-ifconfig Ethernet0 mtu 1400
-```
-
-We configure peer-to-peer IP and MTU on host interfaces. SONiC reads the configurations, like IP and MTU, from *host interfaces*, then configures these values on the P4 software switch using SAI. The mapping between *host interfaces* and switch ports is specified in ```/sonic/port_config.ini```:
+It binds interface eth1 to P4 software switch's port 1, eth2 to port 2, and so on. These ethX interfaces are usually referred as *front-panel interfaces*, and directly used by the P4 switches for carrying data plane packets. However, SONiC operates on another type of interfaces, called *host interfaces*. *Host interfaces* are for SONiC control plane, and are NOT carrying data plane packets. The *host interfaces* are named as EthernetX.
+We configure peer-to-peer IP and MTU on host interfaces. SONiC reads the configurations, like IP and MTU, from *host interfaces*, then configures these values on the P4 software switch using SAI. The mapping between *host interfaces* and switch ports is specified in ```/port_config.ini```:
 
 ```
 # alias         lanes
@@ -124,6 +117,38 @@ Ethernet1       2
 ```
 
 Together with the simple_switch command in ```/sonic/scripts/startup.sh```, we have configured this mapping Ethernet0 --> lane 1 --> eth1. It is essentially a mapping between *host interfaces* and *front-panel interfaces*.
+
+```/sonic/etc/config_db/vlan_config.json``` configures the switch vlan interfaces used in this test, using ConfigDB interface, look [here](https://github.com/Azure/SONiC/wiki/Configuration) for details:
+```
+{
+    "VLAN": {
+        "Vlan15": {
+            "members": [
+                "Ethernet0"
+            ], 
+            "vlanid": "15"
+        }, 
+        "Vlan10": {
+            "members": [
+                "Ethernet1"
+            ], 
+            "vlanid": "10"
+        }
+    },
+    "VLAN_MEMBER": {
+        "Vlan15|Ethernet0": {
+            "tagging_mode": "untagged"
+        },
+        "Vlan10|Ethernet1": {
+            "tagging_mode": "untagged"
+        }
+    },
+    "VLAN_INTERFACE": {
+        "Vlan15|10.0.0.0/31": {},
+        "Vlan10|192.168.1.1/24": {}
+    }
+}
+```
 
 ```/sonic/etc/quagga/bgpd.conf``` configures the BGP session on the switch. Here is the BGP configuration for switch1, which peers with switch2 using peer-to-peer IP 10.0.0.0/31, and announces 192.168.1.0/24.
 
