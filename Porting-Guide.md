@@ -61,6 +61,7 @@ SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardwa
  |   |   |-- plugins/
  |   |   |   |-- eeprom.py
  |   |   |   |-- led_control.py
+ |   |   |   |-- psuutil.py
  |   |   |   |-- sfputil.py
  |   |   |-- fancontrol
  |   |   |-- installer.conf
@@ -297,9 +298,20 @@ SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardwa
 
 --------------------------------------------------------------------------------
 
+- **psuutil.py**
+  - Python module providing a unified API for interfacing with power supply units (PSUs) on your platform. Class supports the ability to query real-time statistics of PSUs on the platform.
+  - Format: Python module that must implement the class `PsuUtil` which must inherit from `sonic_psu.psu_base.PsuBase` which communicates with your PSU device driver
+  - Example:
+    - https://github.com/Azure/sonic-buildimage/blob/master/device/mellanox/x86_64-mlnx_msn2700-r0/plugins/psuutil.py
+  - Testing: Call the `psuutil` application and confirm the following functionality is as expected:
+    - `psuutil numpsus` : Verify the correct number of supported PSUs on the platform is displayed
+    - `psuutil status` : Verify the correct status(es) of all PSUs on the platform are displayed
+
+--------------------------------------------------------------------------------
+
 - **sfputil.py**
-  - Python module providing a unified API for interfacing with your SFP platform module. Class should support all features described above, such as the ability to read the EEPROM, reset transceivers, check for presence of a transceiver module and configure transceivers for low-power mode, etc.
-  - Format: Format: Python module that must implement the class `SfpUtil` which must inherit from `sonic_sfp.sfputilbase.SfpUtilBase` which communicates with your SFP device driver
+  - Python module providing a unified API for interfacing with your SFP platform module. Class should support all features described in the Platform Drivers section above, such as the ability to read the EEPROM, reset transceivers, check for presence of a transceiver module and configure transceivers for low-power mode, etc.
+  - Format: Python module that must implement the class `SfpUtil` which must inherit from `sonic_sfp.sfputilbase.SfpUtilBase` which communicates with your SFP device driver
   - Example:
     - https://github.com/Azure/sonic-buildimage/blob/master/device/dell/x86_64-dell_s6000_s1220-r0/plugins/sfputil.py
   - Testing: Call the `sfputil` application and confirm the following functionality is as expected:
