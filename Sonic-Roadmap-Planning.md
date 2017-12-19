@@ -31,18 +31,20 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | BGP Graceful restart helper        |
 |              |              |             | BGP MP                             |
 |SONiC.201712  | 12/15/2017   | 1.0         | Fast Reload                        |
-|              |              |             | PFC WD                             |
 |              |              |             | SONiC Support SAI 1.0              |
 |              |              |             | TACACS+                            |
-|              |              |             | MAC Aging                          |
 |              |              |             | LACP Fallback                      |
 |              |              |             | MTU Setting                        |
 |              |              |             | Vlan Trunk                         |
-|              |              |             | IPv6 ACL                           |
-|              |              |             | BGP/Neighbor-down fib-accelerate   |
-|              |              |             | Port breakout                      |
+|              |              |             | Static Port breakout               |
 |              |              |             | Dynamic ACL Upgrade                |
-|              |              |             | SWSS Unit Test Framework (best effort)|
+|              |              |             | SWSS Unit Test Framework           |
 |              |              |             | CobfigDB framework                 |
 | SONiC.201803 | 03/15/18     | 1.2         | Critical Resource Monitoring       |
+|              |              |             | MAC Aging                          |
+|              |              |             | IPv6 ACL                           |
+|              |              |             | BGP/Neighbor-down fib-accelerate   |
+|              |              |             | PFC WD                             |
+|              |              |             | Dynamic Break out                  |
+|              |              |             | Debian Kernel Upgrade              |
 |              |              |             | TBD                                |
