@@ -3,30 +3,19 @@ Almost all users could build SONiC image by following guide on [Building Guide](
 
 # Prepare build environment
 1. Clone [SONiC Build Image Repo](https://github.com/Azure/sonic-buildimage)
-2. If you are using a branch with [pull request #1155](https://github.com/Azure/sonic-buildimage/pull/1155), follow [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md) to finish one full build of SONiC image. But when issuing make, make sure provide two options: `KEEP_SLAVE_ON=yes SOURCE_FOLDER=<your source folder, e.g. /home/<username>/src>` Then skip step 3-8, start following from step 9.
-3. Edit buildimage repo root/Makefile, change DOCKER_RUN variable, remove option "--rm=true".
-4. Then follow [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md) to finish one full build of SONiC image. This build takes long time, but some built packages are needed for next steps, so be patient.
-5. While the build is running, issue "docker ps" and note down the name of docker image "`sonic-slave-<user name>:<sha>`". The name is usually a two word combo, like "admiring_pare".
-6. After build is done, the container will disappear from "docker ps", but will still be visible from "docker ps -a".
-7. check out Makefile to revert the change we made in step 2. We don't need to leave any other docker images behind.
-8. Restart the docker image and map your local source code repos in the docker image, suppose your source code repos are all under `/home/<user name>/src/`, following one of the following 2 commands to map this folder to /var/src in container:
+2. Make sure you are using a branch with [pull request #1155](https://github.com/Azure/sonic-buildimage/pull/1155), follow [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md) to finish one full build of SONiC image. But when issuing make, make sure provide two options: `KEEP_SLAVE_ON=yes SOURCE_FOLDER=<your source folder, e.g. /home/<username>/src>`.
+(If you quit the build slave docker, you will have to repeat step 2-4 before each build).
 
-  `docker run -t -i -v /home/<user name>/src:/var/src <image name, e.g. admiring_pare> bash`
-
-  `docker run -t -i -v /home/<user name>/src:/var/src sonic-slave-<user name>:<sha> bash`
-
-9. Inside the socket build slave, issue following command:
+3. Inside the socket build slave, issue following command:
 
 `sudo apt-get -y install linux-kbuild-3.16 linux-compiler-gcc-4.8-x86`
 
-10. cd to /sonic/target/debs, install following 2 debian packages into the build slave:
+4. cd to /sonic/target/debs, install following 2 debian packages into the build slave:
 
 `sudo dpkg -i linux-headers-3.16.0-4-amd64_3.16.36-1+deb8u2_amd64.deb linux-headers-3.16.0-4-common_3.16.36-1+deb8u2_amd64.deb`
 
-11. You can issue "docker rm <image name, e.g. admiring_pare>" to remove this image, when you are done with building SAI. (If you've skipped step 3-8, then when you quit form build slave, the container will be removed automatically, you don't have to follow this step to cleanup.)
-
 # Build opennsl
-1. Start the SONiC build slave following instruction in step 2 or 8 of previous step depending on your checkout point, if you haven't done so.
+1. Start the SONiC build slave following instruction in step 2-4 of prepare build environment step.
 2. cd into /var/src
 3. You can choose to clone/unzip opennsl repo from inside the docker, or from your base image.
 4. If you cloned a git repo, make sure you check out the right branch to build. SAI and opennsl are tightly coupled, their versions needs to match.
@@ -35,7 +24,7 @@ Almost all users could build SONiC image by following guide on [Building Guide](
 7. cd to /var/src, issue `sudo dpkg -i libopennsl*` to install the newly built opennsl debian packages to get ready for SAI compile.
 
 # Build SAI
-1. Start the SONiC build slave following instruction in step 2 or 8 of prepare build environment step depending on your checkout point, if you haven't done so.
+1. Start the SONiC build slave following instruction in step 2-4 of prepare build environment step.
 2. If you haven't succeeded in "Build opennsl", please do so first.
 3. cd /var/src
 4. clone/unzip SAI package here. Checkout the branch matches the opennsl if you cloned the SAI repo.
