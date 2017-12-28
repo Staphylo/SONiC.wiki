@@ -12,7 +12,7 @@ Almost all users could build SONiC image by following guide on [Building Guide](
 
 4. cd to /sonic/target/debs, install following 2 debian packages into the build slave:
 
-`sudo dpkg -i linux-headers-3.16.0-4-amd64_3.16.36-1+deb8u2_amd64.deb linux-headers-3.16.0-4-common_3.16.36-1+deb8u2_amd64.deb`
+`sudo dpkg -i linux-headers-*.deb`
 
 # Build opennsl
 1. Start the SONiC build slave following instruction in step 2-4 of prepare build environment step.
