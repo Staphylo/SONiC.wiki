@@ -17,13 +17,7 @@ to upgrade SONiC to Linux kernel 3.16.0-5.
 
 2. Upgrade platform drivers to Linux kernel 3.16.0-5
 
-3. Upgrade syncd container to Linux kernel 3.16.0-5
-
-   The syncd container is linked with or using platform specific SDK and SAI, which are build on specific kernel headers. To make them interop correctly with the unique kernel, we should also upgrade its kernel related packages
-
-4. Upgrade all other containers to Linux kernel 3.16.0-5
-   The other containers are loosely coupled with Linux kernel. To make the build system consistent, we will finally upgrade them.
-
+3. Upgrade platform SDK/SAI to Linux kernel 3.16.0-5
 
 # Progress
 
@@ -41,19 +35,25 @@ What has been done so far
 
 ## Limitation
 
-- None of current sonic kernel patch is fully tested.
-- None of platform drivers/SDK/SAI has been ported to 4.9 kernel.
+- None of platform drivers/SDK/SAI has been ported to 3.16.0-5.
 
 # Timeline
 
-- ??
+- Target finish within one month after Debian releases security patch
+  - CVE-2017-5754 releases on Jan 8, 2018
+  - To be updated for future fixes
 
 # Development model
 
 - Pull request against the new SONiC branch before it is merged into Azure:master
-- The branches will be periodically (1~2 weeks) rebased to Azure:master to sync with latest development.
+- The branches will be periodically (1~2 weeks) or on-demand rebased to Azure:master to sync with latest development.
 
 # Call for Action
 
 - Porting ASIC drivers/SDK/SAI to Linux kernel 3.16.0-5
-  - ASIC vendors
+  - ASIC vendors please submit PR against personal branch
+  - Microsoft will review and merge to Azure:master
+
+- Porting other platform drivers to Linux kernel 3.16.0-5
+  - Platform vendors please submit PR against personal branch
+  - Microsoft will review and merge to Azure:master
