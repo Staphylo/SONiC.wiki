@@ -31,7 +31,7 @@ What has been done so far
 ## Source code and Image
 
 - new SONiC branch is at [here](https://github.com/qiluo-msft/sonic-buildimage/tree/qiluo/linux-image-3.16.0-5).
-- new SONiC image is at [here](https://sonic-jenkins.westus2.cloudapp.azure.com/job/common/job/buildimage-baseimage-pr/ws/target/).
+- new SONiC image is at the 'Details' links in pull request checks [here](https://github.com/Azure/sonic-buildimage/pull/1294).
 
 ## Limitation
 
@@ -51,9 +51,17 @@ What has been done so far
 # Call for Action
 
 - Porting ASIC drivers/SDK/SAI to Linux kernel 3.16.0-5
-  - ASIC vendors please submit PR against personal branch
-  - Microsoft will review and merge to Azure:master
+  - ASIC vendors please submit PR against the [personal branch](https://github.com/qiluo-msft/sonic-buildimage/tree/qiluo/linux-image-3.16.0-5)
+  - Microsoft will review and merge to the personal branch
+  - ASIC vendors please wait the pull request build ready on [webpage](https://github.com/Azure/sonic-buildimage/pull/1294)
+  - ASIC vendors please fetch the new image at the 'Details' links in pull request checks [here](https://github.com/Azure/sonic-buildimage/pull/1294).
+  - ASIC vendors please test the new image
+  - Microsoft will merge the personal branch to Azure:master
 
 - Porting other platform drivers to Linux kernel 3.16.0-5
-  - Platform vendors please submit PR against personal branch
+  - Platform vendors please submit PR against the [personal branch](https://github.com/qiluo-msft/sonic-buildimage/tree/qiluo/linux-image-3.16.0-5)
   - Microsoft will review and merge to Azure:master
+  - Platform vendors please wait the pull request build ready on [webpage](https://github.com/Azure/sonic-buildimage/pull/1294)
+  - Platform vendors please fetch the new image at the 'Details' links in pull request checks [here](https://github.com/Azure/sonic-buildimage/pull/1294).
+  - Platform vendors please test the new image
+  - Microsoft will merge the personal branch to Azure:master
