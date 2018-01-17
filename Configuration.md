@@ -289,6 +289,36 @@ ACL and mirroring related configuration are defined in **MIRROR_SESSION**, **ACL
     },
 ```
 
+### Virtual router
+The virtual router table allows to insert or update a new virtual router instance. The key of the instance is its name. The attributes in the table allow to change properties of a virtual router.
+Attributes:
+* 'v4' contains boolean value 'true' or 'false'. Enable or disable IPv4 in the virtual router
+* 'v6' contains boolean value 'true' or 'false'. Enable or disable IPv6 in the virtual router
+* 'src_mac' contains MAC address. What source MAC address will be used for packets egressing from the virtual router
+* 'ttl_action' contains packet action. Defines the action for packets with TTL == 0 or TTL == 1
+* 'ip_opt_action' contains packet action. Defines the action for packets with IP options
+* 'l3_mc_action' contains packet action. Defines the action for unknown L3 multicast packets
+
+The packet action could be:
+* 'drop'
+* 'forward'
+* 'copy'
+* 'copy_cancel'
+* 'trap'
+* 'log'
+* 'deny'
+* 'transit'
+```
+    'VRF:rid1': {
+        'v4': 'true',
+        'v6': 'false',
+        'src_mac': '02:04:05:06:07:08',
+        'ttl_action': 'copy',
+        'ip_opt_action': 'deny',
+        'l3_mc_action': 'drop'
+    }
+```
+
 # For Developers
 ## Generating Application Config by Jinja2 Template
 To be added.
