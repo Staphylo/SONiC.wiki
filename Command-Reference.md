@@ -175,7 +175,7 @@ Commands:
 ### Layer 2
 #### ARP
 
-- `show arp`
+- `show arp [<ip-address>]`
   - Displays the entire ARP table
   - Example:
   ```
@@ -273,7 +273,7 @@ Commands:
   Total entries displayed:  4
   ```
 
-- `show lldp neighbors`
+- `show lldp neighbors [<interface-name>]`
   - Displays more detail about all LLDP neighbors
   - Example:
   ```
@@ -318,7 +318,7 @@ Commands:
 
 ### Layer 3
 
-- `show interfaces summary`
+- `show interfaces summary [<interface-name>]`
   - Displays information regarding the network interfaces
   - Example:
   ```
@@ -390,7 +390,7 @@ Commands:
    Ethernet24   33,543,533,441   36.59 MB/s      0.71%         0     1,613         0   43,066,076,370   49.92 MB/s      0.97%         0         0         0
   ```
 
-- `show ip route`
+- `show ip route [<ip-address>]`
   - Displays the IP routing table
   - Example:
   ```
@@ -602,7 +602,7 @@ Commands:
   ```
 
 #### Logging
-- `show logging`
+- `show logging ([<process-name>] [-l lines] | [-f])`
   - Displays the all currently stored log messages
   - Example:
   ```
