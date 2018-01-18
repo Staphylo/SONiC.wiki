@@ -455,11 +455,11 @@ Commands:
   Total number of neighbors 16
   ```
 
-- `show ip bgp neighbor`
+- `show ip bgp neighbors [<ipv4-address> [advertised-routes | received-routes | routes]]`
   - Displays details of IPv4 Border Gateway Protocol (BGP) neighbors
   - Example:
   ```
-  admin@sonic:~$ show ip bgp neighbor
+  admin@sonic:~$ show ip bgp neighbors
   BGP neighbor is 192.168.1.161, remote AS 65501, local AS 65061, external link
    Description: ARISTA01T0
     BGP version 4, remote router ID 1.2.3.4
@@ -504,10 +504,16 @@ Commands:
   BGP connection: non shared network
   Read thread: on  Write thread: off
   ```
-  - Optionally, you can specify an IP address in order to display only that particular neighbor
+  - Optionally, you can specify an IP address in order to display only that particular neighbor. In this mode, you can optionally specify whether you want to display all routes advertised to the specified neighbor, all routes received from the specified neighbor or all routes (received and accepted) from the specified neighbor.
   - Example:
   ```
-  admin@sonic:~$ show bgp neighbor 192.168.1.161
+  admin@sonic:~$ show bgp neighbors 192.168.1.161
+
+  admin@sonic:~$ show bgp neighbors 192.168.1.161 advertised-routes
+
+  admin@sonic:~$ show bgp neighbors 192.168.1.161 received-routes
+
+  admin@sonic:~$ show bgp neighbors 192.168.1.161 routes
   ```
 
 - `show ipv6 bgp summary`
@@ -526,6 +532,18 @@ Commands:
   fc00::7e        4 64600   12589   12592        0    0    0 06:51:25     6402
 
   Total number of neighbors 4
+  ```
+
+- `show ipv6 bgp neighbors <ipv6-address> (advertised-routes | received-routes | routes)`
+  - Displays details of IPv6 Border Gateway Protocol (BGP) neighbors
+  -  In this mode, you must specify the IPv6 address of a neighbor and choose whether you want to display all routes advertised to the specified neighbor, all routes received from the specified neighbor or all received and accepted routes from the specified neighbor.
+  - Example:
+  ```
+  admin@sonic:~$ show ipv6 bgp neighbors fc00::72 advertised-routes
+
+  admin@sonic:~$ show ipv6 bgp neighbors fc00::72 received-routes
+
+  admin@sonic:~$ show ipv6 bgp neighbors fc00::72 routes
   ```
 
 ### Application Layer
