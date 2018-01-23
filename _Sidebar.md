@@ -14,6 +14,7 @@
   * [[Porting Guide]]
   * [[Testing Guide]]
   * [[Developing Guide]]
+  * [[Upgrading SONiC kernel to 3.16.0‐5 or later versions]]
 * [[Features and Roadmap]]
 * [Report Issues](https://github.com/Azure/SONiC/issues)
 * Presentations
