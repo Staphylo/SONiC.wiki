@@ -15,11 +15,11 @@ to upgrade SONiC to Linux kernel 3.16.0-5.
 
 1. Upgrade base image to Linux kernel 3.16.0-5
 
-2. Upgrade ASIC drivers to Linux kernel 3.16.0-5
+2. Upgrade ASIC drivers to Linux kernel 3.16.0-5, since kernel ABI bump means that all the modules need to be rebuilt against the updated kernel ([link](https://askubuntu.com/questions/31338/what-is-an-kernel-update-with-bump-abi/31354#31354))
 
-3. Upgrade ASIC SDK/SAI to Linux kernel 3.16.0-5
+<!--- 3. Upgrade ASIC SDK/SAI to Linux kernel 3.16.0-5 --->
 
-4. Upgrade platform drivers (sensors/led/fan/...) to Linux kernel 3.16.0-5
+3. Upgrade platform drivers (sensors/led/fan/...) to Linux kernel 3.16.0-5
 
 # Progress
 
@@ -35,40 +35,41 @@ What has been done so far
 
    - [Pull Request](https://github.com/Azure/sonic-buildimage/pull/1294)
    - [Binary](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all-pr/1553/)
+   - Tested the basic Linux operations on one Mellanox platform, no SONiC operations tested
 
-3. Tested the basic Linux operation with the base image on one Mellanox platform.
-
-   - [Binary](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all-pr/1553/)
-
-4. Tested the basic Linux operation and recompiled Opennsl on one Broadcom platform
+4. Recompiled Opennsl
 
    - [Binary](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all-pr/1553/)
+   - Tested the SONiC operations and on one Broadcom platform
 
 5. Built several open source kernel modules (igb/ixgb) with Linux kernel 3.16.0-5
 
    - [Pull Request](https://github.com/Azure/sonic-buildimage/pull/1294)
 
-## Ongoing source code and images
+# Ongoing source code and images
 
 - Target SONiC branch is an [personal branch](https://github.com/qiluo-msft/sonic-buildimage/tree/qiluo/linux-image-3.16.0-5).
-- Testing SONiC image is at the 'Details' links in pull request checks [here](https://github.com/Azure/sonic-buildimage/pull/1294).
-
-## Limitation
-
-- None of platform drivers/SDK/SAI has been ported to 3.16.0-5.
-
-# Timeline
-
-- Target finish within one month after Debian releases security patch
-
-  - CVE-2017-5754 releases on Jan 8, 2018
-  - To be updated for future fixes
+- Testing SONiC images are built in the [pull request] (https://github.com/Azure/sonic-buildimage/pull/1294) webpage. You may find it at the 'Details' links, or in the popup menu when you click the ✔ or ✘ symbol after the last commit
 
 # Development model
 
-- Pull request against the target SONiC branch before it is merged into Azure:master. Review will happens on the personal repo
+1. New contributions should be submitted against above personal branch, so merged contributions will appear in above pull request  and trigger pull request build automatically. You can think this as pull request to pull request.
+2. Reviewing and merging will happens on the personal repo
+3. The branch will be periodically (1~2 weeks) or on-demand rebased to Azure:master to sync with latest development
+4. The branch will be merged to Azure:master after majority of vendors verify their contribution works
 
-- The branches will be periodically (1~2 weeks) or on-demand rebased to Azure:master to sync with latest development.
+<!--- 
+## Limitation
+
+- None of platform drivers/SDK/SAI has been ported to 3.16.0-5.
+-->
+
+# Timeline
+
+- Target finish within one month after Debian releases security patch, if the patch results in kernel version bump
+
+  - CVE-2017-5754 releases on Jan 8, 2018
+  - To be updated for future fixes
 
 # Call for Action
 
