@@ -1,10 +1,12 @@
 # Motivation
 
-Meltdown is a hardware vulnerability affecting Intel x86 microprocessors and some ARM-based microprocessors. It allows a rogue process to read any kernel memory, even when it is not authorized to do so. Meltdown affects a wide range of systems. At the time of disclosure, this included all devices running any but the most recent and patched versions of iOS, Linux, macOS, or Windows.
+Recnet vulnerabilities in Linux kernel including [Meltdown and Spectre](https://spectreattack.com/) will probably leak passwords and sensitive data.
 
-Debian has addressed one of the three known Meltdown attack vectors, CVE-2017-5754 for Linux kernel 3.16.0-5. As for the other two, CVE-2017-5715 and CVE-2017-5753, Debian is still open for attack. Check the [latest status](https://security-tracker.debian.org/tracker/source-package/linux).
+1. Meltdown is a hardware vulnerability affecting Intel x86 microprocessors and some ARM-based microprocessors. It allows a rogue process to read any kernel memory, even when it is not authorized to do so. Debian has addressed the known Meltdown attack vectors, CVE-2017-5754 in Linux kernel 3.16.0-5.
 
-SONiC is currently based on Debian Linux kernel 3.16.0-4 and has this vulnerability. To make SONiC switches secure in large scale cloud service, we should take prompt action to upgrade its kernel to latest kernel version and keep following possible future version for security kernel patches.
+2. Spectre breaks the isolation between different applications. CVE-2017-5715 and CVE-2017-5753 are the official references to Spectre. Debian is still open for this attack. Check the [latest status](https://security-tracker.debian.org/tracker/source-package/linux).
+
+SONiC is currently based on Debian Linux kernel 3.16.0-4 and has these vulnerabilities. To make SONiC switches secure in large scale cloud environment, we should take prompt actions to upgrade its kernel to latest kernel version and keep following up with future versions for security kernel patches.
 
 # Approach
 
@@ -12,26 +14,44 @@ SONiC uses Debian Linux kernel 3.16.0-4 for both base image and containers. Ther
 to upgrade SONiC to Linux kernel 3.16.0-5.
 
 1. Upgrade base image to Linux kernel 3.16.0-5
- 
-   Since all docker containers in the same SONiC switch shares the unique host Linux kernel, we should first upgrade base image kernel.
 
-2. Upgrade platform drivers to Linux kernel 3.16.0-5
+2. Upgrade ASIC drivers to Linux kernel 3.16.0-5
 
-3. Upgrade platform SDK/SAI to Linux kernel 3.16.0-5
+3. Upgrade ASIC SDK/SAI to Linux kernel 3.16.0-5
+
+4. Upgrade platform drivers (sensors/led/fan/...) to Linux kernel 3.16.0-5
 
 # Progress
 
 What has been done so far
 
-- Build Debian Linux kernel 3.16.0-5
-- Build a base image with Linux kernel 3.16.0-5
-- Test the basic Linux operation with the base image on Mellanox platform
-- Build several platform independent kernel modules with Linux kernel 3.16.0-5
+1. Built Debian Linux kernel 3.16.0-5.
 
-## Source code and Image
+   - [Code](https://github.com/Azure/sonic-linux-kernel/commit/02b5c0b08f5812d1d7af98f77dfdb2bb11ad1991)
+   - [Build log](https://sonic-jenkins.westus2.cloudapp.azure.com/job/common/job/linux-kernel-build/37/consoleFull)
+   - [Binary](https://sonic-jenkins.westus2.cloudapp.azure.com/job/common/job/linux-kernel-build/37/)
 
-- new SONiC branch is at [here](https://github.com/qiluo-msft/sonic-buildimage/tree/qiluo/linux-image-3.16.0-5).
-- new SONiC image is at the 'Details' links in pull request checks [here](https://github.com/Azure/sonic-buildimage/pull/1294).
+2. Built a base image with Linux kernel 3.16.0-5
+
+   - [Pull Request](https://github.com/Azure/sonic-buildimage/pull/1294)
+   - [Binary](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all-pr/1553/)
+
+3. Tested the basic Linux operation with the base image on one Mellanox platform.
+
+   - [Binary](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all-pr/1553/)
+
+4. Tested the basic Linux operation and recompiled Opennsl on one Broadcom platform
+
+   - [Binary](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all-pr/1553/)
+
+5. Built several open source kernel modules (igb/ixgb) with Linux kernel 3.16.0-5
+
+   - [Pull Request](https://github.com/Azure/sonic-buildimage/pull/1294)
+
+## Ongoing source code and images
+
+- Target SONiC branch is an [personal branch](https://github.com/qiluo-msft/sonic-buildimage/tree/qiluo/linux-image-3.16.0-5).
+- Testing SONiC image is at the 'Details' links in pull request checks [here](https://github.com/Azure/sonic-buildimage/pull/1294).
 
 ## Limitation
 
@@ -40,12 +60,14 @@ What has been done so far
 # Timeline
 
 - Target finish within one month after Debian releases security patch
+
   - CVE-2017-5754 releases on Jan 8, 2018
   - To be updated for future fixes
 
 # Development model
 
-- Pull request against the new SONiC branch before it is merged into Azure:master
+- Pull request against the target SONiC branch before it is merged into Azure:master. Review will happens on the personal repo
+
 - The branches will be periodically (1~2 weeks) or on-demand rebased to Azure:master to sync with latest development.
 
 # Call for Action
