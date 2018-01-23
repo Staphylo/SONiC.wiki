@@ -276,15 +276,15 @@ ACL and mirroring related configuration are defined in **MIRROR_SESSION**, **ACL
         }
     },
     "ACL_TABLE": {
-         "data_acl": {
+         "DATAACL": {
             "policy_desc" : "data_acl",
             "type": "l3",
-            "port": [
+            "ports": [
                 "Ethernet0", 
                 "Ethernet4", 
                 "Ethernet8", 
                 "Ethernet12"
-            ], 
+            ] 
         }
     },
 ```
