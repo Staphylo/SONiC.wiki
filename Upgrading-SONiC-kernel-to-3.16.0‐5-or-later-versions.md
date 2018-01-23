@@ -56,7 +56,7 @@ What has been done so far
 1. New contributions should be submitted against above personal branch, so merged contributions will appear in above pull request  and trigger pull request build automatically. You can think this as pull request to pull request.
 2. Reviewing and merging will happens on the personal repo
 3. The branch will be periodically (1~2 weeks) or on-demand rebased to Azure:master to sync with latest development
-4. The branch will be merged to Azure:master after majority of vendors verify their contribution works
+4. The branch will be merged to Azure:master after the majority of vendors verify their contributions working
 
 <!--- 
 ## Limitation
@@ -73,18 +73,17 @@ What has been done so far
 
 # Call for Action
 
-- Porting ASIC drivers/SDK/SAI to Linux kernel 3.16.0-5
+- Porting ASIC drivers to Linux kernel 3.16.0-5
   - ASIC vendors please submit PR against the [personal branch](https://github.com/qiluo-msft/sonic-buildimage/tree/qiluo/linux-image-3.16.0-5)
-  - Microsoft will review and merge to the personal branch
-  - ASIC vendors please wait the pull request build ready on [webpage](https://github.com/Azure/sonic-buildimage/pull/1294)
-  - ASIC vendors please fetch the new image at the 'Details' links in pull request checks [here](https://github.com/Azure/sonic-buildimage/pull/1294).
-  - ASIC vendors please test the new image
-  - Microsoft will merge the personal branch to Azure:master
+  - Microsoft will review and merge PR to the personal branch in personal repo
+  - ASIC vendors please wait the original [pull request](https://github.com/Azure/sonic-buildimage/pull/1294) build ready
+  - ASIC vendors please fetch the newly built image in orignal [pull request](https://github.com/Azure/sonic-buildimage/pull/1294) page.
+  - ASIC vendors please validate the new image
 
 - Porting other platform drivers to Linux kernel 3.16.0-5
   - Platform vendors please submit PR against the [personal branch](https://github.com/qiluo-msft/sonic-buildimage/tree/qiluo/linux-image-3.16.0-5)
-  - Microsoft will review and merge to Azure:master
-  - Platform vendors please wait the pull request build ready on [webpage](https://github.com/Azure/sonic-buildimage/pull/1294)
-  - Platform vendors please fetch the new image at the 'Details' links in pull request checks [here](https://github.com/Azure/sonic-buildimage/pull/1294).
-  - Platform vendors please test the new image
-  - Microsoft will merge the personal branch to Azure:master
+  - Microsoft will review and merge PR to the personal branch in personal repo
+  - Platform vendors please wait the original [pull request](https://github.com/Azure/sonic-buildimage/pull/1294) build ready
+  - Platform vendors please fetch the newly built image in orignal [pull request](https://github.com/Azure/sonic-buildimage/pull/1294) page.
+  - Platform vendors please validate the new image
+
