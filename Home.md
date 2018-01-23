@@ -20,6 +20,7 @@ SONiC is an open source project for network routers and switches.
 * [[Porting Guide]]
 * [[Testing Guide]]
 * [[Developing Guide]]
+* [[Upgrading SONiC kernel to 3.16.0‐5 or later versions]]
 
 ### Report Issues
 
