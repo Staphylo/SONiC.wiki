@@ -1,6 +1,6 @@
 # Motivation
 
-Recnet vulnerabilities in Linux kernel including [Meltdown and Spectre](https://spectreattack.com/) will probably leak passwords and sensitive data.
+Recent vulnerabilities in Linux kernel including [Meltdown and Spectre](https://spectreattack.com/) will probably leak passwords and sensitive data.
 
 1. Meltdown is a hardware vulnerability affecting Intel x86 microprocessors and some ARM-based microprocessors. It allows a rogue process to read any kernel memory, even when it is not authorized to do so. Debian has addressed the known Meltdown attack vectors, CVE-2017-5754 in Linux kernel 3.16.0-5.
 
