@@ -17,43 +17,37 @@ The SONiC Clear FDB CLI shall provide a user interface to clear All the dynamic 
  
 ## 2. CLI Design ##
 Generally, this CLI will be implemented by the following approach:
-	
-1. Make syncd subscribe to a new notification channel "FLUSHFDBREQUEST" of ASIC_DB, in the main loop of syncd add a branch to handle this notification. On receiving this notification syncd will call related SAI API to flush the FDB. 
 
-2. When cli executed,  cli utility will connect to ASIC_DB and publish the notification via "FLUSHFDBREQUEST" channel. 
+1. When CLI command executed, CLI utility will connect to APPL_DB and publish a notification via "FLUSHFDBREQUEST" channel.
 
-### 2.1 Syncd extension for the new notification ###
+2. Add a NotificationConsumer to FdbOrch of Orchagent, which subscribe to a new notification channel "FLUSHFDBREQUEST" of APPL_DB. When FdbOrch received this notification it will call the flush FDB API which provided by sairedis. 
 
+3. On the FDB flush event callback, syncd will update the ASIC_DB to remove all the FDB entries.
 
+4. On the FDB flush event callback, FdbOrch will update the internal data structure "m_entries".  
 
-1. Add a new notification channel in ASIC_DB
+### 2.1 FdbOrch extension for the new notification ###
 
-    `std::shared_ptr<swss::NotificationConsumer> flushfdbRequest = std::make_shared<swss::NotificationConsumer>(dbAsic.get(), "FLUSHFDBREQUEST");`
+1. Add a new NotificationConsumer to FdbOrch
 
-2. Make syncd listen to this channel
+        auto consumer = new NotificationConsumer(db, "FLUSHFDBREQUEST")
+        auto fdbNotification = new Notifier(consumer, this);
+        Orch::addExecutor("", fdbNotification);
 
-    `s.addSelectable(flushfdbRequest.get());`
+2. Add a new doTask function to FdbOrch to handle this notification
 
-3. In the main loop of syncd handle this notification accordingly
+        void FdbOrch::doTask(NotificationConsumer& consumer);
 
-        else if (sel == flushfdbRequest.get())
-        {
-            handleFlushfdbRequest(*flushfdbRequest);
-        }
+3. In the "update" function of FdbOrch revise the handling for FLUSH event.
 
-4. In this handler related SAI API will be called to trigger the FDB flush  
+### 2.2 Syncd extension for the new notification ###
 
-        sai_attribute_t attr;
-        attr.id = SAI_FDB_FLUSH_ATTR_ENTRY_TYPE;
-        attr.value.s32 = SAI_FDB_FLUSH_ENTRY_TYPE_DYNAMIC;
-        sai_metadata_sai_fdb_api->flush_fdb_entries(0, 1, &attr);
-
-5. Function *redisPutFdbEntryToAsicView* which to update fdb entries of ASIC\_DB on receiving fdb_event callback will be revised for a bug in the hadnling SAI\_FDB\_EVENT\_FLUSHED event.
+In function *redisPutFdbEntryToAsicView*, revise the handling of the FLUSH event, remove all the dynamic FDB entries from the ASIC_DB. 
 
 
-### 2.2 New "sonic-clear fdb" CLI command design ###
+### 2.3 New "sonic-clear fdb" CLI command design ###
 
-1. Implement a new python script in "sonic-utilities/script" named "fdbclear", in this script will connect to the ASIC_DB and send out notification.
+1. Implement a new python script in "sonic-utilities/script" named "fdbclear", in this script will connect to the APPL_DB and send out notification.
 
 2. clear fdb CLI interface
 
@@ -98,7 +92,7 @@ Generally, this CLI will be implemented by the following approach:
 
 ### 2.3 Flows ###
 
-![](https://github.com/keboliu/SONiC/blob/gh-pages/images/sonic-clear-fdb-cli-flow.png)
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/sonic-clear-fdb-cli-flow.png)
 
 ## 3. Open Questions ##
 
