@@ -23,7 +23,7 @@ Please find testlab setup instructions [here](https://github.com/Azure/sonic-mgm
      [Detailed instruction of sonic-mgmt docker](https://github.com/Azure/sonic-mgmt/blob/master/ansible/doc/README.testbed.Setup.md)
 
   ### Tests that you may run to validate SONiC switch features of your platform 
-   * [Test List](https://github.com/Azure/sonic-mgmt/blob/master/ansible/roles/test/tasks/sonic.yml)
+   * [Test List](https://github.com/Azure/sonic-mgmt/blob/master/ansible/roles/test/vars/testcases.yml)
    * Command to run tests:
 
            ansible-playbook -i lab --limit your-dut-name test_sonic.yml --tags your-test-tag1,test-tag-2
