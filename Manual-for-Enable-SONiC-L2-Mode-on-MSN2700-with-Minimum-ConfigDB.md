@@ -26,7 +26,7 @@ SONiC shall be installed on the MSN2700 DUT and it shall be running error free.
 
 4. By now all the front panel interfaces are added to VLAN 1000 as untagged port and ready for L2 traffic.
 
-5. After test, use the command line "sonic-clear fdb all" to clear up the FDB(CLI under implementation).
+5. After test, use the command line "sonic-clear fdb all" to clear up the FDB.
 
 ## 3. Content of the Minimum ConfigDB json file ##
 
