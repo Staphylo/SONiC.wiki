@@ -43,6 +43,6 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | Port breakout                      |
 |              |              |             | Dynamic ACL Upgrade                |
 |              |              |             | SWSS Unit Test Framework (best effort)|
-|              |              |             | CobfigDB framework                 |
+|              |              |             | ConfigDB Framework                 |
 | SONiC.201803 | 03/15/18     | 1.2         | Critical Resource Monitoring       |
 |              |              |             | TBD                                |
