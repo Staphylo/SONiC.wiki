@@ -64,14 +64,14 @@ The following tables to be added to the
 	    },
 	    "BUFFER_PROFILE": {
 	        "ingress_lossless_profile0": {
-	            "pool": "[BUFFER_POOL_TABLE:ingress_lossless_pool0]",
+	            "pool": "[BUFFER_POOL:ingress_lossless_pool0]",
 	            "xon": "18432",
 	            "xoff": "76800",
 	            "size": "113664",
 	            "static_th": "0"
 	        },
 	        "ingress_lossless_profile1": {
-	            "pool":"[BUFFER_POOL_TABLE:ingress_lossless_pool1]",
+	            "pool":"[BUFFER_POOL:ingress_lossless_pool1]",
 	            "xon":"18432",
 	            "xoff":"76800",
 	            "size":"113664",
@@ -117,13 +117,13 @@ The following tables to be added to the
 
         "BUFFER_PG": {
             "Ethernet0:3-4": {
-            	"profile" : "[BUFFER_PROFILE_TABLE:pg_lossless_100G_300m_profile]"
+            	"profile" : "[BUFFER_PROFILE:pg_lossless_100G_300m_profile]"
             }
         }
 	
-        "BUFFER_PROFILE_TABLE": {
+        "BUFFER_PROFILE": {
             "pg_lossless_100G_300m_profile": {
-	            "pool":"[BUFFER_POOL_TABLE:ingress_lossless_pool]",
+	            "pool":"[BUFFER_POOL:ingress_lossless_pool]",
 	            "xon":"18432",
 	            "xoff":"165888",
 	            "size":"184320",
