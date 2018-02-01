@@ -95,8 +95,8 @@ The following tables to be added to the
 	}
 - look-up table for mapping speed and cable length to pg buffer profiles  
 
-		\# PG lossless profiles.
-		\# speed cable sizexon  xoff threshold
+		# PG lossless profiles.
+		# speed cable sizexon  xoff threshold
 		10000  5m   34816  18432 16384  0
 		  25000  5m   34816  18432 16384  0
 		  40000  5m   34816  18432 16384  0
@@ -115,23 +115,21 @@ The following tables to be added to the
 
 - Profile and port to profile mapping for each port (created by Buffer Manager)
 
-	    {
-	        "BUFFER_PG_TABLE:Ethernet0:3-4": {
-	            "profile" : "[BUFFER_PROFILE_TABLE:pg_lossless_100G_300m_profile]"
-	        },
-	        "OP": "SET"
-	    }
+        "BUFFER_PG": {
+            "Ethernet0:3-4": {
+            	"profile" : "[BUFFER_PROFILE_TABLE:pg_lossless_100G_300m_profile]"
+            }
+        }
 	
-	    {
-	        "BUFFER_PROFILE_TABLE:pg_lossless_100G_300m_profile": {
+        "BUFFER_PROFILE_TABLE": {
+            "pg_lossless_100G_300m_profile": {
 	            "pool":"[BUFFER_POOL_TABLE:ingress_lossless_pool]",
 	            "xon":"18432",
 	            "xoff":"165888",
 	            "size":"184320",
 	            "dynamic_th":"1"
-	        },
-	        "OP": "SET"
-	    }
+            }
+        }
 
 ### 3.3 Buffers Template
 To make the buffers configuration more flexible and adjustable to different configurations it will be partially implemented as a template. The following parts is implemented in the template:
