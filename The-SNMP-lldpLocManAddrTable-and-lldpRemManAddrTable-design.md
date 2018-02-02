@@ -109,9 +109,9 @@ The following counters should be supported in the SNMP agent:
 # 3 Modules Design
 ## 3.1 Modules that need to be updated
 ### 3.1.1 SNMP agent
-The new MIBs with appropriate MIB updaters should be implemented for PFC and Queue counters.
-- The ciscoPfcExtMIB MIB for PFC counters. 
-- The ciscoSwitchQosMIB MIB for Queue counters. 
+The "ieee802_1ab.py" MIB should be extended with a following tables:
+- lldpLocManAddrTable. The new MIB updater should be implemented. 
+- lldpRemManAddrTable. The new MIB updater should be implemented.  
 
 # 4 Flows
 ## 4.1 Update the ports and queues counters
