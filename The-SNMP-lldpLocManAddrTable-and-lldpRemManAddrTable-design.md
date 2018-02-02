@@ -115,7 +115,6 @@ The "ieee802_1ab.py" MIB should be extended with a following tables:
 
 # 4 Flows
 ## 4.1 Update the ports and queues counters
-![](https://github.com/Azure/SONiC/blob/gh-pages/images/snmp_hdl/update_port_and_queue_counters.png)
 
 # 5 Unit tests
 ## 5.1 The lldpLocManAddrTable unit tests
