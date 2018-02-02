@@ -86,7 +86,7 @@ The following OIDs should be supported in the SNMP agent:
 | 1.0.8802.1.1.2.1.3.8                | lldpLocManAddrTable            |                                              |
 
 
-## 2.1 The lldpRemManAddrTable requirements
+## 2.2 The lldpRemManAddrTable requirements
 | OID                                      | SNMP counter           | Expected result                              |
 |------------------------------------------|------------------------|----------------------------------------------|
 | 1.0.8802.1.1.2.1.4.2  | lldpRemManAddrTable            |                                              |
