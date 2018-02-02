@@ -21,8 +21,8 @@
       * [1.2.7 SAI (Redis and Switch)](#127-sai-redis-and-switch)
 
   * [2 Requirements](#2-requirements)
-    * [2.1 The lldpLocManAddrTable requirements](#21-pfc-counters-requirements)
-    * [2.2 The lldpRemManAddrTable requirements](#22-queue-counters-requirements)
+    * [2.1 The lldpLocManAddrTable requirements](#21-the-lldplocmanaddrtable-requirements)
+    * [2.2 The lldpRemManAddrTable requirements](#22-the-lldpremmanaddrtable-requirements)
 
   * [3 Modules Design](#3-modules-design)
     * [3.1 Modules that need to be updated](#31-modules-that-need-to-be-updated)
@@ -32,8 +32,8 @@
     * [4.1 Update the ports and queues counters](#41-update-the-ports-and-queues-counters)
 
   * [5 Unit tests](#5-unit-tests)
-    * [5.1 The lldpLocManAddrTable unit tests](#51-the-lldpLocManAddrTable-unit-tests)
-    * [5.2 The lldpRemManAddrTable unit tests](#52-the-lldpLocManAddrTable-unit-tests)
+    * [5.1 The lldpLocManAddrTable unit tests](#51-the-lldplocmanaddrtable-unit-tests)
+    * [5.2 The lldpRemManAddrTable unit tests](#52-the-lldplLocmanaddrtable-unit-tests)
 
   * [6 Open Questions](#6-open-questions)
 
