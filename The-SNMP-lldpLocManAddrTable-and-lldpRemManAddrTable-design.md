@@ -94,9 +94,15 @@ The following OIDs should be supported in the SNMP agent:
 
 
 ## 2.2 The lldpRemManAddrTable requirements
-| OID                                      | SNMP counter           | Expected result                              |
+| OID                                      | SNMP counter           | Description                             |
 |------------------------------------------|------------------------|----------------------------------------------|
-| 1.0.8802.1.1.2.1.4.2  | lldpRemManAddrTable            |                                              |
+| 1.0.8802.1.1.2.1.4.2  | lldpRemManAddrTable |   |
+| 1.0.8802.1.1.2.1.4.2.1 | lldpRemManAddrTable |   |
+| 1.0.8802.1.1.2.1.4.2.1.1 | lldpRemManAddrSubtype | The type of management address identifier encoding used in the associated 'lldpRemManagmentAddr' object |
+| 1.0.8802.1.1.2.1.4.2.1.2 | lldpRemManAddr | The string value used to identify the management address component associated with the remote system. The purpose of this address is to contact the management entity |
+| 1.0.8802.1.1.2.1.4.2.1.3 | lldpRemManAddrIfSubtype | The enumeration value that identifies the interface numbering method used for defining the interface number, associated with the remote system |
+| 1.0.8802.1.1.2.1.4.2.1.4 | lldpRemManAddrIfId | The integer value used to identify the interface number regarding the management address component associated with the remote system |
+| 1.0.8802.1.1.2.1.4.2.1.5 | lldpRemManAddrOID | The OID value used to identify the type of hardware component or protocol entity associated with the management address advertised by the remote system agent |
 
 # 3 Modules Design
 ## 3.1 Modules that need to be updated
