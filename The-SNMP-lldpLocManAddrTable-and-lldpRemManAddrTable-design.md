@@ -81,7 +81,7 @@ An unified API which represent the switch state as a set of objects. In SONiC re
 # 2 Requirements
 The following OIDs should be supported in the SNMP agent:
 ## 2.1 The lldpLocManAddrTable requirements
-| OID                                      | SNMP counter           | Expected result                              |
+| OID                                      | SNMP counter           | Description                              |
 |------------------------------------------|------------------------|----------------------------------------------|
 | 1.0.8802.1.1.2.1.3.8 | lldpLocManAddrTable |   |
 | 1.0.8802.1.1.2.1.3.8.1 | lldpLocManAddrEntry |   |
