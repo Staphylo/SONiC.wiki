@@ -101,8 +101,17 @@ The following OIDs should be supported in the SNMP agent:
 | 1.0.8802.1.1.2.1.3.8.1.5| lldpLocManAddrIfId | The integer value used to identify the interface number regarding the management address component associated with the local system. |
 | 1.0.8802.1.1.2.1.3.8.1.6| lldpLocManAddrOID | The OID value used to identify the type of hardware component or protocol entity associated with the management address advertised by the local system agent. |
 
+## 2.3 The lldpRemTable requirements
+| OID                                      | SNMP counter           | Description                              |
+|------------------------------------------|------------------------|----------------------------------------------|
+| 1.0.8802.1.1.2.1.4.1 | lldpRemTable | |
+| 1.0.8802.1.1.2.1.4.1.1 | lldpRemEntry | |
+| 1.0.8802.1.1.2.1.4.1.1.2 | lldpRemLocalPortNum | The index value used to identify the port component associated with this entry. The lldpRemLocalPortNum identifies the port on which the remote system information is received |
+| 1.0.8802.1.1.2.1.4.1.1.3 | lldpRemIndex | This object represents an arbitrary local integer value used by this agent to identify a particular connection instance, unique only for the indicated remote system |
+| 1.0.8802.1.1.2.1.4.1.1.11 | lldpRemSysCapSupported | The bitmap value used to identify which system capabilities are supported on the remote system |
+| 1.0.8802.1.1.2.1.4.1.1.12 | lldpRemSysCapEnabled | The bitmap value used to identify which system capabilities are enabled on the remote system |
 
-## 2.3 The lldpRemManAddrTable requirements
+## 2.4 The lldpRemManAddrTable requirements
 | OID                                      | SNMP counter           | Description                             |
 |------------------------------------------|------------------------|----------------------------------------------|
 | 1.0.8802.1.1.2.1.4.2  | lldpRemManAddrTable |   |
