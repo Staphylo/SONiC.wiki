@@ -23,8 +23,8 @@
   * [2 Requirements](#2-requirements)
     * [2.1 The lldpLocPortTable requirements](#21-the-lldplocporttable-requirements)
     * [2.2 The lldpLocManAddrTable requirements](#22-the-lldplocmanaddrtable-requirements)
-    * [2.3 The lldpRemTable requirements](#21-the-lldpremtable-requirements)
-    * [2.4 The lldpRemManAddrTable requirements](#22-the-lldpremmanaddrtable-requirements)
+    * [2.3 The lldpRemTable requirements](#23-the-lldpremtable-requirements)
+    * [2.4 The lldpRemManAddrTable requirements](#24-the-lldpremmanaddrtable-requirements)
 
   * [3 Modules Design](#3-modules-design)
     * [3.1 Modules that need to be updated](#31-modules-that-need-to-be-updated)
