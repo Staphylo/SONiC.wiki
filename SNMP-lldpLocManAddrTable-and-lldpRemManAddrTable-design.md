@@ -80,7 +80,16 @@ Reads SAI DB data (SAI objects) and performs appropriate calls to Switch SAI.
 An unified API which represent the switch state as a set of objects. In SONiC represented in two implementations - SAI DB frontend and ASIC SDK wrapper.
 # 2 Requirements
 The following OIDs should be supported in the SNMP agent:
-## 2.1 The lldpLocManAddrTable requirements
+## 2.1 The lldpLocPortTable requirements
+| OID                                      | SNMP counter           | Description                              |
+|------------------------------------------|------------------------|----------------------------------------------|
+| 1.0.8802.1.1.2.1.3.7 | lldpLocPortTable | |
+| 1.0.8802.1.1.2.1.3.7.1 | lldpLocPortEntry | |
+| 1.0.8802.1.1.2.1.3.7.1.1 | lldpLocPortNum | lldpLocPortTable | The index value used to identify the port component (contained in the local chassis with the LLDP agent) associated with this entry |
+| 1.0.8802.1.1.2.1.3.7.1.2 | lldpLocPortIdSubtype | The type of port identifier encoding used in the associated 'lldpLocPortId' object |
+| 1.0.8802.1.1.2.1.3.7.1.4 | lldpLocPortDesc | The string value used to identify the 802 LAN station's port description associated with the local system. If the local agent supports IETF RFC 2863, lldpLocPortDesc object should have the same value of ifDescr object |
+
+## 2.2 The lldpLocManAddrTable requirements
 | OID                                      | SNMP counter           | Description                              |
 |------------------------------------------|------------------------|----------------------------------------------|
 | 1.0.8802.1.1.2.1.3.8 | lldpLocManAddrTable |   |
@@ -93,7 +102,7 @@ The following OIDs should be supported in the SNMP agent:
 | 1.0.8802.1.1.2.1.3.8.1.6| lldpLocManAddrOID | The OID value used to identify the type of hardware component or protocol entity associated with the management address advertised by the local system agent. |
 
 
-## 2.2 The lldpRemManAddrTable requirements
+## 2.3 The lldpRemManAddrTable requirements
 | OID                                      | SNMP counter           | Description                             |
 |------------------------------------------|------------------------|----------------------------------------------|
 | 1.0.8802.1.1.2.1.4.2  | lldpRemManAddrTable |   |
