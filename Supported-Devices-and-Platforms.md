@@ -2,9 +2,9 @@ Following is the list of platforms that support SONiC. Last updated Feb 2017.
 
 | Switch Vendor  | Switch SKU  | ASIC Vendor       | Swich ASIC        | Port Configuration  | SONiC Image | 
 |----------|-------------------|-------------------|-------------------|---------------------|------------------------|
-| Arista   | 7050QX-32         | Broadcom          | Trident2          |  32x40G             | [SONiC-Aboot-Broadcom](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-aboot-all/lastSuccessfulBuild/artifact/target/sonic-aboot-broadcom.swi)<sup>2</sup>             |
-| Arista   | 7050QX-32S        | Broadcom         | Trident2          |  32x40G             | [SONiC-Aboot-Broadcom](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-aboot-all/lastSuccessfulBuild/artifact/target/sonic-aboot-broadcom.swi)             |
-| Arista   | 7060CX-32S        | Broadcom         | Tomahawk          |  32x100G            | [SONiC-Aboot-Broadcom](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-aboot-all/lastSuccessfulBuild/artifact/target/sonic-aboot-broadcom.swi)             |
+| Arista   | 7050QX-32         | Broadcom          | Trident2          |  32x40G             | [SONiC-Aboot-Broadcom](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all/lastSuccessfulBuild/artifact/target/sonic-aboot-broadcom.swi)<sup>2</sup>             |
+| Arista   | 7050QX-32S        | Broadcom         | Trident2          |  32x40G             | [SONiC-Aboot-Broadcom](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all/lastSuccessfulBuild/artifact/target/sonic-aboot-broadcom.swi)             |
+| Arista   | 7060CX-32S        | Broadcom         | Tomahawk          |  32x100G            | [SONiC-Aboot-Broadcom](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all/lastSuccessfulBuild/artifact/target/sonic-aboot-broadcom.swi)             |
 | Barefoot | Wedge 100BF-65X   | Barefoot         | Tofino-T10-064Q   | 65x100G        | |
 | Barefoot | Wedge 100BF-32X   | Barefoot         | Tofino-T10-032D   | 32x100G        | |
 | Barefoot | SONiC-P4          | Barefoot         | P4 Emulated       | Configurable        | [SONiC-P4](https://sonic-jenkins.westus2.cloudapp.azure.com/job/p4/job/buildimage-p4-all/)
