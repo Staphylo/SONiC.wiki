@@ -87,7 +87,7 @@ The following OIDs should be supported in the SNMP agent:
 |------------------------------------------|------------------------|----------------------------------------------|
 | 1.0.8802.1.1.2.1.3.7 | lldpLocPortTable | |
 | 1.0.8802.1.1.2.1.3.7.1 | lldpLocPortEntry | |
-| 1.0.8802.1.1.2.1.3.7.1.1 | lldpLocPortNum | lldpLocPortTable | The index value used to identify the port component (contained in the local chassis with the LLDP agent) associated with this entry |
+| 1.0.8802.1.1.2.1.3.7.1.1 | lldpLocPortNum | The index value used to identify the port component (contained in the local chassis with the LLDP agent) associated with this entry |
 | 1.0.8802.1.1.2.1.3.7.1.2 | lldpLocPortIdSubtype | The type of port identifier encoding used in the associated 'lldpLocPortId' object |
 | 1.0.8802.1.1.2.1.3.7.1.4 | lldpLocPortDesc | The string value used to identify the 802 LAN station's port description associated with the local system. If the local agent supports IETF RFC 2863, lldpLocPortDesc object should have the same value of ifDescr object |
 
