@@ -85,12 +85,12 @@ The following OIDs should be supported in the SNMP agent:
 |------------------------------------------|------------------------|----------------------------------------------|
 | 1.0.8802.1.1.2.1.3.8 | lldpLocManAddrTable |   |
 | 1.0.8802.1.1.2.1.3.8.1 | lldpLocManAddrEntry |   |
-| 1.0.8802.1.1.2.1.3.8.1.1.ifindex | lldpLocManAddrSubtype | The type of management address identifier encoding used in the associated 'lldpLocManagmentAddr' object |
-| 1.0.8802.1.1.2.1.3.8.1.2.ifindex | lldpLocManAddr | The string value used to identify the management address component associated with the local system. The purpose of this address is to contact the management entity.  |
-| 1.0.8802.1.1.2.1.3.8.1.3.ifindex | lldpLocManAddrLen | The total length of the management address subtype and the management address fields in LLDPDUs transmitted by the local LLDP agent. |
-| 1.0.8802.1.1.2.1.3.8.1.4.ifindex | lldpLocManAddrIfSubtype | The enumeration value that identifies the interface numbering method used for defining the interface number, associated with the local system |
-| 1.0.8802.1.1.2.1.3.8.1.5.ifindex | lldpLocManAddrIfId | The integer value used to identify the interface number regarding the management address component associated with the local system. |
-| 1.0.8802.1.1.2.1.3.8.1.6.ifindex | lldpLocManAddrOID | The OID value used to identify the type of hardware component or protocol entity associated with the management address advertised by the local system agent. |
+| 1.0.8802.1.1.2.1.3.8.1.1| lldpLocManAddrSubtype | The type of management address identifier encoding used in the associated 'lldpLocManagmentAddr' object |
+| 1.0.8802.1.1.2.1.3.8.1.2| lldpLocManAddr | The string value used to identify the management address component associated with the local system. The purpose of this address is to contact the management entity.  |
+| 1.0.8802.1.1.2.1.3.8.1.3| lldpLocManAddrLen | The total length of the management address subtype and the management address fields in LLDPDUs transmitted by the local LLDP agent. |
+| 1.0.8802.1.1.2.1.3.8.1.4| lldpLocManAddrIfSubtype | The enumeration value that identifies the interface numbering method used for defining the interface number, associated with the local system |
+| 1.0.8802.1.1.2.1.3.8.1.5| lldpLocManAddrIfId | The integer value used to identify the interface number regarding the management address component associated with the local system. |
+| 1.0.8802.1.1.2.1.3.8.1.6| lldpLocManAddrOID | The OID value used to identify the type of hardware component or protocol entity associated with the management address advertised by the local system agent. |
 
 
 ## 2.2 The lldpRemManAddrTable requirements
