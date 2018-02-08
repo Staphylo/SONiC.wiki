@@ -134,7 +134,8 @@ The LLDP sync daemon should be extended to parse and update the following inform
 - remote management address info
 
 ## 3.2 APP DB
-The LLDP_ENTRY_TABLE table should be extended for each port with following keys:
+The LLDP_ENTRY_TABLE table should be extended with following keys:
+
 | Key                   | Value                   | 
 |:---------------------:|:-----------------------:|
 | lldpLocPortNum        | The local port index |
