@@ -137,12 +137,12 @@ The LLDP sync daemon should be extended to parse and update the following inform
 The LLDP_ENTRY_TABLE table should be extended with following keys:
 
 | Key                   | Value                   | 
-|:---------------------:|:-----------------------:|
+|-----------------------|-------------------------|
 | lldpLocPortNum        | The local port index |
 | lldpLocPortIdSubtype  | The type of local port identifier encoding |
 | lldpLocPortDesc       | The description of local port |
 
 # 4 Flows
-## 4.1 Update the ports and queues counters
+## 4.1 Get SNMP LLDP OID
 
 # 5 Open Questions
