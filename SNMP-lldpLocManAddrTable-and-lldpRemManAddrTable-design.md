@@ -63,23 +63,18 @@ This document describes the high level design of the design of MIB for lldpLocMa
 
 # 1 Overview
 ## 1.1 System Chart
-Following diagram describes a top level overview of the SONiC SNMP architecture:
-![](https://github.com/Azure/SONiC/blob/gh-pages/images/snmp_hdl/snmp-counters-main.png)
+Following diagram describes a top level overview of the SONiC SNMP LLDP architecture:
+![](https://github.com/andrii-savka/SONiC/blob/gh-pages/images/snmp_hdl/snmp_lldp_chart.png)
 ## 1.2 Modules description
 ### 1.2.1 SNMP agent
 Stores the information from Counter DB in the local cash and handles the SNMP requests.
-### 1.2.2 Counter DB
-Located in the Redis DB instance #2 running inside the container "database". Redis DB works with the data in format of key-value tuples, needs no predefined schema and holds various counters like port counters, ACL counters, etc.
-### 1.2.3 Orchestration Agent
-This component is running in the "orchagent" docker container and is responsible for processing updates of the APP DB and do corresponding changes in the SAI DB via SAI Redis.
-### 1.2.4 SAI Redis
-SAI Redis is an implementation of the SAI API which translates API calls into SAI objects which are stored in the SAI DB.
-### 1.2.5 SAI DB
-Redis DB instance #1. Holds serialized SAI objects.
-### 1.2.6 syncd 
-Reads SAI DB data (SAI objects) and performs appropriate calls to Switch SAI.
-### 1.2.7 SAI (Redis and Switch)
-An unified API which represent the switch state as a set of objects. In SONiC represented in two implementations - SAI DB frontend and ASIC SDK wrapper.
+### 1.2.2 APP DB
+Located in the Redis DB and running inside the container "database". Redis DB works with the data in format of key-value tuples, needs no predefined schema and holds various LLDP counters in the "LLDP_ENTRY_TABLE" tables.
+### 1.2.3 LLDP sync daemon
+This component is updating "LLDP_ENTRY_TABLE" tables in the APP DB with the information from LLDP docker container.
+### 1.2.4 LLDP docker container
+Consists the LLDP CLI tools and daemon with LLDP protocol implementation. 
+
 # 2 Requirements
 The following OIDs should be supported in the SNMP agent:
 ## 2.1 The lldpLocPortTable requirements
