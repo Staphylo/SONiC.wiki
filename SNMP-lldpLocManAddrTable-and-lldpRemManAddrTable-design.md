@@ -144,5 +144,6 @@ The LLDP_ENTRY_TABLE table should be extended with following keys:
 
 # 4 Flows
 ## 4.1 Get SNMP LLDP OID
+![](https://github.com/andrii-savka/SONiC/blob/gh-pages/images/snmp_hdl/snmp_lldp_flow.png)
 
 # 5 Open Questions
