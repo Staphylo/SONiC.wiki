@@ -135,12 +135,13 @@ The LLDP sync daemon should be extended to parse and update the following inform
 
 ## 3.2 APP DB
 The LLDP_ENTRY_TABLE table should be extended for each port with following keys:
+| Key                   | Value                   | 
+|:---------------------:|:-----------------------:|
+| lldpLocPortNum        | The local port index |
+| lldpLocPortIdSubtype  | The type of local port identifier encoding |
+| lldpLocPortDesc       | The description of local port |
 
 # 4 Flows
 ## 4.1 Update the ports and queues counters
 
-# 5 Unit tests
-## 5.1 The lldpLocManAddrTable unit tests
-## 5.2 The lldpRemManAddrTable unit tests
-
-# 6 Open Questions
+# 5 Open Questions
