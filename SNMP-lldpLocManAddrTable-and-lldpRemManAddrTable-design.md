@@ -122,9 +122,12 @@ The following OIDs should be supported in the SNMP agent:
 # 3 Modules Design
 ## 3.1 Modules that need to be updated
 ### 3.1.1 SNMP agent
-The "ieee802_1ab.py" MIB should be extended with a following tables:
-- lldpLocManAddrTable. The new MIB updater should be implemented. 
-- lldpRemManAddrTable. The new MIB updater should be implemented.  
+- The lldpLocPortTable and lldpRemTable tables should be extended to support a new OIDs. 
+- The lldpLocManAddrTable table should be implemented in ieee802.1 LLDP MIB.
+- The lldpRemManAddrTable table should be implemented in ieee802.1 LLDP MIB.  
+
+### 3.1.2 LLDP sync daemon
+
 
 # 4 Flows
 ## 4.1 Update the ports and queues counters
