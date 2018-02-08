@@ -127,7 +127,14 @@ The following OIDs should be supported in the SNMP agent:
 - The lldpRemManAddrTable table should be implemented in ieee802.1 LLDP MIB.  
 
 ### 3.1.2 LLDP sync daemon
+The LLDP sync daemon should be extended to parse and update the following information:
+- local port number, subtype and description
+- local management address info
+- remote port number, index and system capabilities map
+- remote management address info
 
+## 3.2 APP DB
+The LLDP_ENTRY_TABLE table should be extended for each port with following keys:
 
 # 4 Flows
 ## 4.1 Update the ports and queues counters
