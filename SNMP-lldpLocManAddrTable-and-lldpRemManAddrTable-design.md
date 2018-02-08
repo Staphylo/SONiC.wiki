@@ -29,13 +29,11 @@
   * [3 Modules Design](#3-modules-design)
     * [3.1 Modules that need to be updated](#31-modules-that-need-to-be-updated)
       * [3.1.1 SNMP agent](#311-snmp-agent)
+      * [3.1.2 LLDP sync daemon](#312-lldp-sync-daemon)
+    * [3.2 APP DB](#32-app-db)
 
   * [4 Flows](#4-flows)
-    * [4.1 Update the ports and queues counters](#41-update-the-ports-and-queues-counters)
-
-  * [5 Unit tests](#5-unit-tests)
-    * [5.1 The lldpLocManAddrTable unit tests](#51-the-lldplocmanaddrtable-unit-tests)
-    * [5.2 The lldpRemManAddrTable unit tests](#52-the-lldplLocmanaddrtable-unit-tests)
+    * [4.1 Get SNMP LLDP OID](#41-get-snmp-lldp-oid)
 
   * [6 Open Questions](#6-open-questions)
 
