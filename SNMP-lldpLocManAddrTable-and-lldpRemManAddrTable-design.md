@@ -158,5 +158,5 @@ The LLDP_ENTRY_TABLE table should be extended with following keys:
 ![](https://github.com/andrii-savka/SONiC/blob/gh-pages/images/snmp_hdl/snmp_lldp_flow.png)
 
 # 5 Open Questions
-1. Clarify the remote port index.
+1. Clarify how to implement the remote port index.
 
