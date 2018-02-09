@@ -139,9 +139,20 @@ The LLDP_ENTRY_TABLE table should be extended with following keys:
 | lldpLocPortNum        | The local port index |
 | lldpLocPortIdSubtype  | The type of local port identifier encoding |
 | lldpLocPortDesc       | The description of local port |
+| lldpRemLocalPortNum   | The port index that remote port is related to |
+| lldpRemIndex | The remote port index |
+| lldpRemSysCapSupported | System capabilities which are supported on the remote system |
+| lldpRemSysCapEnabled | System capabilities which are enabled on the remote system |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
 
 # 4 Flows
 ## 4.1 Get SNMP LLDP OID
 ![](https://github.com/andrii-savka/SONiC/blob/gh-pages/images/snmp_hdl/snmp_lldp_flow.png)
 
 # 5 Open Questions
+1. Clarify the remote port index [].
+
