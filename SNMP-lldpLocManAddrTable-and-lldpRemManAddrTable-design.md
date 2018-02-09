@@ -147,8 +147,11 @@ The LLDP_ENTRY_TABLE table should be extended with following keys:
 | lldpRemManAddr | The management address of the remote system |
 | lldpRemManAddrIfSubtype | The enumeration value that identifies the interface numbering method |
 | lldpRemManAddrIfId | Identify the interface number regarding the management address |
-| |  |
-
+| lldpLocManAddrSubtype | The type of management address identifier encoding |
+| lldpLocManAddr | The local management address |
+| lldpLocManAddrLen | The total length of the management address |
+| lldpLocManAddrIfSubtype | The enumeration value that identifies the interface numbering method |
+| lldpLocManAddrIfId | Identify the interface number regarding the management address |
 
 # 4 Flows
 ## 4.1 Get SNMP LLDP OID
