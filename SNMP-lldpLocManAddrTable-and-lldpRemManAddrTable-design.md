@@ -143,10 +143,11 @@ The LLDP_ENTRY_TABLE table should be extended with following keys:
 | lldpRemIndex | The remote port index |
 | lldpRemSysCapSupported | System capabilities which are supported on the remote system |
 | lldpRemSysCapEnabled | System capabilities which are enabled on the remote system |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
+| lldpRemManAddrSubtype | The type of management address identifier encoding |
+| lldpRemManAddr | The management address of the remote system |
+| lldpRemManAddrIfSubtype | The enumeration value that identifies the interface numbering method |
+| lldpRemManAddrIfId | Identify the interface number regarding the management address |
+| |  |
 
 
 # 4 Flows
