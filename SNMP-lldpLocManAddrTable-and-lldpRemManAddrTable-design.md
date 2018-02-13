@@ -120,7 +120,7 @@ The following OIDs should be supported in the SNMP agent:
 # 3 Modules Design
 ## 3.1 Modules that need to be updated
 ### 3.1.1 SNMP agent
-- The lldpLocPortTable and lldpRemTable tables should be extended to support a new OIDs. 
+- The implementation of lldpLocPortTable and lldpRemTable tables should be updated to support a missed OIDs which are described in [Requirements](#2-requirements). 
 - The lldpLocManAddrTable table should be implemented in ieee802.1 LLDP MIB.
 - The lldpRemManAddrTable table should be implemented in ieee802.1 LLDP MIB.  
 
