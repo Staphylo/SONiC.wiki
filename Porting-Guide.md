@@ -264,7 +264,7 @@ SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardwa
   - Profile for initializing SAI
   - Format: Key/value pairs in the form `<KEY>=<VALUE>`, one per line
   - NOTE: Platforms based on Broadcom ASICs require a specific **config.bcm** file which is specified in the `sai.profile` file by the `SAI_INIT_CONFIG_FILE` property. The `config.bcm` file is located inside the [`saibcm_*.deb` package](https://github.com/Azure/sonic-buildimage/blob/master/platform/broadcom/sai.mk) which is provided by Microsoft. In order to add support for a new Broadcom-based platform, please refer to the `README.msft` file in this Debian package and follow the instructions there to use the `config_checker` to check your `config.bcm` file meets the specified requirements.
-    Once your `config.bcm` file meets the requirements, send the file to Microsoft (<shuche@microsoft.com>) and request that your file be added to the package.
+    Once your `config.bcm` file meets the requirements, send the file to Microsoft (<sonicdev@microsoft.com>) and request that your file be added to the package.
   - Example:
     - [device/mellanox/x86_64-mlnx_msn2700-r0/ACS-MSN2700/sai.profile](https://github.com/Azure/sonic-buildimage/blob/master/device/mellanox/x86_64-mlnx_msn2700-r0/ACS-MSN2700/sai.profile)
     - [device/dell/x86_64-dell_s6000_s1220-r0/Force10-S6000/sai.profile](https://github.com/Azure/sonic-buildimage/blob/master/device/dell/x86_64-dell_s6000_s1220-r0/Force10-S6000/sai.profile)
