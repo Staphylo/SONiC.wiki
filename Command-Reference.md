@@ -203,38 +203,42 @@ Commands:
 
 #### VLAN
 
-- `brctl`
-  - This utility is used for Ethernet bridge administration. (Ref: http://linuxcommand.org/man_pages/brctl8.html)
+- `config vlan`
+  - Add/del vlan
+  - Add/del vlan member 
   - Example:
   ```
-  admin@sonic:~$ brctl show
-  bridge name     bridge id               STP enabled     interfaces
-  Vlan1000                8000.ecf4bbfe880a       no              Ethernet12
-                                                          Ethernet16
-                                                          Ethernet20
-                                                          Ethernet24
-                                                          Ethernet28
-                                                          Ethernet32
-                                                          Ethernet36
-                                                          Ethernet4
-                                                          Ethernet40
-                                                          Ethernet44
-                                                          Ethernet48
-                                                          Ethernet52
-                                                          Ethernet56
-                                                          Ethernet60
-                                                          Ethernet64
-                                                          Ethernet68
-                                                          Ethernet72
-                                                          Ethernet76
-                                                          Ethernet8
-                                                          Ethernet80
-                                                          Ethernet84
-                                                          Ethernet88
-                                                          Ethernet92
-                                                          Ethernet96
-  ```
+  root@sonic:/# config vlan 
+  Usage: config vlan [OPTIONS] COMMAND [ARGS]...
+ 
+    VLAN-related configuration tasks
 
+  Options:
+    -s, --redis-unix-socket-path TEXT
+                                    unix socket path for redis connection
+    --help                          Show this message and exit.
+
+  Commands:
+    add
+    del
+    member
+
+  root@sonic:/# config vlan add 1200
+  root@sonic:/# config vlan member add 1200 Ethernet1
+  root@sonic:/# config vlan member add 1200 Ethernet9 -u
+  root@sonic:/# config vlan member add 1200 Ethernet8
+  ```
+- `show vlan config`
+  - Show vlan and vlan member configuration
+  - Example:
+  ```
+  admin@sonic:/$ show vlan config
+  Name        VID  Member     Mode
+  --------  -----  ---------  --------
+  Vlan1200   1200  Ethernet1  tagged
+  Vlan1200   1200  Ethernet9  untagged
+  Vlan1200   1200  Ethernet8  tagged
+   ```
 #### LAG
 
 - `show interfaces portchannel`
