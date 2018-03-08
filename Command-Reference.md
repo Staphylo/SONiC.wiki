@@ -20,22 +20,32 @@ Options:
   -?, -h, --help  Show this message and exit.
 
 Commands:
+  aaa                   Show AAA configuration in ConfigDb
+  acl                   Show ACL related information
   arp                   Show IP ARP table
+  clock                 Show date and time
+  ecn                   Show ECN configuration
   environment           Show environmentals (voltages, fans, temps)
   interfaces            Show details of the network interfaces
   ip                    Show IP (IPv4) commands
   ipv6                  Show IPv6 commands
   lldp                  LLDP (Link Layer Discovery Protocol)...
   logging               Show system log
+  mac                   Show MAC (FDB) entries
   ntp                   Show NTP information
   platform              Show platform-specific hardware info
   processes             Display process information
   runningconfiguration  Show current running configuration...
+  services              Show all daemon services
+  session               Show existing everflow sessions
   startupconfiguration  Show startup configuration information
+  system-memory         Show memory information
+  tacacs                Show TACACS+ configuration
   techsupport           Gather information for troubleshooting
   uptime                Show system uptime
   users                 Show users
   version               Show version information
+  vlan                  Show VLAN information
 ```
 
 The same syntax applies to all subcommands of `show` which themselves contain subcommands
@@ -49,9 +59,13 @@ Options:
   -?, -h, --help  Show this message and exit.
 
 Commands:
+  alias        Show Interface Name/Alias Mapping
   counters     Show interface counters
+  description  Show interface status, protocol and...
   portchannel  Show PortChannel information
-  sfp          Show SFP Transceiver information
+  status       Show Interface status information
+  summary      Show interface status and information
+  transceiver  Show SFP Transceiver information
 ```
 
 ### Software Component Versions
@@ -135,11 +149,13 @@ Commands:
   (checksum valid)
   ```
 
-- `sfputil`
-  - Decodes and displays SFP information stored on the SFP EEPROM.
-  - Example:
+#### Transceivers
+
+- `show interfaces transceiver [eeprom [-d | --dom] | lpmode | presence] [<interface-name>]`
+
+  - Example (Decode and display information stored on the SFP EEPROM):
   ```
-  admin@sonic:~$ sfputil --port Ethernet0 --dom
+  admin@sonic:~$ show interfaces transceiver eeprom --dom Ethernet0
   Ethernet0: SFP detected
           Connector : No separable connector
           Encoding : Unspecified
@@ -158,18 +174,34 @@ Commands:
           Vendor PN : 1111111111
           Vendor Rev :
           Vendor SN : 111111111
-          ChannelMonitorValues :
-                  RX1Power : -infdBm
-                  RX2Power : -infdBm
-                  RX3Power : -infdBm
-                  RX4Power : -infdBm
-                  TX1Bias : 0.0000mA
-                  TX2Bias : 0.0000mA
-                  TX3Bias : 0.0000mA
-                  TX4Bias : 0.0000mA
+          ChannelMonitorValues:
+                RX1Power: -1.1936dBm
+                RX2Power: -1.1793dBm
+                RX3Power: -0.9388dBm
+                RX4Power: -1.0729dBm
+                TX1Bias: 4.0140mA
+                TX2Bias: 4.0140mA
+                TX3Bias: 4.0140mA
+                TX4Bias: 4.0140mA
           ModuleMonitorValues :
                   Temperature : 1.1111C
                   Vcc : 0.0000Volts
+  ```
+
+- Example (Display status of low-power mode):
+  ```
+  admin@sonic:~$ show interfaces transceiver lpmode Ethernet100
+  Port         Low-power Mode
+  -----------  ----------------
+  Ethernet100  On
+  ```
+
+- Example (Display SFP transceiver presence):
+  ```
+  admin@sonic:~$ show interfaces transceiver presence Ethernet100
+  Port         Presence
+  -----------  ----------
+  Ethernet100  Present
   ```
 
 ### Layer 2
