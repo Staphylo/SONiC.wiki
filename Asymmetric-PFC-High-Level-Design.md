@@ -183,5 +183,5 @@ Commands:
 ```
 # 3 Flows
 ## 3.1 Asymmetric PFC
-![](https://github.com/volodymyrsamotiy/SONiC/raw/gh-pages/images/pfc_asym.png)
+![](https://github.com/Azure/SONiC/raw/gh-pages/images/pfc_asym.png)
 # 4 Open Questions
