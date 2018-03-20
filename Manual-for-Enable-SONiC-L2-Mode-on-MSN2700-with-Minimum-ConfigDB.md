@@ -24,6 +24,8 @@ SONiC shall be installed on the MSN2700 DUT and it shall be running error free.
  
 3. Go to directory "/etc/sonic/", reload the new config DB file with command "sudo config reload config\_db_minimum.json"
 
+4. If you want to save this minimum configuration, issue command "config save", if not, skip this step.
+
 4. By now all the front panel interfaces are added to VLAN 1000 as untagged port and ready for L2 traffic.
 
 5. After test, use the command line "sonic-clear fdb all" to clear up the FDB.
