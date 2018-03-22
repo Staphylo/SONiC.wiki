@@ -300,6 +300,7 @@ SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardwa
 
 - **psuutil.py**
   - Python module providing a unified API for interfacing with power supply units (PSUs) on your platform. Class supports the ability to query real-time statistics of PSUs on the platform.
+  - *NOTE: This plugin MUST be compatible with Python 3.6!*
   - Format: Python module that must implement the class `PsuUtil` which must inherit from `sonic_psu.psu_base.PsuBase` which communicates with your PSU device driver
   - Example:
     - https://github.com/Azure/sonic-buildimage/blob/master/device/mellanox/x86_64-mlnx_msn2700-r0/plugins/psuutil.py
