@@ -149,6 +149,17 @@ Commands:
   (checksum valid)
   ```
 
+- `psuutil status`
+  - Displays a status of the device's power supply units
+  - Example:
+  ```
+  admin@sonic:~$ psuutil status
+  PSU    Status
+  -----  --------
+  PSU 1  OK
+  PSU 2  OK
+  ```
+
 #### Transceivers
 
 - `show interfaces transceiver [eeprom [-d | --dom] | lpmode | presence] [<interface-name>]`
