@@ -606,6 +606,122 @@ Commands:
   *ns2.example.com 10.193.2.20      2 u  936 1024  377   31.234    3.353   3.096
   ```
 
+#### CRM
+- `crm config polling interval <value>`
+  - Configure CRM polling interval in seconds
+  - Example:
+```
+  admin@sonic:~$ crm config polling interval 120
+```
+- `crm config thresholds [ipv4|ipv6] [route|neighbor|nexthop] type [percentage|used|free]`
+- `crm config thresholds nexthop group [object|member] type [percentage|used|free]`
+- `crm config thresholds acl [table|group [entry|counter]] type [percentage|used|free]`
+- `crm config thresholds fdb type [percentage|used|free]`
+  - Configure thresholds  type for each CRM resource
+  - Example:
+```
+  admin@sonic:~$ crm config thresholds ipv4 route type percentage
+  admin@sonic:~$ crm config thresholds acl table type used
+  admin@sonic:~$ crm config thresholds fdb type free
+```
+- `crm config thresholds [ipv4|ipv6] [route|neighbor|nexthop] [low|high] <value>`
+- `crm config thresholds nexthop group [object|member] [low|high] <value>`
+- `crm config thresholds acl [table|group [entry|counter]] [low|high] <value>`
+- `crm config thresholds fdb type [low|high] <value>`
+  - Configure low and high threshold values for each CRM resource
+  - Example:
+```
+  admin@sonic:~$ crm config thresholds ipv4 route low 60
+  admin@sonic:~$ crm config thresholds ipv4 route high 80
+```
+- `crm show summary`
+  - Show CRM general information
+  - Example:
+```
+  admin@sonic:~$  crm show summary
+  
+  Polling Interval: 300 second(s)
+
+```
+- `crm show thresholds all`
+- `crm show thresholds [ipv4|ipv6] [route|neighbor|nexthop]`
+- `crm show thresholds nexthop group [member|object]`
+- `crm show thresholds acl [table|group [entry|counter]]`
+- `crm show thresholds fdb`
+  - Show thresholds types and values for CRM resources
+  - Example:
+```
+  admin@sonic:~$  crm show thresholds all
+  
+  Resource Name         Threshold Type      Low Threshold    High Threshold
+  --------------------  ----------------  ---------------  ----------------
+  ipv4_route            percentage                     70                85
+  ipv6_route            percentage                     70                85
+  ipv4_nexthop          percentage                     70                85
+  ipv6_nexthop          percentage                     70                85
+  ipv4_neighbor         percentage                     70                85
+  ipv6_neighbor         percentage                     70                85
+  nexthop_group_member  percentage                     70                85
+  nexthop_group         percentage                     70                85
+  acl_table             percentage                     70                85
+  acl_group             percentage                     70                85
+  acl_entry             percentage                     70                85
+  acl_counter           percentage                     70                85
+  fdb_entry             percentage                     70                85
+
+```
+- `crm show resources all`
+- `crm show resources [ipv4|ipv6] [route|neighbor|nexthop]`
+- `crm show resources nexthop group [member|object]`
+- `crm show resources acl [table|group [entry|counter]]`
+- `crm show resources fdb`
+  - Show counter values for CRM resources
+  - Example:
+```
+  admin@sonic:~$  crm show resources all
+  
+  Resource Name           Used Count    Available Count
+  --------------------  ------------  -----------------
+  ipv4_route                    6555              93342
+  ipv6_route                    6554              93342
+  ipv4_nexthop                    24              57218
+  ipv6_nexthop                    24              57218
+  ipv4_neighbor                   48              93342
+  ipv6_neighbor                   48              22094
+  nexthop_group_member            18              57218
+  nexthop_group                    3              57218
+  fdb_entry                        0              93342
+
+
+  Stage    Bind Point    Resource Name      Used Count    Available Count
+  -------  ------------  ---------------  ------------  -----------------
+  INGRESS  PORT          acl_group                   0                368
+  INGRESS  PORT          acl_table                   1                391
+  INGRESS  LAG           acl_group                   0                368
+  INGRESS  LAG           acl_table                   0                391
+  INGRESS  VLAN          acl_group                   0                368
+  INGRESS  VLAN          acl_table                   0                391
+  INGRESS  RIF           acl_group                   0                368
+  INGRESS  RIF           acl_table                   0                391
+  INGRESS  SWITCH        acl_group                   0                368
+  INGRESS  SWITCH        acl_table                   0                391
+  EGRESS   PORT          acl_group                  32                368
+  EGRESS   PORT          acl_table                   2                391
+  EGRESS   LAG           acl_group                   0                368
+  EGRESS   LAG           acl_table                   0                391
+  EGRESS   RIF           acl_group                   0                368
+  EGRESS   RIF           acl_table                   0                391
+  EGRESS   SWITCH        acl_group                   0                368
+  EGRESS   SWITCH        acl_table                   0                391
+
+
+  Table ID         Resource Name      Used Count    Available Count
+  ---------------  ---------------  ------------  -----------------
+  0x70000000002bd  acl_entry                   1              13813
+  0x70000000002bd  acl_counter                 1              13813
+
+```
+
 ### System State
 
 #### Processes
