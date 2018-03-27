@@ -32,6 +32,9 @@ Report issues [**here**](https://github.com/Azure/SONiC/issues) and provide the 
  * [OCP Summit 2016 SONiC Presentation](https://github.com/Azure/SONiC/wiki/files/talks/SAI-SONiC-OCP-Summit-Mar16-shared.pdf)
  * [OCP Summit 2017 SONiC Presentation (YouTube)](https://www.youtube.com/watch?v=DvFTCpwnUQ4&feature=youtu.be)
  * [Community Meetings](https://github.com/Azure/SONiC/wiki/Community-Meetings)
+ * [OCP Summit 2018 SONiC Presentation by MSFT (YouTube)](https://www.youtube.com/watch?v=TLi5n0cZbz0)
+ * [OCP Summit 2018 SONiC Presentation by Alibaba (YouTube)](https://www.youtube.com/watch?v=aSd3R3gnQtw&t=1s)
+ * [OCP Summit 2018 SONiC/SAI Workshop Slides]
 
 ### Join Us
 
