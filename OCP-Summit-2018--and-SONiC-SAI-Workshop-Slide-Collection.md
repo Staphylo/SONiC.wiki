@@ -1,5 +1,8 @@
 ## Videos and slides from SONiC/SAI Workshops:
 
+ * [OCP Summit 2018 SONiC Presentation by MSFT (YouTube)](https://www.youtube.com/watch?v=TLi5n0cZbz0)
+ * [OCP Summit 2018 SONiC Presentation by Alibaba (YouTube)](https://www.youtube.com/watch?v=aSd3R3gnQtw&t=1s)
+
 ### SONiC OCP2018 SONiC Network Telemetry from User Perspective (03/22/2018)
 - [Slides (PDF)](https://github.com/Azure/SONiC/blob/gh-pages/doc/SONIC%20Network%20Telemetry-final.pdf)
 
