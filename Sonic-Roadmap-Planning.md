@@ -36,15 +36,20 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | LACP Fallback                      |
 |              |              |             | MTU Setting                        |
 |              |              |             | Vlan Trunk                         |
-|              |              |             | Static Port breakout               |
+|              |              |             | Static Port breakout<sup>1<sup>    |
 |              |              |             | Dynamic ACL Upgrade                |
 |              |              |             | SWSS Unit Test Framework           |
 |              |              |             | CobfigDB framework                 |
-| SONiC.201803 | 03/15/18     | 1.2         | Critical Resource Monitoring       |
+| SONiC.201803 | 03/15/18     | 1.2         |                                    |
+|                                           | Critical Resource Monitoring       |
 |              |              |             | MAC Aging                          |
 |              |              |             | IPv6 ACL                           |
 |              |              |             | BGP/Neighbor-down fib-accelerate   |
 |              |              |             | PFC WD                             |
+| SONiC.201806 | 06/15/18     | 1.3         |                                    |
 |              |              |             | Dynamic Break out                  |
 |              |              |             | Debian Kernel Upgrade              |
 |              |              |             | TBD                                |
+
+**NOTE**
+1. Not available on Broadcom platform
