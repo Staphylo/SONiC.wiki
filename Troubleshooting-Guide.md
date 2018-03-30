@@ -94,11 +94,17 @@ You can shut down BGP sessions to neighbors using a form of the `config bgp shut
 - Shutdown BGP session with neighbor by neighbor's hostname:
 - Example:
   ```
-  admin@sonic:~$ config bgp shutdown neighbor SONIC02SPINE
+  admin@sonic:~$ sudo config bgp shutdown neighbor SONIC02SPINE
   ```
 
 - Shutdown BGP session with neighbor by neighbor's IP address:
 - Example:
   ```
-  admin@sonic:~$ config bgp shutdown neighbor 192.168.1.124
+  admin@sonic:~$ sudo config bgp shutdown neighbor 192.168.1.124
+  ```
+
+- Shutdown BGP sessions with all neighbors:
+- Example:
+  ```
+  admin@sonic:~$ sudo config bgp shutdown all
   ```
