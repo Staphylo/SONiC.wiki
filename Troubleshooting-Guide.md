@@ -1,13 +1,13 @@
 ## ​Investigating Packet Drops
 Packet drops can be investigated by viewing counters using the `show interfaces counters` command.
 
-- RX_ERR/TX_ERR includes all physical layer (layer-2) related drops, such as FCS error, RUNT frames. If there is RX_ERR or TX_ERR, it usually indicates some physical layer link issues.
+- **RX_ERR/TX_ERR** includes all physical layer (layer-2) related drops, such as FCS error, RUNT frames. If there is RX_ERR or TX_ERR, it usually indicates some physical layer link issues.
 
-- RX_DRP include all layer-2, layer-3, ACL related drops in the switch ingress pipeline, drops due to insufficient ingress buffer.
+- **RX_DRP** include all layer-2, layer-3, ACL related drops in the switch ingress pipeline, drops due to insufficient ingress buffer.
 
-- TX_DRP include mainly the egress buffer related drop due to congestion, including WRED drop.
+- **TX_DRP** include mainly the egress buffer related drop due to congestion, including WRED drop.
 
-- RX_OVR/TX_OVR counts the oversized packets.
+- **RX_OVR/TX_OVR** counts the oversized packets.
 
 - Example:
   ```
@@ -30,7 +30,7 @@ Generally, optical power should be greater than -10dBm.
 
 - Example:
   ```
-  admin@sonic:~$ sudo sfputil --dom -p Ethernet12
+  admin@sonic:~$ show interfaces transceiver eeprom Ethernet12 --dom
   Ethernet12: SFP detected
   
           Connector : Unknown
