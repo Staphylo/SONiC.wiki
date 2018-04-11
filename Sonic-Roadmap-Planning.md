@@ -51,9 +51,8 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | Debian Kernel Upgrade              |
 |              |              |             | gRPC                               |
 |              |              |             | CLI framework                      |
-|              |              |             | Debian Kernel Upgrade              |
 |              |              |             | BGP Graceful Restart               |
-|              |              |             | Incremental Config (IP, LAG, Port shut/unshut|                                
+|              |              |             | Incremental Config (IP, LAG, Port shut/unshut)|                                
 |              |              |             | TBD                                |
 |  Queue       |              |             |                                    |
 |              |              |             | Warm Reboot                        |
