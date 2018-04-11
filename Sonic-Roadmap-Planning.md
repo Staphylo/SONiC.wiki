@@ -41,7 +41,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | SWSS Unit Test Framework           |
 |              |              |             | CobfigDB framework                 |
 | SONiC.201803 | 03/15/18     | 1.2         |                                    |
-|              |              |             | Critical Resource Monitoring       |
+|              |              |             | [Critical Resource Monitoring](https://github.com/Azure/SONiC/wiki/Critical-Resource-Monitoring-High-Level-Design)       |
 |              |              |             | MAC Aging                          |
 |              |              |             | IPv6 ACL                           |
 |              |              |             | BGP/Neighbor-down fib-accelerate   |
