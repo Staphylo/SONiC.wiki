@@ -43,9 +43,9 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 | SONiC.201803 | 03/15/18     | 1.2         |                                    |
 |              |              |             | [Critical Resource Monitoring](https://github.com/Azure/SONiC/wiki/Critical-Resource-Monitoring-High-Level-Design)       |
 |              |              |             | MAC Aging                          |
-|              |              |             | IPv6 ACL                           |
-|              |              |             | BGP/Neighbor-down fib-accelerate   |
-|              |              |             | PFC WD                             |
+|              |              |             | [IPv6 ACL](https://github.com/Azure/SONiC/blob/gh-pages/doc/ACL-enhancements-on-SONIC.docx)                           |
+|              |              |             | [BGP/Neighbor-down fib-accelerate](https://github.com/Azure/SONiC/blob/gh-pages/doc/sonic-ecmp-acceleration.docx)   |
+|              |              |             | [PFC WD](https://github.com/Azure/SONiC/wiki/PFC-Watchdog-Design)                             |
 | SONiC.201806 | 06/15/18     | 1.3         |                                    |
 |              |              |             | Dynamic Break out                  |
 |              |              |             | Debian Kernel Upgrade              |
