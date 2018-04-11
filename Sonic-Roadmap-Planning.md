@@ -54,7 +54,8 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | Debian Kernel Upgrade              |
 |              |              |             | BGP Graceful Restart               |
 |              |              |             | Incremental Config (IP, LAG, Port shut/unshut|                                
-|  TBD         |              |             |                                    |
+|              |              |             | TBD                                |
+|  Queue       |              |             |                                    |
 |              |              |             | Warm Reboot                        |
 |              |              |             | FRR                                |
 |              |              |             | IPv6 Link Local                    |
