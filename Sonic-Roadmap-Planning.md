@@ -47,11 +47,11 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | [BGP/Neighbor-down fib-accelerate](https://github.com/Azure/SONiC/blob/gh-pages/doc/sonic-ecmp-acceleration.docx)   |
 |              |              |             | [PFC WD](https://github.com/Azure/SONiC/wiki/PFC-Watchdog-Design)                             |
 | SONiC.201806 | 06/15/18     | 1.3         |                                    |
-|              |              |             | Port Break out base on init config |
+|              |              |             | Dynamic Port breakout (more platform support)|
 |              |              |             | Debian Kernel Upgrade              |
 |              |              |             | gRPC                               |
 |              |              |             | CLI framework                      |
-|              |              |             | BGP Graceful Restart               |
+|              |              |             | Routing Stack Graceful Restart     |
 |              |              |             | Incremental Config (IP, LAG, Port shut/unshut)|                                
 |              |              |             | TBD                                |
 |  Queue       |              |             |                                    |
