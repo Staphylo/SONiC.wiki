@@ -12,19 +12,19 @@ sonic-cfggen -k Mellanox-SN2700-D48-C8 -t l2.j2 > l2.json
 - Add -k / --sku to specify a HWSKU. Output data should contains this SKU in DEVICE_METADATA and PORT information read from port_config.ini
 - -p should works with either -k or -m
 
-#### 2. Reload the management configuration from a file
+#### 2. Reload the configuration file into ConfigDB
 Existing ConfigDB will be cleared when reloading.
-The management configuration includes loopback address/prefix, management port address/prefix, hostname and hwsku.
 ```
-sudo config load_mgmt_config <filename>
+sudo config reload l2.json
+```
+
+#### 3. Config the management port
+
+```
+sudo config mgmt <IPV4_ADDRESS/IPV4_PREFIX>
 ```
 ##### TODO:
-- Provide a sample input file at /etc/sonic/device_desc.xml
-
-#### 3. Load the configuration file into ConfigDB
-```
-sudo config load l2.json
-```
+- Implement the CLI
 
 #### 4. Save ConfigDB for persistence
 ```
