@@ -1,11 +1,11 @@
 # Mellanox SDK and PRM Sniffer Utility CLI Design for SONiC #
 
-### Rev 0.1 ###
+### Rev 0.2 ###
 
 ### Revision
  | Rev |     Date    |       Author       | Change Description                |
  |:---:|:-----------:|:------------------:|-----------------------------------|
- | 0.1 |             |      Liu Kebo      | Initial version                   |
+ | 0.2 |             |      Liu Kebo      | Initial version                   |
 
 ## About This Manual ##
 
@@ -26,9 +26,9 @@ The new CLI shall provide a user interface to expose the above SDK and PRM sniff
 ## 2. Function Design ##
 The enable/disable of SDK and PRM sniffer are controlled by some environment variable which will be passed to SDK task during the startup. 
 
-In SONiC case, SDK task resides in syncd container, thus to enable/disable the sniffers need to set/unset some environment variables of syncd container. One possible way is to remove the old container first and then pass the expected environment variable to a new container with  `docker run`  command.
+In SONiC case, SDK task resides in syncd container, thus to enable/disable the sniffers need to set/unset some environment variables inside syncd container and pass them to sx_sdk task. One possible way is to manipulate the supervisord configuration of syncd container.
 
-For the convenience of debugging, the sniffer file shall be stored in the host file system instead of in the container, to achieve this volume will be used to bind a directory of the host file system to a directory of the container. This also can be done with add volume bind options to `docker run` command.
+For the convenience of debugging, the sniffer file shall be stored in the host file system instead of in the container, to achieve this volume will be used to bind a directory of the host file system to a directory of the container. This can be done with adding volume bind options to `docker run` command.
 
 A new folder will be created to store the sniffer files: "/var/log/mellanox/sniffer/"
 
@@ -36,60 +36,38 @@ For the SDK sniffer, result file will be stored in a .pcap file, which includes 
 
 PRM sniffer result file name will also contain a starting timestamp, like "prm\_recording\_20180225111422.log". 
 
-So the major work of this CLI will be composed of a set of actions which manipulate the syncd docker container and restart the related services: 
+So the major work of this CLI will be composed of a set of actions which manipulate the supervisord configuration of syncd docker container and restart the related services: 
 	
-1. Stop the old syncd container
-2. Remove the old syncd container
-3. Recreate the container, set/reset desired ENV variable and volume when running it
-4. Restart the swss service to reload all the related modules/services     
+1. Add/Delete related ENV variable configuration to the syncd supervisord configuration 
+2. Restart the swss service to reload all the related modules/services include SDK to make sniffer start to work     
 	
 
-### 2.1 Stop and remove the old container ###
+### 2.1 Add new volume mapping for sniffer files storage  ###
 
-Whenever enable or disable the sniffer, need to stop and remove the original syncd docker container first, it can be achieved by following docker command:
-
-	docker stop syncd
-	docker rm syncd 
-
-After running these two commands, the system is ready to have a new container that with extra environment variable and volume.
-
-If any of previous two steps failed, need to restart the SWSS service to restore the system to normal status.
-
-### 2.2 Re create the syncd container with extra options for sniffers ###
-
-The start and stop of syncd container is controlled by the script "/usr/bin/syncd.sh". Inside this script we can find the original command to create syncd container:
-
-		docker run -d --net=host --privileged -t -v /host/machine.conf:/etc/machine.conf -v /etc/sonic:/etc/sonic:ro  \
-		           --log-opt max-size=2M --log-opt max-file=5 \
-		           -v /var/run/redis:/var/run/redis:rw \
-		           -v /usr/share/sonic/device/$PLATFORM:/usr/share/sonic/platform:ro \
-		           -v /usr/share/sonic/device/$PLATFORM/$HWSKU:/usr/share/sonic/hwsku:ro \
-		           --tmpfs /tmp \
-		           --tmpfs /var/tmp \
-		           --name=syncd docker-syncd-mlnx-rpc:latest
-
-Sniffer file will be stored in the directory /var/log/sniffer/ of the host, to set the volume, one option need to be added:
+Sniffer file will be stored in the directory "/var/log/mellanox/sniffer/" of the host, to set the volume, one option need to be added to the original syncd container create command which is in file "/usr/bin/syncd.sh":
 
 		-v /var/log/mellanox/sniffer:/var/log/mellanox/sniffer:rw   
  
+### 2.2 Manipulate related ENV variable for sniffer  ###
 
-To enable the SDK/PRM sniffer need to pass 4 environment variables to the syncd container to have the SDK started with sniffer enabled:  
+To enable the SDK/PRM sniffer need to pass 2 sets of environment variables to the syncd container to have the SDK started with sniffer enabled:  
 		
-		-e SX_SNIFFER_ENABLE
-		-e SX_SNIFFER_TARGET 
+		SX_SNIFFER_ENABLE
+		SX_SNIFFER_TARGET 
        
-		-e PRM_SNIFFER
-		-e PRM_SNIFFER_FILE_PATH
+		PRM_SNIFFER
+		PRM_SNIFFER_FILE_PATH
 
-Above mentioned new options will be added "syncd.sh" for Mellanox platform by manipulating the building template.
+Each set of them control the enable/disable and the file path of corresponding sniffer.
 
-To recreate the new syncd container, set the expected environment variables first, then run command:
+In the case to enable the sniffer, save the related configuration to a supervisord configuration file and upload it to the folder "/etc/supervisor/conf.d" of syncd container:
 
-	 /usr/bin/syncd.sh start 
+		[program:syncd]
+		environment=SX_SNIFFER_ENABLE="1",SX_SNIFFER_TARGET="/var/log/mellanox/sniffer/sx_sdk_sniffer_20180224081306.pcap"
 
 ### 2.3 Reload SWSS service ###
 
-To have the whole system work properly after syncd container recreated, some related modules and service also need to be restarted. SWSS service restart can guarantee all the impacted modules and services be restarted in the proper sequence. The command is :
+To restart the SDK and have the whole system work properly after SDK restarted, some related modules and service also need to be restarted. SWSS service restart can guarantee all the impacted modules and services be restarted in the proper sequence. The command is :
 
 	service swss restart 
 
@@ -106,9 +84,10 @@ To have the whole system work properly after syncd container recreated, some rel
       -?, -h, --help  Show this message and exit.
     
     Commands:
-      sdk   sdk sniffer
-      prm   prm sniffer
-      all   all sniffers
+      sdk     sdk sniffer
+      prm     prm sniffer
+      all     all sniffers
+      status  sniffer running status
 
 
     SONiC# config platform mlnx sniffer sdk ?   
