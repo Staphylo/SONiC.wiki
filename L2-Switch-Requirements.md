@@ -34,11 +34,9 @@ sudo config save
 ### Port Speed Configuration CLI
 Port speed is initially specified in the minigraph and load into ConfigDB. During runtime, we could config port speed by CLI. Below is a sample.
 ```
-sudo config interface speed --Gbps 100 Ethernet72
+sudo config interface speed Ethernet0 40000
 ```
 We could verify the port speed by CLI.
 ```
 show interface status
 ```
-##### TODO:
-- Implement this CLI
