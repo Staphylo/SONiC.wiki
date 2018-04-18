@@ -276,6 +276,7 @@ SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardwa
     - Install the built image on DUT and test it. The smoke test doesn't guarantee the configuration file actually works.
   - What if the new Broadcom configuration file contains entries denied by the build test?
     - Please don't create PR. It won't get approved or merged as-is.
+    - Please don't add these entries to the permitted list. The PR won't be approved or merged.
     - Please contact Broadcom with list of entries currently being denied, ask Broadcom to give written permission to add these entries. Once we have the written approval from Broadcom, we will add the newly approved entries to the permission list. Then you can create PR.
 
   - Example:
