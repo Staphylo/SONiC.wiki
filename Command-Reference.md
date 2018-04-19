@@ -149,11 +149,11 @@ Commands:
   (checksum valid)
   ```
 
-- `psuutil status`
+- `show platform psustatus`
   - Displays a status of the device's power supply units
   - Example:
   ```
-  admin@sonic:~$ psuutil status
+  admin@sonic:~$ show platform psustatus
   PSU    Status
   -----  --------
   PSU 1  OK
