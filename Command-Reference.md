@@ -253,7 +253,6 @@ Commands:
   - Example:
   ```
   admin@sonic:~$ show mac
-  Command: fdbshow
   No.    Vlan  MacAddress         Port
   -----  ------  -----------------  -----------
     1    1000  E2:8C:56:85:4A:CD  Ethernet192
@@ -281,7 +280,6 @@ Commands:
   - Example:
   ```
   admin@sonic:~$ show mac-v 1000
-  Command: fdbshow
   No.    Vlan  MacAddress         Port
   -----  ------  -----------------  -----------
     1    1000  E2:8C:56:85:4A:CD  Ethernet192
@@ -305,7 +303,6 @@ Commands:
   Total number of entries 18 
 
   admin@sonic:~$ show mac-p Ethernet192
-  Command: fdbshow
   No.    Vlan  MacAddress         Port
   -----  ------  -----------------  -----------
     1    1000  E2:8C:56:85:4A:CD  Ethernet192
@@ -975,6 +972,7 @@ Commands:
 
 - `show techsupport`
   - Gathers pertinent information about the state of the device and compresses it into an archive file. This archive file can be sent to the SONiC development team for examination.
+  - Resulting archive file is saved as `/var/dump/<DEVICE_HOST_NAME>_YYYYMMDD_HHMMSS.tar.gz`
   - Example:
   ```
   admin@sonic:~$ show techsupport
