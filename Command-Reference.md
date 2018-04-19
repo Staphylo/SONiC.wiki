@@ -20,7 +20,7 @@ Options:
   -?, -h, --help  Show this message and exit.
 
 Commands:
-  aaa                   Show AAA configuration in ConfigDb
+  aaa                   Show AAA configuration
   acl                   Show ACL related information
   arp                   Show IP ARP table
   clock                 Show date and time
