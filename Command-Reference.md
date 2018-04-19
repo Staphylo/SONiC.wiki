@@ -32,12 +32,14 @@ Commands:
   lldp                  LLDP (Link Layer Discovery Protocol)...
   logging               Show system log
   mac                   Show MAC (FDB) entries
+  mirror                Show mirroring (Everflow) information
   ntp                   Show NTP information
+  pfc                   Show details of the priority-flow-control...
   platform              Show platform-specific hardware info
   processes             Display process information
+  queue                 Show details of the queues
   runningconfiguration  Show current running configuration...
   services              Show all daemon services
-  session               Show existing everflow sessions
   startupconfiguration  Show startup configuration information
   system-memory         Show memory information
   tacacs                Show TACACS+ configuration
