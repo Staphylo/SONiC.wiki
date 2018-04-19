@@ -958,6 +958,19 @@ Commands:
   admin@sonic:~$ sudo config bgp startup all
   ```
 
+#### AAA Authentication Configuration
+
+- `show aaa`
+  - Displays AAA authentication configuration
+  - Example:
+  ```
+  admin@sonic:~$ show aaa
+  AAA authentication login local (default)
+  AAA authentication failthrough True (default)
+  AAA authentication fallback True (default)
+  ```
+
+
 ### Troubleshooting
 
 - `show techsupport`
