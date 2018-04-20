@@ -941,6 +941,11 @@ Commands:
   ```
   admin@SONiC:~$ show logging
   ```
+  - It can be useful to pipe the output from `show logging` to the command `more` in order to examine one screenful of log messages at a time
+  - Example:
+  ```
+  admin@SONiC:~$ show logging | more
+  ```
   - Optionally, you can specify a process name in order to display only log messages mentioning that process
   - Example:
   ```
