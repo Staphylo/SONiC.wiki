@@ -453,6 +453,85 @@ Commands:
   ```
   admin@sonic:~$ show lldp neighbors Ethernet72
   ```
+#### PFC
+- `show pfc counters`
+  - Show details of the priority-flow-control (pfc).
+  - Example:
+   ```
+   admin@sonic:~$ show pfc counters
+      Port Rx    PFC0    PFC1    PFC2    PFC3    PFC4    PFC5    PFC6    PFC7
+    -----------  ------  ------  ------  ------  ------  ------  ------  ------
+    Ethernet0       0       0       0       0       0       0       0       0
+    Ethernet4       0       0       0       0       0       0       0       0
+    Ethernet8       0       0       0       0       0       0       0       0
+   Ethernet12       0       0       0       0       0       0       0       0
+
+      Port Tx    PFC0    PFC1    PFC2    PFC3    PFC4    PFC5    PFC6    PFC7
+    -----------  ------  ------  ------  ------  ------  ------  ------  ------
+    Ethernet0       0       0       0       0       0       0       0       0
+    Ethernet4       0       0       0       0       0       0       0       0
+    Ethernet8       0       0       0       0       0       0       0       0
+   Ethernet12       0       0       0       0       0       0       0       0
+   ```
+
+#### Queue
+  
+- `show queue counters [<interface-name>]`
+  - Show details of the queues
+  - Example:
+  ```
+    admin@sonic:~$ show queue counters 
+         Port    TxQ    Counter/pkts    Counter/bytes    Drop/pkts    Drop/bytes
+    ---------  -----  --------------  ---------------  -----------  ------------
+    Ethernet0    UC0               0                0            0             0
+    Ethernet0    UC1               0                0            0             0
+    Ethernet0    UC2               0                0            0             0
+    Ethernet0    UC3               0                0            0             0
+    Ethernet0    UC4               0                0            0             0
+    Ethernet0    UC5               0                0            0             0
+    Ethernet0    UC6               0                0            0             0
+    Ethernet0    UC7               0                0            0             0
+    Ethernet0    UC8               0                0            0             0
+    Ethernet0    UC9               0                0            0             0
+    Ethernet0    MC0               0                0            0             0
+    Ethernet0    MC1               0                0            0             0
+    Ethernet0    MC2               0                0            0             0
+    Ethernet0    MC3               0                0            0             0
+    Ethernet0    MC4               0                0            0             0
+    Ethernet0    MC5               0                0            0             0
+    Ethernet0    MC6               0                0            0             0
+    Ethernet0    MC7               0                0            0             0
+    Ethernet0    MC8               0                0            0             0
+    Ethernet0    MC9               0                0            0             0
+
+         Port    TxQ    Counter/pkts    Counter/bytes    Drop/pkts    Drop/bytes
+    ---------  -----  --------------  ---------------  -----------  ------------
+    Ethernet4    UC0               0                0            0             0
+    Ethernet4    UC1               0                0            0             0
+    Ethernet4    UC2               0                0            0             0
+    Ethernet4    UC3               0                0            0             0
+    Ethernet4    UC4               0                0            0             0
+    Ethernet4    UC5               0                0            0             0
+    Ethernet4    UC6               0                0            0             0
+    Ethernet4    UC7               0                0            0             0
+    Ethernet4    UC8               0                0            0             0
+    Ethernet4    UC9               0                0            0             0
+    Ethernet4    MC0               0                0            0             0
+    Ethernet4    MC1               0                0            0             0
+    Ethernet4    MC2               0                0            0             0
+    Ethernet4    MC3               0                0            0             0
+    Ethernet4    MC4               0                0            0             0
+    Ethernet4    MC5               0                0            0             0
+    Ethernet4    MC6               0                0            0             0
+    Ethernet4    MC7               0                0            0             0
+    Ethernet4    MC8               0                0            0             0
+    Ethernet4    MC9               0                0            0             0
+  ```
+  - Optionally, you can specify an interface name in order to display only that particular interface
+  - Example:
+  ```
+  admin@sonic:~$ show queue counters Ethernet72
+  ```
 
 ### Layer 3
 
