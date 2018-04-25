@@ -5,3 +5,7 @@ Please find and sign the CLA [here](https://cla.microsoft.com). Thanks for your 
 
 # How to Contribute
 ## Design Spec
+1. Send as a pull request to https://github.com/Azure/SONiC/pulls
+2. Go through community design review
+3. Once approved, the doc will be merged to https://github.com/Azure/SONiC repo
+4. The doc will be published on SONiC WiKi
