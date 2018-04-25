@@ -1,30 +1,33 @@
 SONiC switches are normally operated in Layer 3 Switch mode, however, they could also be operated as L2 Switch. This document will describe the basic features supported in L2 Switch mode.
 
 ### L2 Switch Configuration Workflow
-#### 1. Generate a configuration file
-Below is a sample command line. User should provide a SKU parameter. The output file is l2.json in current directory. 
+#### 1. Generate a configuration for L2 switch mode
+Below is a sample command line. User should provide a SKU parameter. The output file is stdout for validation purpose. 
 
 ```
-sonic-cfggen -k Mellanox-SN2700-D48-C8 -t l2.j2 > l2.json
+sonic-cfggen -t /usr/local/lib/python2.7/dist-packages/usr/share/sonic/templates/l2switch.j2 -p -k Mellanox-SN2700
 ```
-##### TODO:
-- Write a template in JSON format for L2 Switch mode
-- Add -k / --sku to specify a HWSKU. Output data should contains this SKU in DEVICE_METADATA and PORT information read from port_config.ini
-- -p should works with either -k or -m
 
-#### 2. Reload the configuration file into ConfigDB
-Existing ConfigDB will be cleared when reloading.
+#### 2. Load the configuration into ConfigDB
+Existing ConfigDB will be overwritten.
 ```
-sudo config reload l2.json
+sonic-cfggen -t /usr/local/lib/python2.7/dist-packages/usr/share/sonic/templates/l2switch.j2 -p -k Mellanox-SN2700 | sudo config load /dev/stdin -y
 ```
 
 #### 3. Config the management port
+Below is a sample command line. Please replace the eth0 and gwaddr values with correct management IP address and default gateway address.
+```
+cat <<EOF | sudo config load /dev/stdin -y
+{
+    "MGMT_INTERFACE": {
+        "eth0|10.10.184.69/26": {
+            "gwaddr": "10.10.184.65"
+        }
+    }
+}
+EOF
 
 ```
-sudo config mgmt <IPV4_ADDRESS/IPV4_PREFIX>
-```
-##### TODO:
-- Implement the CLI
 
 #### 4. Save ConfigDB for persistence
 ```
