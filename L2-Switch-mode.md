@@ -19,31 +19,35 @@ cat <<EOF | sudo config reload /dev/stdin -y
 }
 EOF
 ```
+#### 2. Config the switch MAC address with management port MAC address
+```
+sudo sonic-cfggen -H --write-to-db
+```
 
-#### 2. Generate a configuration for L2 switch mode
+#### 3. Generate a configuration for L2 switch mode
 Below is a sample command line. User should provide a SKU parameter. The output file is stdout for validation purpose. 
 
 ```
 sonic-cfggen -t /usr/local/lib/python2.7/dist-packages/usr/share/sonic/templates/l2switch.j2 -p -k Mellanox-SN2700
 ```
 
-#### 3. Load the configuration into ConfigDB
+#### 4. Load the configuration into ConfigDB
 Existing ConfigDB will be overwritten.
 ```
 sonic-cfggen -t /usr/local/lib/python2.7/dist-packages/usr/share/sonic/templates/l2switch.j2 -p -k Mellanox-SN2700 | sudo config load /dev/stdin -y
 ```
 
-#### 4. Save ConfigDB for persistence
+#### 5. Save ConfigDB for persistence
 ```
 sudo config save
 ```
 
-#### 5. Restart swss
+#### 6. Restart swss
 ```
 sudo systemctl restart swss
 ```
 
-### Port Speed Configuration CLI
+### Port Speed Configuration CLI (optional)
 Port speed is initially specified in the minigraph and load into ConfigDB. During runtime, we could config port speed by CLI. Below is a sample.
 ```
 sudo config interface speed Ethernet0 40000
