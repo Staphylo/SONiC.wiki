@@ -1,7 +1,7 @@
 SONiC switches are normally operated in Layer 3 Switch mode, however, they could also be operated as L2 Switch. This document will describe the basic features supported in L2 Switch mode.
 
 ### L2 Switch Configuration Workflow
-#### 1. Config the management port
+#### 1. Config the management port and hostname
 Below is a sample command line. Please replace the eth0 and gwaddr values with correct management IP address and default gateway address.
 ```
 cat <<EOF | sudo config reload /dev/stdin -y
