@@ -39,7 +39,7 @@ sonic-cfggen -t /usr/local/lib/python2.7/dist-packages/usr/share/sonic/templates
 
 #### 5. Save ConfigDB for persistence
 ```
-sudo config save
+sudo config save -y
 ```
 
 #### 6. Restart swss
