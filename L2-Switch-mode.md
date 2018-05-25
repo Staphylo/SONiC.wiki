@@ -28,13 +28,13 @@ sudo sonic-cfggen -H --write-to-db
 Below is a sample command line. User should provide a SKU parameter. The output file is stdout for validation purpose. 
 
 ```
-sonic-cfggen -t /usr/local/lib/python2.7/dist-packages/usr/share/sonic/templates/l2switch.j2 -p -k Mellanox-SN2700
+sonic-cfggen -t /usr/local/lib/python2.7/dist-packages/usr/share/sonic/templates/l2switch.j2 -p -k Mellanox-SN2700-D48C8
 ```
 
 #### 4. Load the configuration into ConfigDB
 Existing ConfigDB will be overwritten.
 ```
-sonic-cfggen -t /usr/local/lib/python2.7/dist-packages/usr/share/sonic/templates/l2switch.j2 -p -k Mellanox-SN2700 | sudo config load /dev/stdin -y
+sonic-cfggen -t /usr/local/lib/python2.7/dist-packages/usr/share/sonic/templates/l2switch.j2 -p -k Mellanox-SN2700-D48C8 | sudo config load /dev/stdin -y
 ```
 
 #### 5. Save ConfigDB for persistence
