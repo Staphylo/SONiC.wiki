@@ -48,7 +48,7 @@ sudo systemctl restart swss
 ```
 
 ### Port Speed Configuration CLI (optional)
-Port speed is initially specified in the minigraph and load into ConfigDB. During runtime, we could config port speed by CLI. Below is a sample.
+Port speed is initially specified in the minigraph or generated in L2 switch mode and load into ConfigDB. During runtime, we could config port speed by CLI. Below is a sample.
 ```
 sudo config interface speed Ethernet0 40000
 ```
