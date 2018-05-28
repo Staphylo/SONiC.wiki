@@ -47,20 +47,25 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | [BGP/Neighbor-down fib-accelerate](https://github.com/Azure/SONiC/blob/gh-pages/doc/sonic-ecmp-acceleration.docx)   |
 |              |              |             | [PFC WD](https://github.com/Azure/SONiC/wiki/PFC-Watchdog-Design)                             |
 | SONiC.201806 | 06/15/18     | 1.3         |                                    |
-|              |              |             | Dynamic Port breakout (more platform support)|
-|              |              |             | Debian Kernel Upgrade              |
 |              |              |             | gRPC                               |
 |              |              |             | CLI framework                      |
+|              |              |             | SONiC Architecture and User Manual (Documentation)| 
+|              |              |             | Warm Reboot (best effort)          |
+|              |              |             | Dtel support (Barefoot best effort)|
+| SONiC.201809 | 09/15/18     | 1.3 (TDB)   |                                    |
+|              |              |             | Debian Kernel Upgrade to 4.9       |
+|              |              |             | Asymmetric PFC                     |
 |              |              |             | Routing Stack Graceful Restart     |
-|              |              |             | Incremental Config (IP, LAG, Port shut/unshut)|                                
-|              |              |             | TBD                                |
-|  Queue       |              |             |                                    |
-|              |              |             | Warm Reboot                        |
+|              |              |             | Incremental Config (IP, LAG, Port shut/unshut|
+|              |              |             | Dynamic Port breakout (more platform support)|                                
 |              |              |             | FRR                                |
 |              |              |             | IPv6 Link Local                    |
 | Call for Contribution|      |             |                                    |
-|              |              |             | sFlow                              |
-|              |              |             | TBD                                |
+|              |              |             | sFlow (Taken)                      |
+|              |              |             | VRF (Taken)                        |
+|              |              |             | Vxlan (Taken)                      |
+|              |              |             | L3 MLAG                            |
+|              |              |             | EVPN                               |
 
 
 
