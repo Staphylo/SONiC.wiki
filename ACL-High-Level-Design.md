@@ -448,12 +448,10 @@ Code sample which binds table to the port:
         ...
 
 #### 3.3.1.3 ACL and LAG
-TBD  
-Issues:
 
-- port added to the LAG should have no ACLs on it (cleared by SAI implementation)
-- should port's ACLs be applied to LAG when port added to LAG? First port in LAG, any, combine?
-- if ACL added to port in LAG - return error or apply to LAG? Primary/any port?
+- LAG member port shall not be added to the ACL Tables, or will be considered as invalid configuration and return fail.
+- LAG ACL configurations will be automatically applied to all the LAG members, this is done by SAI/SDK?
+- If LAG not created yet when ACL table created, ACL table will still be created and LAG port will be added to an internal pending ports list, after LAG been created, ACL table will bind to it.
 
 #### 3.3.1.3 ACL mirroring
 ```c++
