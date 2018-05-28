@@ -31,18 +31,44 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | BGP Graceful restart helper        |
 |              |              |             | BGP MP                             |
 |SONiC.201712  | 12/15/2017   | 1.0         | Fast Reload                        |
-|              |              |             | PFC WD                             |
 |              |              |             | SONiC Support SAI 1.0              |
 |              |              |             | TACACS+                            |
-|              |              |             | MAC Aging                          |
 |              |              |             | LACP Fallback                      |
 |              |              |             | MTU Setting                        |
 |              |              |             | Vlan Trunk                         |
-|              |              |             | IPv6 ACL                           |
-|              |              |             | BGP/Neighbor-down fib-accelerate   |
-|              |              |             | Port breakout                      |
+|              |              |             | Static Port breakout<sup>1<sup>    |
 |              |              |             | Dynamic ACL Upgrade                |
-|              |              |             | SWSS Unit Test Framework (best effort)|
-|              |              |             | ConfigDB Framework                 |
-| SONiC.201803 | 03/15/18     | 1.2         | Critical Resource Monitoring       |
-|              |              |             | TBD                                |
+|              |              |             | SWSS Unit Test Framework           |
+|              |              |             | CobfigDB framework                 |
+| SONiC.201803 | 03/15/18     | 1.2         |                                    |
+|              |              |             | [Critical Resource Monitoring](https://github.com/Azure/SONiC/wiki/Critical-Resource-Monitoring-High-Level-Design)       |
+|              |              |             | MAC Aging                          |
+|              |              |             | [IPv6 ACL](https://github.com/Azure/SONiC/blob/gh-pages/doc/ACL-enhancements-on-SONIC.docx)                           |
+|              |              |             | [BGP/Neighbor-down fib-accelerate](https://github.com/Azure/SONiC/blob/gh-pages/doc/sonic-ecmp-acceleration.docx)   |
+|              |              |             | [PFC WD](https://github.com/Azure/SONiC/wiki/PFC-Watchdog-Design)                             |
+| SONiC.201806 | 06/15/18     | 1.3         |                                    |
+|              |              |             | gRPC                               |
+|              |              |             | CLI framework                      |
+|              |              |             | SONiC Architecture and User Manual (Documentation)| 
+|              |              |             | Warm Reboot (best effort)          |
+|              |              |             | Dtel support (Barefoot best effort)|
+| SONiC.201809 | 09/15/18     | 1.3 (TDB)   |                                    |
+|              |              |             | Debian Kernel Upgrade to 4.9       |
+|              |              |             | Asymmetric PFC                     |
+|              |              |             | Routing Stack Graceful Restart     |
+|              |              |             | Incremental Config (IP, LAG, Port shut/unshut|
+|              |              |             | Dynamic Port breakout (more platform support)|                                
+|              |              |             | FRR                                |
+|              |              |             | IPv6 Link Local                    |
+| Call for Contribution|      |             |                                    |
+|              |              |             | sFlow (Taken)                      |
+|              |              |             | VRF (Taken)                        |
+|              |              |             | Vxlan (Taken)                      |
+|              |              |             | L3 MLAG                            |
+|              |              |             | EVPN                               |
+
+
+
+**NOTE**
+1. Not available on Broadcom platform
+
