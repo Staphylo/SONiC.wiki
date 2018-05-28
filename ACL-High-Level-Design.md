@@ -446,12 +446,12 @@ Code sample which binds table to the port:
             sai_object_id_t group_member_oid;
             status = port.bindAclTable(group_member_oid, table_oid);
         ...
+If LAG port not created yet when bind ACL table to it, LAG port will be added to an internal pending port list, after LAG port created, AclOrch will get notification from STATE_DB, and will bind the ACL table to the LAG port. This is implemented by adding a "doAclTablePortUpdateTask" to handle the port configured notification from STATE_DB.
 
 #### 3.3.1.3 ACL and LAG
 
 - LAG member port shall not be added to the ACL Tables, or will be considered as invalid configuration and return fail.
-- LAG ACL configurations will be automatically applied to all the LAG members, this is done by SAI/SDK?
-- If LAG not created yet when ACL table created, ACL table will still be created and LAG port will be added to an internal pending ports list, after LAG been created, ACL table will bind to it.
+- LAG ACL configurations will be automatically applied to all the LAG members, this is done by SAI/SDK.
 
 #### 3.3.1.3 ACL mirroring
 ```c++
