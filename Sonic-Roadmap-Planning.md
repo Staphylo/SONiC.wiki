@@ -46,7 +46,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | [IPv6 ACL](https://github.com/Azure/SONiC/blob/gh-pages/doc/ACL-enhancements-on-SONIC.docx)                           |
 |              |              |             | [BGP/Neighbor-down fib-accelerate](https://github.com/Azure/SONiC/blob/gh-pages/doc/sonic-ecmp-acceleration.docx)   |
 |              |              |             | [PFC WD](https://github.com/Azure/SONiC/wiki/PFC-Watchdog-Design)                             |
-| SONiC.201806 | 06/15/18     | 1.3         |                                    |
+| SONiC.201806 | 06/15/18     | 1.3         | Will be delayed                    |
 |              |              |             | gRPC                               |
 |              |              |             | CLI framework                      |
 |              |              |             | SONiC Architecture and User Manual (Documentation)| 
@@ -64,7 +64,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | sFlow (Taken)                      |
 |              |              |             | VRF (Taken)                        |
 |              |              |             | Vxlan (Taken)                      |
-|              |              |             | L3 MLAG                            |
+|              |              |             | L3 MLAG （Taken)                   |
 |              |              |             | EVPN                               |
 
 
