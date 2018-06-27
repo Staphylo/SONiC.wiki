@@ -47,11 +47,12 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | [BGP/Neighbor-down fib-accelerate](https://github.com/Azure/SONiC/blob/gh-pages/doc/sonic-ecmp-acceleration.docx)   |
 |              |              |             | [PFC WD](https://github.com/Azure/SONiC/wiki/PFC-Watchdog-Design)                             |
 | SONiC.201806 | 06/15/18     | 1.3         | Will be delayed                    |
-|              |              |             | gRPC                               |
-|              |              |             | CLI framework                      |
+|              |              |             | [gRPC](https://github.com/Azure/SONiC/pull/207)|
+|              |              |             | [CLI framework] (https://github.com/Azure/SONiC/pull/205)|
 |              |              |             | SONiC Architecture and User Manual (Documentation)| 
-|              |              |             | Warm Reboot (best effort)          |
-|              |              |             | Dtel support (Barefoot best effort)|
+|              |              |             | [Sensor transceiver monitoring](https://github.com/Azure/SONiC/pull/202)|
+|              |              |             | [Warm Reboot (best effort)](https://github.com/Azure/SONiC/pull/187) |
+|              |              |             | [Dtel support (Barefoot best effort)](https://github.com/Azure/SONiC/pull/182)|
 | SONiC.201809 | 09/15/18     | 1.3 (TDB)   |                                    |
 |              |              |             | Debian Kernel Upgrade to 4.9       |
 |              |              |             | Asymmetric PFC                     |
