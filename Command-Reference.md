@@ -12,7 +12,7 @@ admin@sonic's password:
 To view a full list of available `show` subcommands, you can enter `show -?`, `show -h` or `show --help`
 - Example:
 ```
-user@debug:~$ show -?
+admin@sonic:~$ show -?
 Usage: show [OPTIONS] COMMAND [ARGS]...
 
   SONiC command line - 'show' command
@@ -77,7 +77,7 @@ Commands:
   - Displays software component versions of the currently running SONiC image. This includes the SONiC image version as well as Docker image versions. You can find details of the SONiC image version format [here](sonic-version).
   - Example:
   ```
-  admin@SONiC:~$ show version
+  admin@sonic:~$ show version
   SONiC Software Version: YYYYMMDD.RR
   Distribution: Debian 8.11
   Kernel: 3.16.0-5-amd64
@@ -148,7 +148,7 @@ Commands:
   - Displays the cause of the previous reboot
   - Example:
   ```
-  admin@SONiC:~$ show reboot-cause
+  admin@sonic:~$ show reboot-cause
   User issued reboot command [User: admin, Time: Sat Jun 23 01:30:43 UTC 2018]
   ```
  
@@ -156,7 +156,7 @@ Commands:
   - Displays the current system uptime
   - Example:
   ```
-  admin@SONiC:~$ show uptime
+  admin@sonic:~$ show uptime
   up 8 weeks, 6 days, 14 hours, 16 minutes
   ```
 
@@ -164,37 +164,37 @@ Commands:
   - Displays the all currently stored log messages
   - Example:
   ```
-  admin@SONiC:~$ show logging
+  admin@sonic:~$ show logging
   ```
   - It can be useful to pipe the output from `show logging` to the command `more` in order to examine one screenful of log messages at a time
   - Example:
   ```
-  admin@SONiC:~$ show logging | more
+  admin@sonic:~$ show logging | more
   ```
   - Optionally, you can specify a process name in order to display only log messages mentioning that process
   - Example:
   ```
-  admin@SONiC:~$ show logging sensord
+  admin@sonic:~$ show logging sensord
   ```
   - Optionally, you can specify a number of lines to display using the `-l' or `--lines` option. Only the most recent N lines will be displayed. Also note that this option can be combined with a process name.
   - Examples:
   ```
-  admin@SONiC:~$ show logging --lines 50
+  admin@sonic:~$ show logging --lines 50
   ```
   ```
-  admin@SONiC:~$ show logging sensord --lines 50
+  admin@sonic:~$ show logging sensord --lines 50
   ```
   - Optionally, you can follow the log live as entries are written to it by specifying the `-f` or `--follow` flag
   - Example:
   ```
-  admin@SONiC:~$ show logging --follow
+  admin@sonic:~$ show logging --follow
   ```
 
 - `show users`
   - Displays a list of users currently logged in to the device
   - Example:
   ```
-  admin@SONiC:~$ show users
+  admin@sonic:~$ show users
   admin    pts/9        May 11 22:32 (100.127.20.23)
   ```
 
