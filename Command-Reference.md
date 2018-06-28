@@ -1,9 +1,10 @@
 ### SSH Login
-- Default credential: admin/YourPaSsWoRd
+- Default credential (if not modified at image build time): admin/YourPaSsWoRd
 
 - Example:
 ```
 user@debug:~$ ssh admin@sonic
+admin@sonic's password:
 ```
 
 ### Help
@@ -38,6 +39,7 @@ Commands:
   platform              Show platform-specific hardware info
   processes             Display process information
   queue                 Show details of the queues
+  reboot-cause          Show cause of most recent reboot
   runningconfiguration  Show current running configuration...
   services              Show all daemon services
   startupconfiguration  Show startup configuration information
@@ -50,7 +52,7 @@ Commands:
   vlan                  Show VLAN information
 ```
 
-The same syntax applies to all subcommands of `show` which themselves contain subcommands
+The same syntax applies to all subgroups of `show` which themselves contain subcommands, and subcommands which accept options/arguments.
 - Example:
 ```
 user@debug:~$ show interfaces -?
@@ -76,28 +78,47 @@ Commands:
   - Example:
   ```
   admin@SONiC:~$ show version
-  SONiC Software Version: SONiC.HEAD.769-147b89f
-  Distribution: Debian 8.7
-  Kernel: 3.16.0-4-amd64
-  Build commit: 147b89f
-  Build date: Tue Apr 25 23:17:13 UTC 2017
+  SONiC Software Version: YYYYMMDD.RR
+  Distribution: Debian 8.11
+  Kernel: 3.16.0-5-amd64
+  Build commit: 9ad87f9
+  Build date: Wed Jun 27 05:19:21 UTC 2018
   Built by: build@jenkins-worker-internal-1
 
   Docker images:
   REPOSITORY                TAG                 IMAGE ID            SIZE
-  docker-syncd-brcm         latest              e0718ff09fa9        282.8 MB
-  docker-orchagent-brcm     latest              2e66189adf3e        252.8 MB
-  docker-dhcp-relay         latest              708ffe9c382e        248.4 MB
-  docker-database           latest              ce1157a4c32e        216.4 MB
-  docker-snmp-sv2           latest              dfd1ea263f76        289.9 MB
-  docker-teamd              latest              b70c8c266250        250.3 MB
-  docker-platform-monitor   latest              13dd1d45c31e        273.5 MB
-  docker-lldp-sv2           latest              5792e34980cc        254.9 MB
-  docker-fpm                latest              c611a97cf5fa        256.8 MB
+  docker-syncd-brcm          YYYYMMDD.RR         f6a7adbb95a6        364.5 MB
+  docker-syncd-brcm          latest              f6a7adbb95a6        364.5 MB
+  docker-orchagent-brcm      YYYYMMDD.RR         b896a17d96b4        290.7 MB
+  docker-orchagent-brcm      latest              b896a17d96b4        290.7 MB
+  docker-lldp-sv2            YYYYMMDD.RR         3dbc7d25a5b1        303.2 MB
+  docker-lldp-sv2            latest              3dbc7d25a5b1        303.2 MB
+  docker-dhcp-relay          YYYYMMDD.RR         15757ace0a44        285.2 MB
+  docker-dhcp-relay          latest              15757ace0a44        285.2 MB
+  docker-database            YYYYMMDD.RR         b6ea81e707e7        285.2 MB
+  docker-database            latest              b6ea81e707e7        285.2 MB
+  docker-snmp-sv2            YYYYMMDD.RR         cbdf8d9b94a6        323 MB
+  docker-snmp-sv2            latest              cbdf8d9b94a6        323 MB
+  docker-teamd               YYYYMMDD.RR         3fdf0110a40a        290.6 MB
+  docker-teamd               latest              3fdf0110a40a        290.6 MB
+  docker-router-advertiser   YYYYMMDD.RR         84078d34ac64        282.8 MB
+  docker-router-advertiser   latest              84078d34ac64        282.8 MB
+  docker-platform-monitor    YYYYMMDD.RR         0a449d531aaf        304.7 MB
+  docker-platform-monitor    latest              0a449d531aaf        304.7 MB
+  docker-fpm-quagga          YYYYMMDD.RR         6ba5315eb650        297.1 MB
+  docker-fpm-quagga          latest              6ba5315eb650        297.1 MB
   ```
+  
+### System Status
 
-### Hardware Platform
-
+- `show clock`
+  - Displays the current date and time configured on the system
+  - Example:
+  ```
+  admin@sonic:~$ show clock
+  Thu Jun 28 21:55:19 UTC 2018
+  ```
+  
 - `show environment`
   - Displays platform environmentals, such as voltages, temperatures and fan speeds
   - Example:
@@ -122,6 +143,63 @@ Commands:
   Adapter: i2c-2-mux (chan_id 1)
   temp1:        +27.4 C  (high = +50.0 C, hyst = +25.0 C)
   ```
+
+- `show reboot-cause`
+  - Displays the cause of the previous reboot
+  - Example:
+  ```
+  admin@SONiC:~$ show reboot-cause
+  User issued reboot command [User: admin, Time: Sat Jun 23 01:30:43 UTC 2018]
+  ```
+ 
+- `show uptime`
+  - Displays the current system uptime
+  - Example:
+  ```
+  admin@SONiC:~$ show uptime
+  up 8 weeks, 6 days, 14 hours, 16 minutes
+  ```
+
+- `show logging ([<process-name>] [-l lines] | [-f])`
+  - Displays the all currently stored log messages
+  - Example:
+  ```
+  admin@SONiC:~$ show logging
+  ```
+  - It can be useful to pipe the output from `show logging` to the command `more` in order to examine one screenful of log messages at a time
+  - Example:
+  ```
+  admin@SONiC:~$ show logging | more
+  ```
+  - Optionally, you can specify a process name in order to display only log messages mentioning that process
+  - Example:
+  ```
+  admin@SONiC:~$ show logging sensord
+  ```
+  - Optionally, you can specify a number of lines to display using the `-l' or `--lines` option. Only the most recent N lines will be displayed. Also note that this option can be combined with a process name.
+  - Examples:
+  ```
+  admin@SONiC:~$ show logging --lines 50
+  ```
+  ```
+  admin@SONiC:~$ show logging sensord --lines 50
+  ```
+  - Optionally, you can follow the log live as entries are written to it by specifying the `-f` or `--follow` flag
+  - Example:
+  ```
+  admin@SONiC:~$ show logging --follow
+  ```
+
+- `show users`
+  - Displays a list of users currently logged in to the device
+  - Example:
+  ```
+  admin@SONiC:~$ show users
+  admin    pts/9        May 11 22:32 (100.127.20.23)
+  ```
+
+### Hardware Platform
+
 - `show platform summary`
   - Displays a summary of the device's hardware platform
   - Example:
@@ -914,55 +992,6 @@ Commands:
       2 root      20   0       0      0      0 S   0.0  0.0   0:00.00 kthreadd
       3 root      20   0       0      0      0 S   0.0  0.0   0:00.56 ksoftirqd/0
       5 root       0 -20       0      0      0 S   0.0  0.0   0:00.00 kworker/0:0H
-  ```
-
-#### Uptime
-- `show uptime`
-  - Displays the current system uptime
-  - Example:
-  ```
-  admin@SONiC:~$ show uptime
-  up 8 weeks, 6 days, 14 hours, 16 minutes
-  ```
-
-#### Users
-- `show users`
-  - Displays a list of users currently logged in to the device
-  - Example:
-  ```
-  admin@SONiC:~$ show users
-  admin    pts/9        May 11 22:32 (100.127.20.23)
-  ```
-
-#### Logging
-- `show logging ([<process-name>] [-l lines] | [-f])`
-  - Displays the all currently stored log messages
-  - Example:
-  ```
-  admin@SONiC:~$ show logging
-  ```
-  - It can be useful to pipe the output from `show logging` to the command `more` in order to examine one screenful of log messages at a time
-  - Example:
-  ```
-  admin@SONiC:~$ show logging | more
-  ```
-  - Optionally, you can specify a process name in order to display only log messages mentioning that process
-  - Example:
-  ```
-  admin@SONiC:~$ show logging sensord
-  ```
-  - Optionally, you can specify a number of lines to display using the `-l' or `--lines` option. Only the most recent N lines will be displayed. Also note that this option can be combined with a process name.
-  - Examples:
-  ```
-  admin@SONiC:~$ show logging --lines 50
-  ```
-  ```
-  admin@SONiC:~$ show logging sensord --lines 50
-  ```
-  - Optionally, you can follow the log live as entries are written to it by specifying the `-f` or `--follow` flag
-  - Example:
-  ```
-  admin@SONiC:~$ show logging --follow
   ```
 
 ### Configuration
