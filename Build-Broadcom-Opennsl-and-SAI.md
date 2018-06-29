@@ -3,7 +3,7 @@ Almost all users could build SONiC image by following guide on [Building Guide](
 
 # Prepare build environment
 1. Clone [SONiC Build Image Repo](https://github.com/Azure/sonic-buildimage)
-2. Make sure you are using a branch with [pull request #1155](https://github.com/Azure/sonic-buildimage/pull/1155), follow [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md) to finish one full build of SONiC image. But when issuing make, make sure provide two options: `KEEP_SLAVE_ON=yes SOURCE_FOLDER=<your source folder, e.g. /home/<username>/src>`.
+2. Make sure you are using a branch with [pull request #1155](https://github.com/Azure/sonic-buildimage/pull/1155), follow [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md) to finish one full build of SONiC image. But when issuing make, make sure provide two options: `KEEP_SLAVE_ON=yes SOURCE_FOLDER=<your source folder, e.g. /var/<username>/src>`.
 (If you quit the build slave docker, you will have to repeat step 2-4 before each build).
 
 3. Inside the socket build slave, issue following command:
