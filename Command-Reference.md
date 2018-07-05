@@ -74,7 +74,7 @@ Commands:
 
 ### Software Component Versions
 - `show version`
-  - Displays software component versions of the currently running SONiC image. This includes the SONiC image version as well as Docker image versions. You can find details of the SONiC image version format [here](sonic-version).
+  - Display software component versions of the currently running SONiC image. This includes the SONiC image version as well as Docker image versions. You can find details of the SONiC image version format [here](sonic-version).
   - Example:
   ```
   admin@sonic:~$ show version
@@ -112,7 +112,7 @@ Commands:
 ### System Status
 
 - `show clock`
-  - Displays the current date and time configured on the system
+  - Display the current date and time configured on the system
   - Example:
   ```
   admin@sonic:~$ show clock
@@ -120,7 +120,7 @@ Commands:
   ```
   
 - `show environment`
-  - Displays platform environmentals, such as voltages, temperatures and fan speeds
+  - Display platform environmentals, such as voltages, temperatures and fan speeds
   - Example:
   ```
   admin@sonic:~$ show environment
@@ -145,7 +145,7 @@ Commands:
   ```
 
 - `show reboot-cause`
-  - Displays the cause of the previous reboot
+  - Display the cause of the previous reboot
   - Example:
   ```
   admin@sonic:~$ show reboot-cause
@@ -153,7 +153,7 @@ Commands:
   ```
  
 - `show uptime`
-  - Displays the current system uptime
+  - Display the current system uptime
   - Example:
   ```
   admin@sonic:~$ show uptime
@@ -161,7 +161,7 @@ Commands:
   ```
 
 - `show logging ([<process-name>] [-l lines] | [-f])`
-  - Displays the all currently stored log messages
+  - Display the all currently stored log messages
   - Example:
   ```
   admin@sonic:~$ show logging
@@ -191,7 +191,7 @@ Commands:
   ```
 
 - `show users`
-  - Displays a list of users currently logged in to the device
+  - Display a list of users currently logged in to the device
   - Example:
   ```
   admin@sonic:~$ show users
@@ -201,7 +201,7 @@ Commands:
 ### Hardware Platform
 
 - `show platform summary`
-  - Displays a summary of the device's hardware platform
+  - Display a summary of the device's hardware platform
   - Example:
   ```
   admin@sonic:~$ show platform summary
@@ -211,7 +211,7 @@ Commands:
   ```
 
 - `show platform syseeprom`
-  - Decodes and displays system information stored on the EEPROM.
+  - Display information stored on the system EEPROM.
   - Example:
   ```
   admin@sonic:~$ show platform syseeprom
@@ -230,7 +230,7 @@ Commands:
   ```
 
 - `show platform psustatus`
-  - Displays a status of the device's power supply units
+  - Display a status of the device's power supply units
   - Example:
   ```
   admin@sonic:~$ show platform psustatus
@@ -299,7 +299,7 @@ Commands:
 #### ARP
 
 - `show arp [<ip-address>]`
-  - Displays the entire ARP table
+  - Display the entire ARP table
   - Example:
   ```
   admin@sonic:~$ show arp
@@ -454,7 +454,7 @@ Commands:
 #### LAG
 
 - `show interfaces portchannel`
-  - Displays information regarding port-channel interfaces
+  - Display information regarding port-channel interfaces
   - Example:
   ```
   admin@sonic:~$ show interfaces portchannel
@@ -474,7 +474,7 @@ Commands:
 #### LLDP
 
 - `show lldp table`
-  - Displays a summary of all LLDP neighbors in a pretty one-shot command.
+  - Display a summary of all LLDP neighbors in a pretty one-shot command.
   - Example:
   ```
   admin@sonic:~$ show lldp table
@@ -490,7 +490,7 @@ Commands:
   ```
 
 - `show lldp neighbors [<interface-name>]`
-  - Displays more detail about all LLDP neighbors
+  - Display more detail about all LLDP neighbors
   - Example:
   ```
   admin@sonic:~$ show lldp neighbors
@@ -614,7 +614,7 @@ Commands:
 ### Layer 3
 
 - `show interfaces summary [<interface-name>]`
-  - Displays information regarding the network interfaces
+  - Display information regarding the network interfaces
   - Example:
   ```
   admin@sonic:~$ show interfaces summary
@@ -669,7 +669,7 @@ Commands:
   ```
 
 - `show interfaces counters`
-  - Displays packet counters for all interfaces over a period of 30 seconds
+  - Display packet counters for all interfaces over a period of 30 seconds
     - NOTE: This command takes 30 seconds to execute
   - Example:
   ```
@@ -686,7 +686,7 @@ Commands:
   ```
 
 - `show ip route [<ip-address>]`
-  - Displays the IP routing table
+  - Display the IP routing table
   - Example:
   ```
   admin@sonic:~$ show ip route
@@ -721,7 +721,7 @@ Commands:
 #### BGP
 
 - `show ip bgp summary`
-  - Displays a summary of the status of all IPv4 Border Gateway Protocol (BGP) sessions
+  - Display a summary of the status of all IPv4 Border Gateway Protocol (BGP) sessions
   - Example:
   ```
   admin@sonic:~$ show ip bgp summary
@@ -751,7 +751,7 @@ Commands:
   ```
 
 - `show ip bgp neighbors [<ipv4-address> [advertised-routes | received-routes | routes]]`
-  - Displays details of IPv4 Border Gateway Protocol (BGP) neighbors
+  - Display details of IPv4 Border Gateway Protocol (BGP) neighbors
   - Example:
   ```
   admin@sonic:~$ show ip bgp neighbors
@@ -812,7 +812,7 @@ Commands:
   ```
 
 - `show ipv6 bgp summary`
-  - Displays a summary of the status of all IPv6 Border Gateway Protocol (BGP) sessions
+  - Display a summary of the status of all IPv6 Border Gateway Protocol (BGP) sessions
   - Example:
   ```
   admin@sonic:~$ show ipv6 bgp summary
@@ -830,7 +830,7 @@ Commands:
   ```
 
 - `show ipv6 bgp neighbors <ipv6-address> (advertised-routes | received-routes | routes)`
-  - Displays details of IPv6 Border Gateway Protocol (BGP) neighbors
+  - Display details of IPv6 Border Gateway Protocol (BGP) neighbors
   -  In this mode, you must specify the IPv6 address of a neighbor and choose whether you want to display all routes advertised to the specified neighbor, all routes received from the specified neighbor or all received and accepted routes from the specified neighbor.
   - Example:
   ```
@@ -845,7 +845,7 @@ Commands:
 
 #### NTP
 - `show ntp`
-  - Displays a list of NTP peers known to the server as well as a summary of their state
+  - Display a list of NTP peers known to the server as well as a summary of their state
   - Example:
   ```
   admin@sonic:~$ show ntp
@@ -974,7 +974,7 @@ Commands:
 
 #### Processes
 - `show processes cpu`
-  - Displays the current CPU usage by process
+  - Display the current CPU usage by process
   - Example:
   ```
   admin@SONiC:~$ show processes cpu
@@ -998,7 +998,7 @@ Commands:
 #### Startup Configuration
 
 - `show startupconfiguration bgp`
-  - Displays the startup configuration for BGP
+  - Display the startup configuration for BGP
   - Example:
   ```
   admin@sonic:~$ show startupconfiguration bgp
@@ -1007,35 +1007,49 @@ Commands:
 #### Running Configuration
 
 - `show runningconfiguration bgp`
-  - Displays the current running configuration for BGP
+  - Display the current running configuration for BGP
   - Example:
   ```
   admin@sonic:~$ show runningconfiguration bgp
   ```
 
 - `show runningconfiguration interfaces`
-  - Displays the current running configuration for the interfaces
+  - Display the current running configuration for the interfaces
   - Example:
   ```
   admin@sonic:~$ show runningconfiguration interfaces
   ```
 
 - `show runningconfiguration ntp`
-  - Displays the current running configuration for NTP
+  - Display the current running configuration for NTP
   - Example:
   ```
   admin@sonic:~$ show runningconfiguration ntp
   ```
 
 - `show runningconfiguration snmp`
-  - Displays the current running configuration for SNMP
+  - Display the current running configuration for SNMP
   - Example:
   ```
   admin@sonic:~$ show runningconfiguration snmp
   ```
 
+- `sudo config interface shutdown <interface-name>`
+  - Shut down the interface specified by \<interface-name\>
+  - Examples:
+  ```
+  admin@sonic:~$ sudo config interface shutdown Ethernet0
+  ```
+
+- `sudo config interface startup <interface-name>`
+  - Bring up the interface specified by \<interface-name\>
+  - Examples:
+  ```
+  admin@sonic:~$ sudo config interface startup Ethernet0
+  ```
+
 - `sudo config bgp shutdown (<ip-address> | <hostname>)`
-  - Shuts down a BGP session with a neighbor by that neighbor's IP address or hostname
+  - Shut down a BGP session with a neighbor by that neighbor's IP address or hostname
   - Examples:
   ```
   admin@sonic:~$ sudo config bgp shutdown neighbor 192.168.1.124
@@ -1045,14 +1059,14 @@ Commands:
   ```
 
 - `sudo config bgp shutdown all`
-  - Shuts down all BGP sessions
+  - Shut down all BGP sessions
   - Examples:
   ```
   admin@sonic:~$ sudo config bgp shutdown all
   ```
 
 - `sudo config bgp startup (<ip-address> | <hostname>)`
-  - Starts up a BGP session with a neighbor by that neighbor's IP address or hostname
+  - Start up a BGP session with a neighbor by that neighbor's IP address or hostname
   - Examples:
   ```
   admin@sonic:~$ sudo config bgp startup neighbor 192.168.1.124
@@ -1062,7 +1076,7 @@ Commands:
   ```
 
 - `sudo config bgp startup all`
-  - Starts up all BGP sessions
+  - Start up all BGP sessions
   - Examples:
   ```
   admin@sonic:~$ sudo config bgp startup all
@@ -1071,7 +1085,7 @@ Commands:
 #### AAA Authentication Configuration
 
 - `show aaa`
-  - Displays AAA authentication configuration
+  - Display AAA authentication configuration
   - Example:
   ```
   admin@sonic:~$ show aaa
@@ -1130,7 +1144,7 @@ Commands:
   ```
 
 - `sonic_installer list`
-  - Displays information about currently installed images. It displays a list of installed images, currently running image and image set to be loaded after reboot.
+  - Display information about currently installed images. It displays a list of installed images, currently running image and image set to be loaded after reboot.
   - Example:
   ```
   admin@sonic:~$ sonic_installer list 
