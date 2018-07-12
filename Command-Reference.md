@@ -802,13 +802,13 @@ Commands:
   - Optionally, you can specify an IP address in order to display only that particular neighbor. In this mode, you can optionally specify whether you want to display all routes advertised to the specified neighbor, all routes received from the specified neighbor or all routes (received and accepted) from the specified neighbor.
   - Example:
   ```
-  admin@sonic:~$ show bgp neighbors 192.168.1.161
+  admin@sonic:~$ show ip bgp neighbors 192.168.1.161
 
-  admin@sonic:~$ show bgp neighbors 192.168.1.161 advertised-routes
+  admin@sonic:~$ show ip bgp neighbors 192.168.1.161 advertised-routes
 
-  admin@sonic:~$ show bgp neighbors 192.168.1.161 received-routes
+  admin@sonic:~$ show ip bgp neighbors 192.168.1.161 received-routes
 
-  admin@sonic:~$ show bgp neighbors 192.168.1.161 routes
+  admin@sonic:~$ show ip bgp neighbors 192.168.1.161 routes
   ```
 
 - `show ipv6 bgp summary`
