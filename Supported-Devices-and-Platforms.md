@@ -2,7 +2,7 @@ Following is the list of platforms that support SONiC. Last updated Mar 2018.
 
 | Switch Vendor  | Switch SKU  | ASIC Vendor       | Swich ASIC        | Port Configuration  | SONiC Image | 
 |----------|-------------------|-------------------|-------------------|---------------------|------------------------|
-| Alpha    | SNH061B0-640F     | Broadcom          | Tomahawk2         |  64x100G            | [SONiC-ONIE-Alpha] (ftp://ftp.alphanetworks.com/)    |
+| Alpha    | SNH061B0-640F     | Broadcom          | Tomahawk2         |  64x100G            | [SONiC-ONIE-Alpha](ftp://ftp.alphanetworks.com/)    |
 | Arista   | 7050QX-32         | Broadcom          | Trident2          |  32x40G             | [SONiC-Aboot-Broadcom](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all/lastSuccessfulBuild/artifact/target/sonic-aboot-broadcom.swi)<sup>2</sup>             |
 | Arista   | 7050QX-32S        | Broadcom         | Trident2          |  32x40G             | [SONiC-Aboot-Broadcom](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all/lastSuccessfulBuild/artifact/target/sonic-aboot-broadcom.swi)             |
 | Arista   | 7060CX-32S        | Broadcom         | Tomahawk          |  32x100G            | [SONiC-Aboot-Broadcom](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all/lastSuccessfulBuild/artifact/target/sonic-aboot-broadcom.swi)             |
