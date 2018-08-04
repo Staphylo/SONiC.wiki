@@ -46,19 +46,20 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | [IPv6 ACL](https://github.com/Azure/SONiC/blob/gh-pages/doc/ACL-enhancements-on-SONIC.docx) |
 |              |              |             | [BGP/Neighbor-down fib-accelerate](https://github.com/Azure/SONiC/blob/gh-pages/doc/sonic-ecmp-acceleration.docx)   |
 |              |              |             | [PFC WD](https://github.com/Azure/SONiC/wiki/PFC-Watchdog-Design)                             |
-| SONiC.201806 | 06/15/18     | 1.3         | Will be delayed                    |
+| SONiC.201807 | 07/30/18     | 1.3         |                   |
 |              |              |             | [gRPC](https://github.com/Azure/SONiC/pull/207)|
-|              |              |             | [CLI framework](https://github.com/Azure/SONiC/pull/205)|
+|              |              |             | [Dtel support (Barefoot best effort)](https://github.com/Azure/SONiC/pull/182)|
 |              |              |             | SONiC Architecture and User Manual (Documentation)| 
 |              |              |             | [Sensor transceiver monitoring](https://github.com/Azure/SONiC/pull/202)|
-|              |              |             | [Warm Reboot (best effort)](https://github.com/Azure/SONiC/pull/187) |
-|              |              |             | [Dtel support (Barefoot best effort)](https://github.com/Azure/SONiC/pull/182)|
 | SONiC.201809 | 09/15/18     | 1.3 (TDB)   |                                    |
 |              |              |             | Debian Kernel Upgrade to 4.9       |
+|              |              |             | [Warm Reboot (best effort)](https://github.com/Azure/SONiC/pull/187) |
+|              |              |             | [CLI framework](https://github.com/Azure/SONiC/pull/205)|
 |              |              |             | Asymmetric PFC                     |
 |              |              |             | Routing Stack Graceful Restart     |
 |              |              |             | Incremental Config (IP, LAG, Port shut/unshut|
-|              |              |             | Dynamic Port breakout (more platform support)|                                
+| Backlog      |              |             |                                    |
+|              |              |             | Dynamic Port breakout (more platform support) |                                
 |              |              |             | FRR                                |
 |              |              |             | IPv6 Link Local                    |
 | Call for Contribution|      |             |                                    |
