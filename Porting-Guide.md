@@ -47,7 +47,7 @@ All files that contain configuration or diagnostic information that are specific
 
 SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardware SKU*. Some devices share the majority of the same hardware and only differ in, for example, the number/type of front panel ports (due to breakout configurations, etc.). In other words, multiple *hardware SKUs* can be configured on top of the same *platform*. While the front panel port configurations of these devices may differ, they still share common platform hardware like fans, sensors and system EEPROMs. The SONiC directory structure for device-specific files reflects this hierarchy and is designed to reduce the need for duplicate files as follows:
 
-- The `device/` directory contains one subdirectory per switch vendor, named `<VENDOR_NAME>/` (e.g., `dell`, `mellanox`).
+- The `device/` directory contains one subdirectory per device vendor, named `<VENDOR_NAME>/` (e.g., `dell`, `mellanox`).
   - Each `<VENDOR_NAME>/` directory contains one subdirectory per unique ONIE platform string, named `<ONIE_PLATFORM_STRING>/` (e.g., `x86_64-dell_s6000_s1220-r0`, `x86_64-mlnx_msn2700-r0`) and contains configuration files shared by *all* hardware SKUs built upon that platform.
     - Each `<ONIE_PLATFORM_STRING>/` directory contains one subdirectory per unique hardware SKU, named `<HARDWARE_SKU>/` (e.g., `Force10-S6000`, `ACS-MSN2700`) and contains configuration files specific to that individual hardware SKU.
 
