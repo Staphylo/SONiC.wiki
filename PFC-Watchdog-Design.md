@@ -38,22 +38,22 @@ This document describes the high level design of the PFC WD feature.
 - Support egress ACL for drop mitigation action (S)
 
 # 2 Modules Design
-## 2.1 App DB
+## 2.1 Config DB
 ### 2.1.1 PFC WD Table
     ; Defines PFC WD configuration on a port
     key                              = PFC_WD_TABLE:ifname           ; configuration for watchdog on port
     ; field                          = value
-    state                            = "enabled"/"disabled"          ; state of WD as configured by user
-    t0                               = 1*3DIGIT                      ; t0 pause duration in msecs time after which
-                                                                     ; queue is considered to be in PFC
+
+    detection_time                   = 1*3DIGIT                      ; pause storm happen for detection_time in msecs
+                                                                     ; after which queue is considered to be in PFC
                                                                      ; storm, and watchdog action is triggered.
-    t1                               = 1*3DIGIT                      ; t1 time in msecs after which
+    restoration_time                 = 1*3DIGIT                      ; restoration_time in msecs after which
                                                                      ; queue in PFC storm state is
                                                                      ; restored if no pause frames were received.
     action                           = "drop"/"forward"              ; action taken by watchdog in case
                                                                      ; of PFC storm detection.
-## 2.2 PFC_WD DB
-Orchagent can have different strategies or criteria for storm detection, hence it needs to tell syncd which counters to poll.
+## 2.2 FLEX_COUNTER DB
+Orchagent can have different strategies or criteria for storm detection, which might require different counters. Hence it needs to tell syncd which counters to poll. It is achieved by FLEX_COUNTER DB
 
 ### 2.2.1 PFC WD Queue Table
     ; Defines schema for queues that must be polled by syncd, and corresponding counters
