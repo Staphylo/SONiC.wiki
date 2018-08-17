@@ -43,32 +43,34 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 | SONiC.201803 | 03/15/18     | 1.2         |                                    |
 |              |              |             | [Critical Resource Monitoring](https://github.com/Azure/SONiC/wiki/Critical-Resource-Monitoring-High-Level-Design)       |
 |              |              |             | MAC Aging                          |
-|              |              |             | [IPv6 ACL](https://github.com/Azure/SONiC/blob/gh-pages/doc/ACL-enhancements-on-SONIC.docx)                           |
+|              |              |             | [IPv6 ACL](https://github.com/Azure/SONiC/blob/gh-pages/doc/ACL-enhancements-on-SONIC.docx) |
 |              |              |             | [BGP/Neighbor-down fib-accelerate](https://github.com/Azure/SONiC/blob/gh-pages/doc/sonic-ecmp-acceleration.docx)   |
 |              |              |             | [PFC WD](https://github.com/Azure/SONiC/wiki/PFC-Watchdog-Design)                             |
-| SONiC.201806 | 06/15/18     | 1.3         |                                    |
-|              |              |             | gRPC                               |
-|              |              |             | CLI framework                      |
+| SONiC.201807 | 07/30/18     | 1.3         |                   |
+|              |              |             | [gRPC](https://github.com/Azure/SONiC/pull/207)|
+|              |              |             | [Dtel support (Barefoot best effort)](https://github.com/Azure/SONiC/pull/182)|
 |              |              |             | SONiC Architecture and User Manual (Documentation)| 
-|              |              |             | Warm Reboot (best effort)          |
-|              |              |             | Dtel support (Barefoot best effort)|
+|              |              |             | [Sensor transceiver monitoring](https://github.com/Azure/SONiC/pull/202)|
+|              |              |             |LLDP extended MIB: lldpremtable, lldplocporttable, lldpremmanaddrtable, lldplocmanaddrtable, lldplocporttable, lldpLocalSystemData|
 | SONiC.201809 | 09/15/18     | 1.3 (TDB)   |                                    |
 |              |              |             | Debian Kernel Upgrade to 4.9       |
+|              |              |             | [Warm Reboot (best effort)](https://github.com/Azure/SONiC/pull/187) |
+|              |              |             | [CLI framework](https://github.com/Azure/SONiC/pull/205)|
 |              |              |             | Asymmetric PFC                     |
 |              |              |             | Routing Stack Graceful Restart     |
 |              |              |             | Incremental Config (IP, LAG, Port shut/unshut|
-|              |              |             | Dynamic Port breakout (more platform support)|                                
+| Backlog      |              |             |                                    |
+|              |              |             | Port breakout (more platform support) |                                
 |              |              |             | FRR                                |
 |              |              |             | IPv6 Link Local                    |
 | Call for Contribution|      |             |                                    |
 |              |              |             | sFlow (Taken)                      |
 |              |              |             | VRF (Taken)                        |
 |              |              |             | Vxlan (Taken)                      |
-|              |              |             | L3 MLAG                            |
+|              |              |             | L3 MLAG （Taken)                   |
 |              |              |             | EVPN                               |
 
 
 
 **NOTE**
 1. Not available on Broadcom platform
-
