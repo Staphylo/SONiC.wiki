@@ -51,6 +51,8 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | [Dtel support (Barefoot best effort)](https://github.com/Azure/SONiC/pull/182)|
 |              |              |             | SONiC Architecture and User Manual (Documentation)| 
 |              |              |             | [Sensor transceiver monitoring](https://github.com/Azure/SONiC/pull/202)|
+|              |              |             |LLDP extended MIB: 
+lldpremtable, lldplocporttable, lldpremmanaddrtable, lldplocmanaddrtable, lldplocporttable, lldpLocalSystemData|
 | SONiC.201809 | 09/15/18     | 1.3 (TDB)   |                                    |
 |              |              |             | Debian Kernel Upgrade to 4.9       |
 |              |              |             | [Warm Reboot (best effort)](https://github.com/Azure/SONiC/pull/187) |
@@ -59,7 +61,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | Routing Stack Graceful Restart     |
 |              |              |             | Incremental Config (IP, LAG, Port shut/unshut|
 | Backlog      |              |             |                                    |
-|              |              |             | Dynamic Port breakout (more platform support) |                                
+|              |              |             | Port breakout (more platform support) |                                
 |              |              |             | FRR                                |
 |              |              |             | IPv6 Link Local                    |
 | Call for Contribution|      |             |                                    |
