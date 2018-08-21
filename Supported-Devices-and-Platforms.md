@@ -48,3 +48,4 @@ Note:
    - Inventec swsp@inventec.com
    - Edgecore sales@edge-core.com
  6. 201712 Release Image
+ 7. SONiC currently only supports x86_64 CPU.
