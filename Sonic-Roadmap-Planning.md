@@ -48,13 +48,13 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | [PFC WD](https://github.com/Azure/SONiC/wiki/PFC-Watchdog-Design)                             |
 | SONiC.201807 | 07/30/18     | 1.3         |                   |
 |              |              |             | [gRPC](https://github.com/Azure/SONiC/pull/207)|
-|              |              |             | [Dtel support (Barefoot best effort)](https://github.com/Azure/SONiC/pull/182)|
+|              |              |             | [Dtel support](https://github.com/Azure/SONiC/pull/182)|
 |              |              |             | SONiC Architecture and User Manual (Documentation)| 
 |              |              |             | [Sensor transceiver monitoring](https://github.com/Azure/SONiC/pull/202)|
 |              |              |             |LLDP extended MIB: lldpremtable, lldplocporttable, lldpremmanaddrtable, lldplocmanaddrtable, lldplocporttable, lldpLocalSystemData|
 | SONiC.201809 | 09/15/18     | 1.3 (TDB)   |                                    |
 |              |              |             | Debian Kernel Upgrade to 4.9       |
-|              |              |             | [Warm Reboot (best effort)](https://github.com/Azure/SONiC/pull/187) |
+|              |              |             | [Warm Reboot](https://github.com/Azure/SONiC/pull/187) |
 |              |              |             | [CLI framework](https://github.com/Azure/SONiC/pull/205)|
 |              |              |             | Asymmetric PFC                     |
 |              |              |             | Routing Stack Graceful Restart     |
