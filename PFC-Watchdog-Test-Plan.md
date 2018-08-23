@@ -123,24 +123,26 @@ Verify orchagent correctly handles invalid "restoration_time" field.
 
 ### Functional Tests
 
-### Test case \#5 - Trigger forward action
+### Test case \#5 - Trigger forward action when queue buffer is empty
 
 #### Test objective
 
-Verify that WD is triggered under PFC storm and packets are forwarded from the interface.
+Verify that WD is triggered under PFC storm and TX/RX packets are forwarded from the interface.
 
 - Initialize log analyzer.
 - Apply JSON file with WD configuration with forwarding action.
 - Verify that log has the message saying that WD started on specified port.
-- Start sending traffic via the specified port.
 - Initiate PFC storm on the specified port.
+- Verify that logs contain the message that PFC WD was triggered on specified port/queue.
+- Start sending traffic to the specified port.
+- Verify that traffic is forwarded.
+- Start sending traffic from the specified port.
 - Verify that traffic is forwarded.
 - Stop PFC storm.
-- Verify that logs contain the message that PFC WD was triggered on specified port/queue.
 - Verify that logs contain the message that queue was restored from the storm.
 - Remove PFC WD configuration from the port.
 
-### Test case \#6 - Trigger drop action
+### Test case \#6 - Trigger drop action when queue buffer is empty
 
 #### Test objective
 
@@ -149,16 +151,56 @@ Verify that WD is triggered under PFC storm and packets are drop on the interfac
 - Initialize log analyzer.
 - Apply JSON file with WD configuration with the drop action.
 - Verify that log has the message saying that WD started on specified port.
-- Start sending traffic via the specified port.
-- Verify that traffic is forwarded.
 - Initiate PFC storm on the specified port.
+- Verify that logs contain the message that PFC WD was triggered on specified port/queue.
+- Start sending traffic to the specified port.
+- Verify that traffic is dropped.
+- Start sending traffic from the specified port.
 - Verify that traffic is dropped.
 - Stop PFC storm.
-- Verify that logs contain the message that PFC WD was triggered on specified port/queue.
 - Verify that logs contain the message that queue was restored from the storm.
 - Remove PFC WD configuration from the port.
 
-### Test case \#7 - Timers accuracy
+### Test case \#7 - Trigger forward action when queue buffer is not empty
+
+#### Test objective
+
+Verify that WD is triggered under PFC storm and packets are forwarded from the interface.
+- Initiate PFC storm on the specified port.
+- Send data packet so that the queue buffer will not be empty
+- Initialize log analyzer.
+- Apply JSON file with WD configuration with forwarding action.
+- Verify that log has the message saying that WD started on specified port.
+- Verify that logs contain the message that PFC WD was triggered on specified port/queue.
+- Start sending traffic to the specified port.
+- Verify that traffic is forwarded.
+- Start sending traffic from the specified port.
+- Verify that traffic is forwarded.
+- Stop PFC storm.
+- Verify that logs contain the message that queue was restored from the storm.
+- Remove PFC WD configuration from the port.
+
+### Test case \#8 - Trigger drop action when queue buffer is not empty
+
+#### Test objective
+
+Verify that WD is triggered under PFC storm and TX/RX packets are dropped on the interface.
+- Initiate PFC storm on the specified port.
+- Send data packet so that the queue buffer will not be empty
+- Initialize log analyzer.
+- Apply JSON file with WD configuration with the drop action.
+- Verify that log has the message saying that WD started on specified port.
+- Verify that logs contain the message that PFC WD was triggered on specified port/queue.
+- Start sending traffic to the specified port.
+- Verify that traffic is dropped.
+- Start sending traffic from the specified port.
+- Verify that traffic is dropped.
+- Stop PFC storm.
+- Verify that logs contain the message that queue was restored from the storm.
+- Remove PFC WD configuration from the port.
+
+
+### Test case \#9 - Timers accuracy
 
 #### Test objective
 
@@ -172,7 +214,7 @@ Verify that WD detects storm and restores queue within specified time constraint
 - Verify that queue was restored after "restoration_time".
 - Remove PFC WD configuration from the port.
 
-### Test case \#8 - Stress/Resources tests
+### Test case \#10 - Stress/Resources tests
 
 #### Test objective
 
