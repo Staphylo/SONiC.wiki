@@ -161,10 +161,14 @@ Following mitigation handler disables PFC on marked queue and sets its reserved 
 
 ![](https://github.com/Azure/SONiC/blob/gh-pages/images/pfc_wd/wd-mitigate-drop.png)
 
+Another option is following mitigation handler disable PFC on marked queue, and bind the port to the ACL tables that has ingress/egress ACL rule to drop packets of that particular PG.
+
 ### 3.4.2 Restore Handler
 Following restoration handler returns reserved buffer value to initial value and enables PFC on unmarked queue.
 
 ![](https://github.com/Azure/SONiC/blob/gh-pages/images/pfc_wd/wd-restore-drop.png)
+
+If choosing the ACL option, unbind the port from ACL tables and enables PFC on unmarked queue.
 
 ## 3.5 WD Forward Action
 ### 3.5.1 Detect Handler
