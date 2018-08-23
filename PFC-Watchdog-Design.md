@@ -109,16 +109,16 @@ Those criteria are coded in .lua script for Redis DB and called periodically bas
 ## 2.5 Action Handlers
 PfcWdActionHandler class is defined to provide common interface to handle PFC storm. Different platforms can inherit from it to implement different handlers.
 
-## 2.7 Events for Resetting PFC WD
+## 2.6 Events for Resetting PFC WD
 There is a set of external events that can fully or partially invalidate current state of watchdog.
-### 2.7.1 Counters Reset
+### 2.6.1 Counters Reset
 In case of resetting counters PFC WD is in undefined state and should skip one polling interval. SONiC does not use API to reset counters on ASIC, so this event is ignored.
-### 2.7.2 Port Going Down
+### 2.6.2 Port Going Down
 In case if port's state changes to DOWN, all queues marked as stormed, are restored.
-### 2.7.3 Queue Reconfiguration or Removal
+### 2.6.3 Queue Reconfiguration or Removal
 Queue configuration must be going through PFC WD proxy in order to make it update its internal state. If PFC is disabled on a queue that was marked as stormed, queue will be restored.
 
-## 2.8 CLI
+## 2.7 CLI
 In order to provide user an ability to set/view PFC WD configuration/statistics, pfcwatchdog CLI tool should provide following functionality:
 * Show watchdog configuration (per port). ``` pfcwd show config ```
 * Show watchdog statistics (per port/queue). ``` pfcwd show stats ```
@@ -132,41 +132,47 @@ CLI tool should provide the ability to filter any option by a list of ports on w
 ## 3.1 General Overview
 ![](https://github.com/Azure/SONiC/blob/gh-pages/images/pfc_wd/pfc_wd_flex_counter.png)
 The workflow of PFC Watchdog is shown as above figure.
-(1) Users config PFC Watchdog configuration via CLI command. Users need to specify the detection_time, restoration_time and port name in the CLI and the command can be found in Section 2.8. Configurations are written into Config DB PFC_WD table.
+
+(1) Users config PFC Watchdog configuration via CLI command. Users need to specify the detection_time, restoration_time and port name in the CLI and the command can be found in Section 2.7. Configurations are written into Config DB PFC_WD table.
+
 (2) PFC Watchdog orchagent subscribe Config DB PFC_WD table. Once the configuration is written in Config DB, PFC Watchdog Orchagent get the change, and start the functionality on intended ports.
+
 (3) PFC storm events are detected via counters. Syncd is the module to poll counters from ASIC. To start PFC Watchdog functionality on certain port, orchagent writes the port/queue counters needed to detect storm start/stop to Flex Counter  DB. Then it will wait for notification in case storm start/stop event happens.
+
 (4)(5) Syncd subscribes FLEX Counter DB and will periodically query the counters from ASIC and write those to counter DB.
+
 (6) Lua scripts are embedded with Counter DB. The Lua script runs periodically to check whether storm start/stop with available counters. If the storm start/stop event happens, it will send notification to Orchagent.
+
 Once Orchagent received storm start/stop notification from lua script, it will start/stop PFCWDActionHandler accordingly.
 
-## 3.1 Reading SAI Counters
+## 3.2 Reading SAI Counters
 All port counters are stored in Counters DB. In order to have all required information from hardware, watchdog needs to extend it by making syncd read values from SAI: it subscribes queues for polling in WD database. syncd will call apropriate .lua script upon every counters update to check if queues changed their state and notify orchagent upon any change.
 
 ![](https://github.com/Azure/SONiC/blob/gh-pages/images/pfc_wd/wd-counters.png)
 
-## 3.2 Watchdog Orchagent
+## 3.3 Watchdog Orchagent
 Orchagent is subscribed to syncd notifications of queue deadlock, and is supposed to apply configured action (drop/forward) upon receiving notification that queue became locked, or restore queue when opposite notification type is received.
 
 ![](https://github.com/Azure/SONiC/blob/gh-pages/images/pfc_wd/wd-main.png)
 
-## 3.3 WD Drop Action
-### 3.3.1 Detect Handler
+## 3.4 WD Drop Action
+### 3.4.1 Detect Handler
 Following mitigation handler disables PFC on marked queue and sets its reserved buffer to 0.
 
 ![](https://github.com/Azure/SONiC/blob/gh-pages/images/pfc_wd/wd-mitigate-drop.png)
 
-### 3.3.2 Restore Handler
+### 3.4.2 Restore Handler
 Following restoration handler returns reserved buffer value to initial value and enables PFC on unmarked queue.
 
 ![](https://github.com/Azure/SONiC/blob/gh-pages/images/pfc_wd/wd-restore-drop.png)
 
-## 3.4 WD Forward Action
-### 3.4.1 Detect Handler
+## 3.5 WD Forward Action
+### 3.5.1 Detect Handler
 Following mitigation handler disables PFC on stormed queue. It will no more respect pause frames from link partner, and forward all packets.
 
 ![](https://github.com/Azure/SONiC/blob/gh-pages/images/pfc_wd/wd-mitigate-fwd.png)
 
-### 3.4.2 WD Restore Handler
+### 3.5.2 WD Restore Handler
 Following restore handler will reenable PFC on a queue so that it will continue to work in lossless mode as configured by user.
 
 ![](https://github.com/Azure/SONiC/blob/gh-pages/images/pfc_wd/wd-restore-fwd.png)
