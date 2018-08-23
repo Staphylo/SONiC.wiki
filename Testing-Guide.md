@@ -38,5 +38,6 @@ Here are some test design docs
   * [[ BGP GR helper mode test plan ]]
   * [[ BGP MP test plan ]]
   * [[ IPv4 Decapsulation test ]]
+  * [[ PFC Watchdog Test Plan ]]
   * [ pfc, Vlan and many other test plan and design documents (click upper right corner 'Pages') ](https://github.com/Azure/sonic/wiki)
   * [Other Tests](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
