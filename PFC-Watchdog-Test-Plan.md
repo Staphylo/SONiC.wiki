@@ -1,10 +1,9 @@
 - [Overview](#overview)
     - [Scope](#scope)
-    - [Related **DUT** CLI commands](#related-dut-cli-commands)
+    - [TestBed](#testbed)
 - [Setup configuration](#setup-configuration)
-    - [Scripts for generating configuration on SONIC](#scripts-for-generating-configuration-on-sonic)
     - [Ansible scripts to setup and run test](#ansible-scripts-to-setup-and-run-test)
-        - [pfc_wd.yml](#pwd_wdyml)
+        - [pfc_wd.yml](#pfc_wd.yml)
     - [Setup of DUT switch](#setup-of-dut-switch)
 - [PFC Frames Generation](#pfc-frames-generation)
 - [PTF Test](#ptf-test)
@@ -16,38 +15,29 @@
 - [Open Questions](#open-questions)
 
 ## Overview
-The purpose is to test the functionality of PFC Watchdog on the SONIC switch DUT on Tor and Spine ports, closely resembling production environment.
+The purpose is to test the functionality of PFC Watchdog on the SONIC switch DUT
 The test assumes all necessary configuration, PFC Watchdog, and BGP routes, are already pre-configured on the SONIC switch before test runs.
 
 ### Scope
 The test is targeting a running SONiC system with fully functioning configuration.
 Purpose of the test is to verify a SONiC switch system correctly detecting PFC storm, reacting on it according to the configuration.
 
-### Related **DUT** CLI commands
-Manual PFC WD configuration can be done using swssconfig utility in swss container.
+### Testbed 
+T0, T0-112, T0-64, T1, T1-lag
 
-    swssconfig <json-file to apply>
+## Setup configuration
+PFCWD configuration will be set on DUT dynamically.
+### Ansible scripts to setup and run test
+#### pfc_wd.yml
 
-## Test structure 
-### Setup configuration
-PFC WD configuration should be created on the DUT before running the test. The test itself can be run using SONiC test.yml playbook with tag **pfc_wd**.
+pfc_wd.yml when run with testname "pfc_wd" will do the following:
 
-#### Scripts for generating configuration on SONIC
+1. Get the metadata of the ports to be tested
+2. Generate and apply PFCWD configuration.
+3. Run tests:
+4. Clean up dynamic configuration and temporary configuration on the DUT.
 
-For the cases which test configuration, there will be a wfc_wd.json.j2 template.
-
-#### Ansible scripts to setup and run test
-
-##### pwd_wd.yml
-
-pfc_wd.yaml will do the following:
-
-1. Generate JSON files and apply them on the switch.
-2. Run test.
-3. Clean up dynamic configuration and temporary configuration on the DUT.
-
-PFC WD test consists of a number of subtests, and each of them will include the following steps:
-
+PFC WD test consists of a number of subtests, and each of them will include the following steps, using loganalyzer to determine whether expected log exists in syslog:
 1. Run lognanalyzer 'init' phase
 2. Run PFC WD Sub Test
 3. Run loganalyzer 'analyze' phase
@@ -55,29 +45,26 @@ PFC WD test consists of a number of subtests, and each of them will include the 
 Subtests will test either a configuration or watchdog functionality.
 
 #### Setup of DUT switch
-Setup of SONIC DUT will be done by Ansible script. During setup, Ansible will copy JSON file containing configuration for Watchdog to the swss container on the DUT. the swssconfig utility will be used to push the configuration to the SONiC DB. Data will be consumed by orchagent.
+Setup of SONIC DUT will be done by Ansible script. During setup, Ansible will copy JSON file containing configuration for Watchdog to DUT and pushed to SONiC config DB via sonic-cfggen. Data will be consumed by orchagent.
 
 JSON Sample:
 
 pfc_wd.json
 ```
-[
-    {
-        "PFC_WD_TABLE:Ethernet0": {
+{
+    "PFC_WD_TABLE": {
+        "Ethernet4": {
             "action": "drop",
             "detection_time": "500",
             "restoration_time": "5000"
-        },
-        "OP": "SET"
+       }
     }
-]
+}
 ```
 
 ## PFC Frames Generation
 
-PFC storm might be generated in 2 ways:
-- Directly on a fanout switch;
-- Generated on a server, encapsulated into IP packet and decapsulated by a fanout;
+PFC frames are generated directly from fanout switches using script pfc_gen.py
 
 In order to verify both actions (drop/forward), traffic will be sent through a stormed port and expected to be forwarded or dropped respectively.
 
@@ -171,11 +158,11 @@ Verify that WD is triggered under PFC storm and packets are drop on the interfac
 - Verify that logs contain the message that queue was restored from the storm.
 - Remove PFC WD configuration from the port.
 
-### Test case \#7 - Timers
+### Test case \#7 - Timers accuracy
 
 #### Test objective
 
-Verify that WD detects storm and restores queue within specified time constraints.
+Verify that WD detects storm and restores queue within specified time constraints, run 20 times and verify the median.
 
 - Initialize log analyzer.
 - Apply JSON file with WD configuration.
@@ -185,7 +172,7 @@ Verify that WD detects storm and restores queue within specified time constraint
 - Verify that queue was restored after "restoration_time".
 - Remove PFC WD configuration from the port.
 
-### Test case \#8 - Resources
+### Test case \#8 - Stress/Resources tests
 
 #### Test objective
 
@@ -198,4 +185,4 @@ Verify that WD is able to mitigate storm on all lossless queues of all ports
 - Stop PFC storm.
 - Remove PFC WD configuration from the port.
 
-Test must be performed for both drop and forward actions.
+Test must be performed for both drop and forward actions. For all the tests, PFCWD is enabled on all ports
