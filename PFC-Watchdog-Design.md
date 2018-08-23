@@ -35,10 +35,31 @@ This document describes the high level design of the PFC WD feature.
 | ACL                      | Access Control List                        |
 
 # 1 PFC Watchdog Requirements Overview
-## 1.1 Functional requirements
-
+## 1.1 Overview
+PFC watchdog is designed to detect and mitigate PFC storm received for each port. PFC pause frames is used in lossless Ethernet to pause the link partner from sending packets. Such back-pressure mechanism could propagate to the whole network and cause the network stop forwarding traffic. PFC watchdog is to detect abnormal back-pressure caused by receiving excessive PFC pause frames, and mitigate such situation by disable PFC caused pause temporarily. PFC watchdog has three function blocks, i.e. detection, mitigation and restoration.
 - Storm Detection: Detect the PFC pause storm if it keeps happening for certain time for a non-drop class.
 - Storm Restoration: Restore the Storm by dropping all packets of the non-drop class. 
+
+## 1.2 Functional Specification
+### 1.2.1 PFC storm detection
+
+The PFC storm detection is for a switch to detect a lossless queue is receiving PFC storm from its link partner and the queue is in a paused state over detection_time amount of time. Even when the queue is empty, as soon as the duration for a queue in paused state exceeds detection_time amount of time, the watchdog should detect such storm. detection_time is a port level parameter. The detection needs to enable/disable at per port level. Such detection mechanism is only available for lossless queue. By default, the detection mechanism is disabled. detection_time should be on the scale of hundred milliseconds.
+
+### 1.2.2 PFC storm mitigation
+
+Once PFC storm is detected on a queue, the watchdog can then have two actions, drop and forward at per queue level. When drop action is selected, following actions need to be implemented. 
+- All existing packets in the output queue are discarded
+- All subsequent packets destine to the output queue are discarded
+- all subsequent packets received by the corresponding priority group of this queue are discarded including the pause frames received. As a result, the switch should not generate any pause frame to its neighbor due to congestion of this output queue. 
+
+When forward action is selected, following actions need to be implemented.
+- the queue no longer honor the PFC frames received. All packets destined to the queue are forwarded as well as those packets that were in the queue. 
+
+The default action is drop.
+
+### 1.2.3 PFC storm restoration
+
+The watchdog should continue count the PFC frames received on the queue. If there is no PFC frame received over restoration_time period. Then, re-enable the PFC on the queue and stop dropping packets if the previous mitigation was drop. restoration_time is port level parameter. restoration_time should be on the scale of hundred milliseconds.
 
 # 2 Modules Design
 ## 2.1 Config DB
@@ -124,8 +145,6 @@ In order to provide user an ability to set/view PFC WD configuration/statistics,
 * Show watchdog statistics (per port/queue). ``` pfcwd show stats ```
 * Enable watchdog on a specified port(s).    ```pfcwd start --action drop ports Ethernet116 detection-time 300 --restoration-time 300```
 * Disable watchdog on a specified port(s).  ``` pfcwd stop <interfaceName> ```
-
-CLI tool should provide the ability to filter any option by a list of ports on which command is being applied, or apply to all ports if the list is not provided.
 
 # 3 Flows
 
