@@ -97,3 +97,8 @@ Ethernet120  120,121,122,123      40G   9100    etp31      up       up
 Ethernet124  124,125,126,127      40G   9100    etp32      up       up
 ```
 If you want to know the port number of one interface, normally you can find it in the 'Alias' column. For example the interface Ethernet0 has port number 1.
+
+### References
+* [[How to Change the Password]]
+* [[How to Check SNMP Configuration]]
+* [[How to Clear MAC table]]
