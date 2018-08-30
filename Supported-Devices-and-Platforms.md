@@ -35,6 +35,8 @@ Following is the list of platforms that support SONiC. Last updated Mar 2018.
 | Mellanox | SN2100            | Mellanox          | Spectrum          |  16x100G            |  [SONiC-ONIE-Mellanox](https://sonic-jenkins.westus2.cloudapp.azure.com/job/mellanox/job/buildimage-mlnx-all/lastSuccessfulBuild/artifact/target/sonic-mellanox.bin)            |
 | Ingrasys | S9130-32X         | Nephos            | Taurus            |  32x100G     | [SONiC-ONIE-Nephos](https://sonic-jenkins.westus2.cloudapp.azure.com/job/nephos/job/buildimage-nephos-all/lastSuccessfulBuild/artifact/target/sonic-nephos.bin)             |
 | Ingrasys | S9230-64X         | Nephos            | Taurus            |  64x100G     | [SONiC-ONIE-Nephos](https://sonic-jenkins.westus2.cloudapp.azure.com/job/nephos/job/buildimage-nephos-all/lastSuccessfulBuild/artifact/target/sonic-nephos.bin)             |
+|Quanta    | T7032-IX1B        | Broadcom          | Tomahawk          | 32x100G | [SONiC-ONIE-Broadcom](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-all/lastSuccessfulBuild/artifact/target/sonic-broadcom.bin) |
+
 
 
 
