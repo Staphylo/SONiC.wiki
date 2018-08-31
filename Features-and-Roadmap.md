@@ -27,7 +27,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | IPv6                               |
 |              |              |             | Tunnel Decap                       |
 |              |              |             | Mirroring                          |
-|              |              |             | Post Speed Setting                 |
+|              |              |             | Port Speed Setting                 |
 |              |              |             | BGP Graceful restart helper        |
 |              |              |             | BGP MP                             |
 |SONiC.201712  | 12/15/2017   | 1.0         | Fast Reload                        |
@@ -37,7 +37,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | MTU Setting                        |
 |              |              |             | Vlan Trunk                         |
 |              |              |             | Static Port breakout<sup>1<sup>    |
-|              |              |             | Dynamic ACL Upgrade                |
+|              |              |             | Dynamic ACL Update                 |
 |              |              |             | SWSS Unit Test Framework           |
 |              |              |             | CobfigDB framework                 |
 | SONiC.201803 | 03/15/18     | 1.2         |                                    |
