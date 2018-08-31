@@ -52,7 +52,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | SONiC Architecture and User Manual (Documentation)| 
 |              |              |             | [Sensor transceiver monitoring](https://github.com/Azure/SONiC/pull/202)|
 |              |              |             |LLDP extended MIB: lldpremtable, lldplocporttable, lldpremmanaddrtable, lldplocmanaddrtable, lldplocporttable, lldpLocalSystemData|
-| SONiC.201809 | 09/15/18     | 1.3 (TDB)   |                                    |
+| SONiC.201810 | 10/30/18     | 1.3         |                                    |
 |              |              |             | Debian Kernel Upgrade to 4.9       |
 |              |              |             | [Warm Reboot](https://github.com/Azure/SONiC/pull/187) |
 |              |              |             | [CLI framework](https://github.com/Azure/SONiC/pull/205)|
