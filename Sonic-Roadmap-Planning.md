@@ -59,7 +59,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | Asymmetric PFC                     |
 |              |              |             | Routing Stack Graceful Restart     |
 |              |              |             | Incremental Config (IP, LAG, Port shut/unshut|
-|              |              |             | L3 VXLAN                           |
+|              |              |             | Basic VRF and L3 VXLAN             |
 | Backlog      |              |             |                                    |
 |              |              |             | Port breakout (more platform support) |                                
 |              |              |             | FRR                                |
@@ -67,8 +67,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 | Call for Contribution|      |             |                                    |
 |              |              |             | sFlow (Taken)                      |
 |              |              |             | VRF (Taken)                        |
-|              |              |             | Vxlan (Taken)                      |
-|              |              |             | L3 MLAG （Taken)                   |
+|              |              |             | L3 MLAG (Taken)                    |
 |              |              |             | EVPN                               |
 
 
