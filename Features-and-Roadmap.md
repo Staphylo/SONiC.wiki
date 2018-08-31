@@ -39,7 +39,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | Static Port breakout<sup>1<sup>    |
 |              |              |             | Dynamic ACL Update                 |
 |              |              |             | SWSS Unit Test Framework           |
-|              |              |             | CobfigDB framework                 |
+|              |              |             | ConfigDB framework                 |
 | SONiC.201803 | 03/15/18     | 1.2         |                                    |
 |              |              |             | [Critical Resource Monitoring](https://github.com/Azure/SONiC/wiki/Critical-Resource-Monitoring-High-Level-Design)       |
 |              |              |             | MAC Aging                          |
