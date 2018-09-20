@@ -24,8 +24,8 @@ This effort will also make SONiC similar to other industrial NOS.
 
 There are two tables providing the information needed by snmp.
 
-1. [MGMT_PORT_TABLE in configDB](https://github.com/Azure/sonic-swss/blob/qiluo-msft-patch-2/doc/swss-schema.md#mgmt_port_table)
-2. [MGMT_PORT_TABLE in stateDB](https://github.com/Azure/sonic-swss/blob/qiluo-msft-patch-2/doc/swss-schema.md#mgmt_port_table-1)
+1. [MGMT_PORT_TABLE in configDB](https://github.com/Azure/sonic-swss/blob/master/doc/swss-schema.md#mgmt_port_table)
+2. [MGMT_PORT_TABLE in stateDB](https://github.com/Azure/sonic-swss/blob/master/doc/swss-schema.md#mgmt_port_table-1)
 
 There are several assumptions:
 1. At least one management port exists, but we should support multiple
