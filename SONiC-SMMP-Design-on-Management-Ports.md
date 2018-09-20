@@ -37,3 +37,4 @@ There are several assumptions:
 There are some concerns:
 1. We don't have counters for management ports. So use 0 as placeholders in SNMP
 2. We need to define a new port index range for management ports, as same as front panel ports, lags, or vlans.
+3. That file alias_map.j2 is there long ago before we have configDB. Nowadays, we could directly get everything from redis DB, so it could be removed. One thing you should be careful is that alias in confidgDB may be dynamic.
