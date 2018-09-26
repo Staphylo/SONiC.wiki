@@ -68,12 +68,20 @@ SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardwa
  |   |   |-- installer.conf
  |   |   |-- led_proc_init.soc
  |   |   |-- sensors.conf
+ |   |   |-- default_sku
  ```
 
 * Files that are specific to a unique platform as recognized by ONIE but are shared among all hardware SKU variations of said platform should be placed directly under the appropriate `<ONIE_PLATFORM_STRING>/` directory.
-* Files that are specific to a unique hardware SKU (port_config.ini, etc.) should be placed under the appropriate `<HARDWARE_SKU>/` directory within the appropriate `<ONIE_PLATFORM_STRING>/` directory. The hardware SKU is determined at boot time via the `<HwSku>` tag in the minigraph file.
+* Files that are specific to a unique hardware SKU (port_config.ini, etc.) should be placed under the appropriate `<HARDWARE_SKU>/` directory within the appropriate `<ONIE_PLATFORM_STRING>/` directory. The hardware SKU is determined at boot time in the `default_sku` file.
 
 ### Common Device-Specific File Details
+- **default_sku**
+  - Configuration file to setup default `<HARDWARE_SKU>` and topology.
+  - Example:
+    ```
+    Force10-S6000 t1 
+    ```
+    Force10-S6000 is the default hardware sku and t1 is the default topology.
 
 - **fancontrol**
   - Configuration file for system fans used by fancontrol daemon.
@@ -219,7 +227,7 @@ SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardwa
   - Format: One line per port; variable number of columns, each separated by whitespace. Column order is also variable and *must* be specified by the column titles in the mandatory first line comment, as described below:
     - **name**: SONiC port name (required - Naming convention is at your discretion)
     - **lanes**: Comma-delimited list of the ASIC lanes connected to port (required)
-    - **alias**: Vendor's alias for port (optional - this is helpful if converting an active switch from OEM software to SONiC. If the device was previously responding to SNMP queries using vendor port names, adding this alias will allow the device to continue responding to the SNMP queries). If alias column is omitted, SONiC will use port name as alias. Note that if aliases are provided, these aliases should be used to reference ports in the minigraph, **not** port names.
+    - **alias**: Vendor's alias for port (optional - this is helpful if converting an active switch from OEM software to SONiC. If the device was previously responding to SNMP queries using vendor port names, adding this alias will allow the device to continue responding to the SNMP queries). If alias column is omitted, SONiC will use port name as alias.
     - **index**: Physical index of port (optional - needed if ports do not begin with index zero or increment by one)
   - Example:
     ```
