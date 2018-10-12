@@ -36,4 +36,4 @@ Report issues [**here**](https://github.com/Azure/SONiC/issues) and provide the 
 ### Join Us
 
 * Join the [mailing list](https://groups.google.com/forum/#!forum/sonicproject)
-* Join the [Slack discussion group](sonicswitch.slack.com)
+* Join the [Slack discussion group](https://sonicswitch.slack.com)
