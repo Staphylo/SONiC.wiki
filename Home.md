@@ -32,6 +32,8 @@ Report issues [**here**](https://github.com/Azure/SONiC/issues) and provide the 
  * [OCP Summit 2017 SONiC Presentation (YouTube)](https://www.youtube.com/watch?v=DvFTCpwnUQ4&feature=youtu.be)
  * [Community Meetings](https://github.com/Azure/SONiC/wiki/Community-Meetings)
  * [OCP Summit 2018 and SONiC/SAI Workshop Slides](https://github.com/Azure/SONiC/wiki/OCP-Summit-2018--and-SONiC-SAI-Workshop-Slide-Collection)
+ * [OCP Networking Workshop SONiC Session 2018 August]
+ * [SONiC Workshop in Beijing 2018 October]
 
 ### Join Us
 
