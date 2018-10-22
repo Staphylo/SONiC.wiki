@@ -33,7 +33,7 @@ Report issues [**here**](https://github.com/Azure/SONiC/issues) and provide the 
  * [Community Meetings](https://github.com/Azure/SONiC/wiki/Community-Meetings)
  * [OCP Summit 2018 and SONiC/SAI Workshop Slides](https://github.com/Azure/SONiC/wiki/OCP-Summit-2018--and-SONiC-SAI-Workshop-Slide-Collection)
  * [OCP Networking Workshop SONiC Session 2018 August]
- * [SONiC Workshop in Beijing 2018 October] (https://github.com/Azure/SONiC/wiki/SONiC-Workshop-in-Beijing-Oct-2018)
+ * [SONiC Workshop in Beijing 2018 October](https://github.com/Azure/SONiC/wiki/SONiC-Workshop-in-Beijing-Oct-2018)
 
 ### Join Us
 
