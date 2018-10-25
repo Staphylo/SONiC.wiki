@@ -30,10 +30,12 @@ Commands:
   interfaces            Show details of the network interfaces
   ip                    Show IP (IPv4) commands
   ipv6                  Show IPv6 commands
+  line                  Show all /dev/ttyUSB lines and their info
   lldp                  LLDP (Link Layer Discovery Protocol)...
   logging               Show system log
   mac                   Show MAC (FDB) entries
   mirror                Show mirroring (Everflow) information
+  ndp                   Show IPv6 Neighbour table
   ntp                   Show NTP information
   pfc                   Show details of the priority-flow-control...
   platform              Show platform-specific hardware info
@@ -50,6 +52,7 @@ Commands:
   users                 Show users
   version               Show version information
   vlan                  Show VLAN information
+  warm_restart          Show warm restart configuration and state
 ```
 
 The same syntax applies to all subgroups of `show` which themselves contain subcommands, and subcommands which accept options/arguments.
@@ -411,7 +414,19 @@ Commands:
   admin@sonic:~$ sonic-clear fdb all
   FDB entries are cleared.
   ```
+#### NDP
 
+- `show ndp [OPTIONS] [IP6ADDRESS]`
+  - Show IPv6 Neighbour table
+  - Example:
+  ```
+  admin@sonic:~$ show ndp
+  Address                   MacAddress         Iface    Vlan
+  ------------------------  -----------------  -------  ------
+  fe80::268a:7ff:fe07:ad88  24:8a:07:07:ad:88  eth0     -
+  fe80::268a:7ff:fe16:c4a4  24:8a:07:16:c4:a4  eth0     -
+  fe80::268a:7ff:fe32:76e6  24:8a:07:32:76:e6  eth0     -
+  Total number of entries 3 
 
 #### VLAN
 
