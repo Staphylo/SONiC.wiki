@@ -414,58 +414,7 @@ Commands:
   admin@sonic:~$ sonic-clear fdb all
   FDB entries are cleared.
   ```
-#### NDP
 
-- `show ndp [OPTIONS] [IP6ADDRESS]`
-  - Show IPv6 Neighbour table
-  - Example:
-  ```
-  admin@sonic:~$ show ndp
-  Address                   MacAddress         Iface    Vlan
-  ------------------------  -----------------  -------  ------
-  fe80::268a:7ff:fe07:ad88  24:8a:07:07:ad:88  eth0     -
-  fe80::268a:7ff:fe16:c4a4  24:8a:07:16:c4:a4  eth0     -
-  fe80::268a:7ff:fe32:76e6  24:8a:07:32:76:e6  eth0     -
-  Total number of entries 3 
-
-#### VLAN
-
-- `config vlan`
-  - Add/del vlan
-  - Add/del vlan member 
-  - Example:
-  ```
-  root@sonic:/# config vlan 
-  Usage: config vlan [OPTIONS] COMMAND [ARGS]...
- 
-    VLAN-related configuration tasks
-
-  Options:
-    -s, --redis-unix-socket-path TEXT
-                                    unix socket path for redis connection
-    --help                          Show this message and exit.
-
-  Commands:
-    add
-    del
-    member
-
-  root@sonic:/# config vlan add 1200
-  root@sonic:/# config vlan member add 1200 Ethernet1
-  root@sonic:/# config vlan member add 1200 Ethernet9 -u
-  root@sonic:/# config vlan member add 1200 Ethernet8
-  ```
-- `show vlan config`
-  - Show vlan and vlan member configuration
-  - Example:
-  ```
-  admin@sonic:/$ show vlan config
-  Name        VID  Member     Mode
-  --------  -----  ---------  --------
-  Vlan1200   1200  Ethernet1  tagged
-  Vlan1200   1200  Ethernet9  untagged
-  Vlan1200   1200  Ethernet8  tagged
-   ```
 #### LAG
 
 - `show interfaces portchannel`
@@ -546,6 +495,21 @@ Commands:
   ```
   admin@sonic:~$ show lldp neighbors Ethernet72
   ```
+
+#### NDP
+
+- `show ndp [OPTIONS] [IP6ADDRESS]`
+  - Show IPv6 Neighbour table
+  - Example:
+  ```
+  admin@sonic:~$ show ndp
+  Address                   MacAddress         Iface    Vlan
+  ------------------------  -----------------  -------  ------
+  fe80::268a:7ff:fe07:ad88  24:8a:07:07:ad:88  eth0     -
+  fe80::268a:7ff:fe16:c4a4  24:8a:07:16:c4:a4  eth0     -
+  fe80::268a:7ff:fe32:76e6  24:8a:07:32:76:e6  eth0     -
+  Total number of entries 3 
+
 #### PFC
 - `show pfc counters`
   - Show details of the priority-flow-control (pfc).
@@ -625,6 +589,44 @@ Commands:
   ```
   admin@sonic:~$ show queue counters Ethernet72
   ```
+#### VLAN
+
+- `config vlan`
+  - Add/del vlan
+  - Add/del vlan member 
+  - Example:
+  ```
+  root@sonic:/# config vlan 
+  Usage: config vlan [OPTIONS] COMMAND [ARGS]...
+ 
+    VLAN-related configuration tasks
+
+  Options:
+    -s, --redis-unix-socket-path TEXT
+                                    unix socket path for redis connection
+    --help                          Show this message and exit.
+
+  Commands:
+    add
+    del
+    member
+
+  root@sonic:/# config vlan add 1200
+  root@sonic:/# config vlan member add 1200 Ethernet1
+  root@sonic:/# config vlan member add 1200 Ethernet9 -u
+  root@sonic:/# config vlan member add 1200 Ethernet8
+  ```
+- `show vlan config`
+  - Show vlan and vlan member configuration
+  - Example:
+  ```
+  admin@sonic:/$ show vlan config
+  Name        VID  Member     Mode
+  --------  -----  ---------  --------
+  Vlan1200   1200  Ethernet1  tagged
+  Vlan1200   1200  Ethernet9  untagged
+  Vlan1200   1200  Ethernet8  tagged
+   ```
 
 ### Layer 3
 
