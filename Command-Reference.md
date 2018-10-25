@@ -748,6 +748,67 @@ Commands:
   admin@sonic:~$ show route 10.0.0.12
   ```
 
+#### ACL
+
+- `show acl table`
+  - Show existing ACL tables
+  - Example:
+  ```
+  admin@sonic:~$ show acl table
+  Name      Type       Binding          Description
+  --------  ---------  ---------------  -------------
+  EVERFLOW  MIRROR     Ethernet64       EVERFLOW
+                       Ethernet68
+                       Ethernet72
+                       Ethernet76
+                       Ethernet80
+                       Ethernet84
+                       Ethernet88
+                       Ethernet92
+                       Ethernet96
+                       Ethernet100
+                       Ethernet104
+                       Ethernet108
+                       Ethernet112
+                       Ethernet116
+                       Ethernet120
+                       Ethernet124
+  SNMP_ACL  CTRLPLANE  SNMP             SNMP_ACL
+  SSH_ONLY  CTRLPLANE  SSH              SSH_ONLY
+  DATAACL   L3         Ethernet64       DATAACL
+                       Ethernet68
+                       Ethernet72
+                       Ethernet76
+                       Ethernet80
+                       Ethernet84
+                       Ethernet88
+                       Ethernet92
+                       Ethernet96
+                       Ethernet100
+                   
+  ```
+
+- `show acl rule`
+  - Show existing ACL rule
+  - Example:
+  ```
+  admin@sonic:~$ show acl rule
+  Table    Rule    Priority    Action    Match
+  -------  ------  ----------  --------  -------
+                  
+  ```
+
+- `show mirror session`
+  - Show existing everflow sessions
+  - Example:
+  ```
+  admin@sonic:~$ show mirror session
+  Name       Status    SRC IP     DST IP    GRE    DSCP    TTL    Queue
+  ---------  --------  ---------  --------  -----  ------  -----  -------
+  everflow0  active    10.1.0.32  10.0.0.7
+                  
+  ```
+
 #### BGP
 
 - `show ip bgp summary`
