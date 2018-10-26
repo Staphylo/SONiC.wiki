@@ -360,7 +360,7 @@ Commands:
   - Optionally, you can specify a VLAN ID or interface name in order to display only that particular entries
   - Example:
   ```
-  admin@sonic:~$ show mac-v 1000
+  admin@sonic:~$ show mac -v 1000
   No.    Vlan  MacAddress         Port
   -----  ------  -----------------  -----------
     1    1000  E2:8C:56:85:4A:CD  Ethernet192
@@ -383,7 +383,7 @@ Commands:
    18    1000  C6:C9:5E:AE:24:42  Ethernet192
   Total number of entries 18 
 
-  admin@sonic:~$ show mac-p Ethernet192
+  admin@sonic:~$ show mac -p Ethernet192
   No.    Vlan  MacAddress         Port
   -----  ------  -----------------  -----------
     1    1000  E2:8C:56:85:4A:CD  Ethernet192
