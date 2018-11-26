@@ -1185,6 +1185,40 @@ Commands:
   AAA authentication fallback True (default)
   ```
 
+#### Interface Naming Mode
+
+- `sudo config interface_naming_mode (default | alias)`
+  - Change the interface naming mode. Select between default mode (SONiC interface names) or alias mode (Hardware vendor names). The user must log out and log back in for changes to take effect. Note that the newly-applied interface mode will affect all interface-related show/config commands.
+
+- `show interfaces naming_mode`
+  - Display the current interface naming mode
+
+  - Example:
+    - Interface naming mode originally set to 'default'. Interfaces are referenced by default SONiC interface names:
+    ```
+    admin@sonic:~$ show interfaces naming_mode 
+    default
+
+    admin@sonic:~$ show interface status Ethernet0
+      Interface     Lanes    Speed    MTU            Alias    Oper    Admin
+    -----------  --------  -------  -----   --------------  ------  -------
+      Ethernet0   101,102      40G   9100   fortyGigE1/1/1      up       up
+
+    admin@sonic:~$ sudo config interface_naming_mode alias
+    Please logout and log back in for changes take effect.
+    ```
+
+    - After user logs out and back in again, interfaces now referenced by hardware vendor aliases:
+    ```
+    admin@sonic:~$ show interfaces naming_mode 
+    alias
+
+    admin@sonic:~$ sudo config interface fortyGigE1/1/1 shutdown
+    admin@sonic:~$ show interface status fortyGigE1/1/1
+      Interface     Lanes    Speed    MTU            Alias    Oper    Admin
+    -----------  --------  -------  -----   --------------  ------  -------
+      Ethernet0   101,102      40G   9100   fortyGigE1/1/1    down     down
+    ```
 
 ### Troubleshooting
 
