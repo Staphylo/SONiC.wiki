@@ -58,7 +58,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | [CLI framework](https://github.com/Azure/SONiC/pull/205)|
 |              |              |             | Asymmetric PFC                     |
 |              |              |             | Routing Stack Graceful Restart     |
-|              |              |             | [Incremental Config (IP, LAG, Port shut/unshut)](https://github.com/Azure/SONiC/pull/246)|
+|              |              |             | [Incremental Config (IP, LAG, Port shut/unshut)](https://github.com/Azure/SONiC/blob/7ae7106fd3106cfc9a6a60a81d3b8f5ebd9ebab5/doc/Incremental%20IP%20LAG%20Update.md)|
 |              |              |             | [Basic VRF and L3 VXLAN](https://github.com/Azure/SONiC/blob/master/doc/vxlan/Vxlan_hld.md)             |
 | Backlog      |              |             |                                    |
 |              |              |             | Port breakout (more platform support) |                                
