@@ -64,15 +64,15 @@
 
 ----------
 
-### Q. Is SONiC deployed in Microsoft datacenters today?
+### Q. Is SONiC deployed in Microsoft data centers today?
 
-**A**. Yes, SONiC is deployed in Microsoft production datacenters.
+**A**. Yes, SONiC is deployed in Microsoft production data centers.
 
 ----------
 
 ### Q. How many devices are running SONiC?
 
-**A**. The deployment is growing from one datacetner to cross regions.  We plan to rapidly expand SONiC deployment over the coming months. 
+**A**. The deployment is growing from one data center to cross regions.  We plan to rapidly expand SONiC deployment over the coming months. 
 
 ----------
 
