@@ -74,6 +74,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | Performance enhancement on Redis DB |
 |              |              |             | Egress ACL bug fix and ACL CLI enhancement|
 |              |              |             | [L3 RIF counter support](https://github.com/Azure/SONiC/pull/310 )  |
+|              |              |             | [PMon Refactoring] (https://github.com/Azure/SONiC/tree/master/doc/pmon )|
 |              |              |             | Management VRF (TBD)|
 | Backlog      |              |             |                                    |
 |              |              |             | [CLI framework](https://github.com/Azure/SONiC/pull/205)|
