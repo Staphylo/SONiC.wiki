@@ -52,15 +52,17 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | SONiC Architecture and User Manual (Documentation)| 
 |              |              |             | [Sensor transceiver monitoring](https://github.com/Azure/SONiC/pull/202)|
 |              |              |             |LLDP extended MIB: lldpremtable, lldplocporttable, lldpremmanaddrtable, lldplocmanaddrtable, lldplocporttable, lldpLocalSystemData|
-| SONiC.201810 | 10/30/18     | 1.3         |                                    |
+| SONiC.201811 | 11/30/18     | 1.3         |                                    |
 |              |              |             | [Debian Kernel Upgrade to 4.9](https://github.com/Azure/SONiC/wiki/Upgrading-SONiC-kernel-to-3.16.0‐5-or-later-versions)       |
 |              |              |             | [Warm Reboot](https://github.com/Azure/SONiC/pull/187) |
-|              |              |             | [CLI framework](https://github.com/Azure/SONiC/pull/205)|
-|              |              |             | [Asymmetric PFC](https://github.com/Azure/SONiC/wiki/Asymmetric-PFC-High-Level-Design)                    |
-|              |              |             | [Routing Stack Graceful Restart](https://github.com/Azure/SONiC/blob/dcac72377f23521a394694214678ea4450f6f70a/doc/routing-warm-reboot/Routing_Warm_Reboot.md)     |
 |              |              |             | [Incremental Config (IP, LAG, Port shut/unshut)](https://github.com/Azure/SONiC/blob/7ae7106fd3106cfc9a6a60a81d3b8f5ebd9ebab5/doc/Incremental%20IP%20LAG%20Update.md)|
+|              |              |             | [Asymmetric PFC](https://github.com/Azure/SONiC/wiki/Asymmetric-PFC-High-Level-Design)|
+|              |              |             | [PFC Watermark](https://github.com/Azure/SONiC/blob/master/doc/watermarks_HLD.md) |
+|              |              |             | [Routing Stack Graceful Restart](https://github.com/Azure/SONiC/blob/dcac72377f23521a394694214678ea4450f6f70a/doc/routing-warm-reboot/Routing_Warm_Reboot.md)|
 |              |              |             | [Basic VRF and L3 VXLAN](https://github.com/Azure/SONiC/blob/master/doc/vxlan/Vxlan_hld.md)             |
+
 | Backlog      |              |             |                                    |
+|              |              |             | [CLI framework](https://github.com/Azure/SONiC/pull/205)|
 |              |              |             | Port breakout (more platform support) |                                
 |              |              |             | FRR                                |
 |              |              |             | IPv6 Link Local                    |
