@@ -66,15 +66,15 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | Upgrade docker engine to 18.09     |
 |              |              |             | Everflow enhancement               |
 |              |              |             | RDMA CLI enhancement               |
-|              |              |             | Virtual path for streaming telemetry|
-|              |              |             | BGP-EVPN support (type 5)  |
-|              |              |             | Transceiver parameter tuning |
-|              |              |             | Port and Vlan configuration and validation|
-|              |              |             | BGP-EVPN support (type 5)  |
-|              |              |             | Performance enhancement on Redis DB |
 |              |              |             | Egress ACL bug fix and ACL CLI enhancement|
 |              |              |             | [L3 RIF counter support](https://github.com/Azure/SONiC/pull/310 )  |
-|              |              |             | [PMon Refactoring] (https://github.com/Azure/SONiC/tree/master/doc/pmon )|
+|              |              |             | Transceiver parameter tuning |
+|              |              |             | [PMon Refactoring](https://github.com/Azure/SONiC/tree/master/doc/pmon)|
+|              |              |             | Performance enhancement on Redis DB |
+|              |              |             | Virtual path for streaming telemetry|
+|              |              |             | BGP-EVPN support (type 5)  |
+|              |              |             | Port and Vlan configuration and validation|
+|              |              |             | BGP-EVPN support (type 5)  |
 |              |              |             | Management VRF (TBD)|
 | Backlog      |              |             |                                    |
 |              |              |             | [CLI framework](https://github.com/Azure/SONiC/pull/205)|
