@@ -66,12 +66,13 @@ Options:
   -?, -h, --help  Show this message and exit.
 
 Commands:
-  alias        Show Interface Name/Alias Mapping
   counters     Show interface counters
   description  Show interface status, protocol and...
+  naming_mode  Show interface naming_mode status
+  neighbor     Show neighbor related information
+  pfc          Show PFC information
   portchannel  Show PortChannel information
   status       Show Interface status information
-  summary      Show interface status and information
   transceiver  Show SFP Transceiver information
 ```
 
