@@ -64,12 +64,14 @@ Following diagram describes a top level overview of the SONiC PSU architecture:
 The agent handles the SNMP requests and takes the PSU status from PSU API. 
 ### 1.2.2 SONiC-utilities
 The command-line utilities for SONiC
+### 1.2.3 PSU daemon
+The daemon is to collect the PSU information and write to state DB.
 
 # 2 Requirements
 ## 2.1 Platform PSU API 
 Microsoft will develop a simple plugin-style API in the vein of sfputil.py and led_control.py. 
 Each vendor needs to implement the PSU module for API which should consist the implementation of each function. 
-The API has following functions:
+The API has the following functions:
 
 | API | Return value | Description |               
 |-----|--------------|-------------|
@@ -78,8 +80,8 @@ The API has following functions:
 | get_psu_presence(psu_index) | True if PSU is plugged, False if not. | Function takes a zero-based PSU index and provides the presence info |
 
 ## 2.2 Command-line utility for querying PSU status 
-Mellanox will implement a simple Python command-line utility which implements the plugin and can output the status of each PSU/all PSUs. The CLI will use PSU API to show the PSU status and presence info. 
-The CLI should has following behavior:
+Mellanox will implement a simple Python command-line utility which implements the plugin and can output the status of each PSU/all PSUs. The CLI will get the data from state DB to show the PSU status and presence info.
+The CLI should have the following behavior:
 
 | Input parameters | CLI expected result |                
 |-----------------|----------------------------------|
@@ -117,6 +119,10 @@ The following components should be implemented:
 - The PSU plugin-style API for SONiC that takes a zero-based PSU ID and returns a boolean value indicating the status of the PSU.
 - The Python command-line utility that provides the PSU(s) status. Also PSU status should be available in general "show platform psustatus" command.   
 - Each vendor needs to provide the PSU module which should consists the implementation of PSU API. The module should be placed under "sonic-buildimage/device/[vendor]/[platform]/plugins/psuutil.py" directory and will be loaded by CLI. 
+### 3.1.3 PSU daemon
+Supervisord takes charge of this daemon. This daemon will loop every 3 seconds and get the data from PSU API and then write it the state DB.
+The num_psus will store in "chassis_info" table. It will just be invoked one time when system boot up or reload. The key is chassis_name, the field is "num_psus" and the value is gotten from PSU API get_num_psus(). 
+The psu_status and psu_presence will store in "psu_info" table. It will be updated every 3 seconds. The key is psu_name, the field is "presence" and "status", the value is from PSU API get_psu_presence() and get_psu_num().
 
 # 4 Flows
 ## 4.1 Get the PSU status by CLI
