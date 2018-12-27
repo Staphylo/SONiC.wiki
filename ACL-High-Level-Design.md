@@ -521,11 +521,14 @@ If LAG port not created yet when bind ACL table to it, LAG port will be added to
 	    bool create();
 	    bool remove();
 	    void update(SubjectType, void *);
+            AclRuleCounters getCounters();
 	
 	protected:
-	    bool state;
+	    bool m_state;
 	    string sessionName;
-	    MirrorOrch *mirrorOrch;
+            acl_stage_type_t m_tableStage;
+            AclRuleCounters counters;
+	    MirrorOrch *m_pMirrorOrch;
 	};
 	
 	struct AclTable {
@@ -538,6 +541,10 @@ If LAG port not created yet when bind ACL table to it, LAG port will be added to
 	    AclTable(): type(ACL_TABLE_UNKNOWN) {}
 	};
 ```
+To support mirror action bind to both ingress and egress ACL rule,  an member "acl_stage_type_t m_tableStage" added
+to class AclRuleMirror to indicate the stage the ACL mirror rule, according to the stage can select proper mirror
+action, "SAI_ACL_ENTRY_ATTR_ACTION_MIRROR_INGRESS" for ingress ACL rule, "SAI_ACL_ENTRY_ATTR_ACTION_MIRROR_EGRESS"
+for egress ACL rule.  
 Add possibility to receive updates about mirror sessions state change and perform mirroring rules state change accordingly.
 # 4 Flows
 ## 4.1 Creating of ACL Objects
@@ -548,7 +555,7 @@ Add possibility to receive updates about mirror sessions state change and perfor
 Depending on the number of changed properties in the updated ACL object, update may include one or more extra delete/create calls to the SAI Redis.  
 ![](../raw/gh-pages/images/acl_hld/acl_update.png)
 ## 4.4 Creating of ACL Mirror rules
-![](../raw/gh-pages/images/acl_hld/mirror_create.png)
+![](https://github.com/Azure/SONiC/blob/master/images/acl_hld/acl_mirror_rule_flow.svg)
 ## 4.5 Deleting of ACL Mirror rules
 ![](../raw/gh-pages/images/acl_hld/mirror_delete.png)
 ## 4.6 Mirror state change handling
