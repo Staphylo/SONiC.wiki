@@ -14,7 +14,7 @@
   * [[Porting Guide]]
   * [[Testing Guide]]
   * [[Developing Guide]]
-* [[Features and Roadmap]]
+* [[Sonic Roadmap Planning]]
 * [Report Issues](https://github.com/Azure/SONiC/issues)
 * Presentations
   * [OCP Summit 2016](files/talks/SAI-SONiC-OCP-Summit-Mar16-shared.pdf)
