@@ -1,40 +1,59 @@
 # Intended audience
 Almost all users could build SONiC image by following guide on [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md), except those who has access to Broadcom Opennsl and SAI source code and are working on bringing up a new SAI version.
 
+# Relevant SAI version: Broadcom SAI 3.3 and above.
+* NOTE: building opennsl is no longer needed for SAI 3.3
+
 # Prepare build environment
 1. Clone [SONiC Build Image Repo](https://github.com/Azure/sonic-buildimage)
-2. Make sure you are using a branch with [pull request #1155](https://github.com/Azure/sonic-buildimage/pull/1155), follow [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md) to finish one full build of SONiC image. But when issuing make, make sure provide two options: `KEEP_SLAVE_ON=yes SOURCE_FOLDER=<your source folder, e.g. /var/<username>/src>`.
-(If you quit the build slave docker, you will have to repeat step 2-4 before each build).
+2. Build 201803 branch: `git checkout 201803; make init; make configure PLATFORM=broadcom; KEEP_SLAVE_ON=yes SOURCE_FOLDER=<your source folder, e.g. /var/<username>/src>`. (Following [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md)).
 
-3. Inside the socket build slave, issue following command:
+3. Inside the socket build slave, save following script and run it from inside the slave docker to build:
+```
+#!/bin/bash -x
 
-`sudo apt-get -y install linux-kbuild-3.16 linux-compiler-gcc-4.8-x86`
+function set_kernel_version()
+{
+    COMMON=`ls /sonic/target/debs/linux-headers*common*.deb`
+    TMP=${COMMON//\/sonic\/target\/debs\/linux-headers-/}
+    VERSION=${TMP//-common*/}
+    
+    echo "Version: $VERSION"
+}
 
-4. cd to /sonic/target/debs, install following 2 debian packages into the build slave:
+function fix_build_symbolic_links()
+{
+    # Fix source code symbolic links until Broadcom fix build issue.
+    sudo rm -rf /lib/modules/$VERSION-amd64/build
+    sudo rm -rf /lib/modules/$VERSION-amd64/source
+    sudo ln -s /usr/src/linux-headers-$VERSION-common/ /lib/modules/$VERSION-amd64/source
+    sudo ln -s /usr/src/linux-headers-$VERSION-amd64/  /lib/modules/$VERSION-amd64/build
+    sudo ln -s /usr/src/linux-headers-$VERSION-amd64/include/generated/ /usr/src/linux-headers-$VERSION-common/include/generated
+    sudo ln -s /usr/src/linux-headers-$VERSION-amd64/arch/x86/include/generated/ /usr/src/linux-headers-$VERSION-common/arch/x86/include/generated
+    sudo ln -s /usr/src/linux-headers-$VERSION-amd64/include/config/ /usr/src/linux-headers-$VERSION-common/include/config
+    sudo cp /usr/src/linux-headers-$VERSION-amd64/Module.symvers /usr/src/linux-headers-$VERSION-common/Module.symvers
+    
+    ls /lib/modules
+}
 
-`sudo dpkg -i linux-headers-*.deb`
+sudo apt-get -y install linux-kbuild-3.16 linux-compiler-gcc-4.8-x86
+sudo dpkg -i /sonic/target/debs/linux-headers-*.deb
 
-# Build opennsl
-1. Start the SONiC build slave following instruction in step 2-4 of prepare build environment step.
-2. cd into /var/src
-3. You can choose to clone/unzip opennsl repo from inside the docker, or from your base image.
-4. If you cloned a git repo, make sure you check out the right branch to build. SAI and opennsl are tightly coupled, their versions needs to match.
-5. cd into the root of your opennsl repo, e.g. /var/src/opennsl/, issue `fakeroot debian/rules -B binary` to build opennsl debian packages. If the build failed with privilege error, use `sudo fakeroot debian/rules -B binary` to build. Build will take 30-45 minutes.
-6. When build succeeded, the built debian packages are stored at the folder one level above opennsl repo, in our case, /var/src/
-7. cd to /var/src, issue `sudo dpkg -i libopennsl*` to install the newly built opennsl debian packages to get ready for SAI compile.
+set_kernel_version
+fix_build_symbolic_links
 
-# Build SAI
-1. Start the SONiC build slave following instruction in step 2-4 of prepare build environment step.
-2. If you haven't succeeded in "Build opennsl", please do so first.
-3. cd /var/src
-4. clone/unzip SAI package here. Checkout the branch matches the opennsl if you cloned the SAI repo.
-5. cd into SAI repo root, say /var/log/sai/
-6. When building from source code packages directly downloaded from Broadcom, you need to setup environment variable OPENNSL_BASE, if you had to use 'sudo' to build opennsl in step 5, issue `sudo bash` and do everything afterwards as root.
+export KERNEL_SRC=/usr/src/linux-headers-$VERSION-common
 
-    6.1 issue `export OPENNSL_BASE=<opennsl source tree root, e.g. /var/log/opennsl>`
+fakeroot debian/rules -j20 -B binary'
+```
 
-7. Issue `fakeroot debian/rules -B binary` to build SAI. This build should only take a minute or so.
-8. The built SAI debian pakcages will be at one level above SAI repo root, in this case /var/src/
+# Known issues
+* With current SAI 3.3. You are unable to clean and rebuilt. To rebuild:
+```
+rm -rf output
+git checkout output
+# and run the above script again.
+```
 
 # Use newly created packages to build a new SONiC image
 1. Clone [SONiC Build Image Repo](https://github.com/Azure/sonic-buildimage)
