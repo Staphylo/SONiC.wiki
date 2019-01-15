@@ -590,6 +590,82 @@ Commands:
   ```
   admin@sonic:~$ show queue counters Ethernet72
   ```
+#### Queue watermarks
+```
+show queue  watermark -h
+Usage: show queue watermark [OPTIONS] COMMAND [ARGS]...
+
+  Show queue user WM
+
+Options:
+  -?, -h, --help  Show this message and exit.
+
+Commands:
+  multicast  Show user WM for multicast queues
+  unicast    Show user WM for unicast queues
+```
+
+Example:
+```
+admin@sonic:~$ show queue  watermark unicast
+Egress shared pool occupancy per unicast queue:
+       Port    UC0    UC1    UC2    UC3    UC4    UC5    UC6    UC7
+-----------  -----  -----  -----  -----  -----  -----  -----  -----
+  Ethernet0      0      0      0      0      0      0      0      0
+  Ethernet4      0      0      0      0      0      0      0      0
+  Ethernet8      0      0      0      0      0      0      0      0
+ Ethernet12      0      0      0      0      0      0      0      0
+```
+
+#### Priority Group watermarks
+```
+show priority-group  watermark -h
+Usage: show priority-group watermark [OPTIONS] COMMAND [ARGS]...
+
+  Show priority_group user WM
+
+Options:
+  -?, -h, --help  Show this message and exit.
+
+Commands:
+  headroom  Show user headroom WM for pg
+  shared    Show user shared WM for pg
+```
+Example:
+```
+admin@sonic:~$ show priority-group  watermark shared
+Ingress shared pool occupancy per PG:
+       Port    PG0    PG1    PG2    PG3    PG4    PG5    PG6    PG7
+-----------  -----  -----  -----  -----  -----  -----  -----  -----
+  Ethernet0      0      0      0      0      0      0      0      0
+  Ethernet4      0      0      0      0      0      0      0      0
+  Ethernet8      0      0      0      0      0      0      0      0
+ Ethernet12      0      0      0      0      0      0      0      0
+```
+
+In addition to user watermark("show queue|priority-group watermark ..."), a persistent watermark is available.
+It hold values independently of user watermark. This way user can use "user watermark" for debugging, clear it, etc, but the "persistent watermark" will not be affected. 
+
+Show persistent watermark example:
+```
+admin@sonic:~$ show queue persistent-watermark unicast
+
+admin@sonic:~$ show queue persistent-watermark multicast
+
+admin@sonic:~$ show priority-group persistent-watermark shared
+
+admin@sonic:~$ show priority-group persistent-watermark headroom
+```
+Both "user watermark" and "persistent watermark" can be cleared by user: 
+```
+root@sonic:~# sonic-clear queue persistent-watermark unicast
+
+root@sonic:~# sonic-clear queue persistent-watermark multicast
+
+root@sonic:~# sonic-clear priority-group persistent-watermark shared
+
+root@sonic:~# sonic-clear priority-group persistent-watermark headroom
+```
 #### VLAN
 
 - `config vlan`
