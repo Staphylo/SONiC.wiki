@@ -20,7 +20,7 @@ SONiC is an open source project for network routers and switches.
 * [[Porting Guide]]
 * [[Testing Guide]]
 * [[Developing Guide]]
-* [[Security Process]]
+* [Security Process](https://github.com/Azure/sonic-security/blob/master/sonic-security-code-review-priority.md)
 
 ### Report Issues
 
