@@ -30,7 +30,7 @@
 	  * [2.3.3 PFC utility show mode](#233-pfc-utility-show-mode)
 	    * [2.3.3.1 Syntax](#2331-syntax)
 	    * [2.3.3.2 Output example](#2332-error-messages)
-	    * [2.3.3.3 Alias](#2333-general-interface-status-cli)
+	    * [2.3.3.3 General interface status CLI](#2333-general-interface-status-cli)
 
   * [3 Flows](#3-flows)
 	* [3.1 Asymmetric PFC](#31-asymmetric-pfc)
