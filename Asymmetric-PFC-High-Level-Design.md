@@ -30,7 +30,7 @@
 	  * [2.3.3 PFC utility show mode](#233-pfc-utility-show-mode)
 	    * [2.3.3.1 Syntax](#2331-syntax)
 	    * [2.3.3.2 Output example](#2332-error-messages)
-	    * [2.3.3.3 Alias](#2333-alias)
+	    * [2.3.3.3 Alias](#2333-general-interface-status-cli)
 
   * [3 Flows](#3-flows)
 	* [3.1 Asymmetric PFC](#31-asymmetric-pfc)
@@ -168,18 +168,16 @@ Commands:
   Ethernet4            off
   ...
 ```
-#### 2.3.3.3  Alias
-Global "show" command should be extended in order to add "pfc" alias to the PFC utility.
+#### 2.3.3.3  General interface status CLI
+The "show interface status" command is able to show the asymmetric pfc status for each port.
 ```
-Usage: show interfaces pfc status [OPTIONS] COMMAND [ARGS]...
-
-  Show PFC related information.
-
-Options:
-  -?, -h, --help  Show this message and exit.
-
-Commands:
-  asymmetric  Show asymmetric PFC configuration.
+admin@sonic:~$ show interface status
+  Interface            Lanes    Speed    MTU    Alias    Oper    Admin    Type    Asym PFC
+-----------  ---------------  -------  -----  -------  ------  -------  ------  ----------
+  Ethernet0          0,1,2,3      40G   9100     etp1      up       up   QSFP+          on
+  Ethernet4          4,5,6,7      40G   9100     etp2      up       up   QSFP+         off
+  Ethernet8        8,9,10,11      40G   9100     etp3      up       up   QSFP+         off
+ Ethernet12      12,13,14,15      40G   9100     etp4      up       up   QSFP+         off
 ```
 # 3 Flows
 ## 3.1 Asymmetric PFC
