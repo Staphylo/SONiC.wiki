@@ -70,7 +70,6 @@ Commands:
   description  Show interface status, protocol and...
   naming_mode  Show interface naming_mode status
   neighbor     Show neighbor related information
-  pfc          Show PFC information
   portchannel  Show PortChannel information
   status       Show Interface status information
   transceiver  Show SFP Transceiver information
