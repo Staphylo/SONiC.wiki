@@ -228,7 +228,7 @@ SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardwa
     - **name**: SONiC port name (required - Naming convention is at your discretion)
     - **lanes**: Comma-delimited list of the ASIC lanes connected to port (required)
     - **alias**: Vendor's alias for port (optional - this is helpful if converting an active switch from OEM software to SONiC. If the device was previously responding to SNMP queries using vendor port names, adding this alias will allow the device to continue responding to the SNMP queries). If alias column is omitted, SONiC will use port name as alias.
-    - **index**: Physical index of port (optional - needed if ports do not begin with index zero or increment by one)
+    - **index**: Physical index of port (optional - needed if ports do not begin with index zero or increment by one), When this column is missing the index starts from 0 and increase by 1 for each row. It is recommend to explicitly set this index column and make the index number match the labeling of the front panel ports. AKA: if the front panel ports are starting from 1, the index should start from 1. If the front panel ports start from 0, the index should start form 0. The break out ports from the same physical port should have same index.
   - Example:
     ```
     # name          lanes             alias         index
