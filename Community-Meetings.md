@@ -8,3 +8,6 @@
 
 ### Fast Reboot Discussion (10/10/2017)
 - [Slides (PDF)](https://github.com/Azure/SONiC/blob/gh-pages/doc/fastreboot.pdf)
+
+### Community meeting recording 04/2018 ~ present
+- https://www.opencompute.org/wiki/Networking/SONiC
