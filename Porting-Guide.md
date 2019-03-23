@@ -69,6 +69,7 @@ SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardwa
  |   |   |-- led_proc_init.soc
  |   |   |-- sensors.conf
  |   |   |-- default_sku
+ |   |   |-- pmon_daemon_control.json
  ```
 
 * Files that are specific to a unique platform as recognized by ONIE but are shared among all hardware SKU variations of said platform should be placed directly under the appropriate `<ONIE_PLATFORM_STRING>/` directory.
@@ -221,7 +222,19 @@ SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardwa
   - Testing: Testing is device-specific. You will need to adjust your thresholds and confirm that alarms are generated accordingly.
 
 --------------------------------------------------------------------------------
-
+- **pmon_daemon_control.json**
+  - Jason file providing a platform-specific daemon list inside pmon container that will be skipped during bootup, more details are available in the [design doc](https://github.com/Azure/SONiC/blob/master/doc/pmon/pmon-enhancement-design.md#4-pmon-daemons-dynamically-loading).
+    - NOTE 1: Only ledd, xcvrd, and psud can be controlled by this file. sensord and fancontrol are not in the scope. 
+    - NOTE 2: This file is **NOT mandatory** if no daemons need to be skipped on the platform. 
+  - Format: One key/value pair for one daemon, a key is composed by 'skip' and daemon name, like 'skip_xcvrd', the value shall be 'true' if you want to skip launching the daemon. If the value is set to false, then the daemon will be launched, the behavior will be the same if the key/value not defined.
+  - Example: 
+    ```
+    {
+        "skip_ledd": true
+    }
+    ```
+  - Testing: Build a SONiC image and check the pmon container superviosrd conf file and 'start.sh' to see whether the skipped daemons have already been ruled out from the files, and to check whether the daemons are skipped/launched as expected after system bootup.
+--------------------------------------------------------------------------------
 - **port_config.ini**
   - Text file providing a SKU-specific mapping between SONiC port names, ASIC lanes and vendor port aliases.
   - Format: One line per port; variable number of columns, each separated by whitespace. Column order is also variable and *must* be specified by the column titles in the mandatory first line comment, as described below:
