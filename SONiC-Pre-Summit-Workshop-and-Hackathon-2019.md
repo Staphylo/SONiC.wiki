@@ -1,4 +1,5 @@
 ##Workshop
+
 #### Self Healing Networks - LinkedIn’s Journey to SONiC and Beyond by Zaid Ali Kahn, Linkedin
 - [Slides (PFD)]()
 
@@ -30,9 +31,27 @@
 - [Slides (PDF)]()
 
 ##Hackathon
+
 #### Network Fabric Configuration for SONiC by Saritha Y., Vishal S., Phil L., Chida P., Aviz
 - [Slides (PDF)]()
 
-#### Kubers by Wataru Ishida(NTT), Zhenggen Xu (Linkedin), Qi Luo (Microsoft), Gan Ze(Microsoft)
+#### Manage SONiC using Kubernetes by team Kubers
 - [Slides (PDF)]()
 
+#### ConfigValidator by team Soniers
+- [Slides (PDF)]()
+
+#### Virtual Switch Platform X by team X
+- [Slides (PDF)]()
+
+#### Enhanced SAI Shell by team Weekend Warrior
+- [Slides (PDF)]()
+
+#### SONiC Robustness Monitor(RM) by team INV
+- [Slides (PDF)]()
+
+#### SONiC Web-based Network Management System by team WebNMS
+- [Slides (PDF)]()
+
+#### FRR Route Reconciliation by team Cape-tain Johan
+- [Slides (PDF)]()
