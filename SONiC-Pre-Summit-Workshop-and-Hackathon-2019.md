@@ -1,7 +1,5 @@
 ##Workshop
-
-#### Self Healing Networks - LinkedIn’s Journey to SONiC and Beyond by Zaid Ali Kahn, Linkedin
-- [Slides (PFD)]()
+* Self Healing Networks - LinkedIn’s Journey to SONiC and Beyond by Zaid Ali Kahn, Linkedin()
 
 #### SONiC OS Virtualization and Data Plane Emulation Work by Yongfeng Liu, Alibaba Group
 - [Slides (PDF)]()
