@@ -19,28 +19,20 @@
 
 * [SONiC Hackathon Setup Introduction by Shuotian Cheng, Microsoft](https://github.com/Azure/SONiC/blob/master/doc/Hackathon%20Environment.pdf)
 
-##Hackathon
+## Hackathon Slides
 
-#### Network Fabric Configuration for SONiC by Saritha Y., Vishal S., Phil L., Chida P., Aviz
-- [Slides (PDF)]()
+* [Network Fabric Configuration for SONiC by team Aviz](https://github.com/Azure/SONiC/blob/master/doc/Aviz_AIMS_SONiC_Hackathon_v3.0.pdf)
 
-#### Manage SONiC using Kubernetes by team Kubers
-- [Slides (PDF)]()
+* [Manage SONiC using Kubernetes by team Kubers](https://github.com/Azure/SONiC/blob/master/doc/2019-OCP-hackathon-Kubers.pdf)
 
-#### ConfigValidator by team Soniers
-- [Slides (PDF)]()
+* [ConfigValidator by team Soniers](https://github.com/Azure/SONiC/blob/master/doc/ConfigValidator%20Hackathon.pdf)
 
-#### Virtual Switch Platform X by team X
-- [Slides (PDF)]()
+* [Virtual Switch Platform X by team X](https://github.com/Azure/SONiC/blob/master/doc/Virtual%20Switch%20X%20Hackathon.pdf)
 
-#### Enhanced SAI Shell by team Weekend Warrior
-- [Slides (PDF)]()
+* [Enhanced SAI Shell by team Weekend Warrior](https://github.com/Azure/SONiC/blob/master/doc/OCP-2019-Hackathon-SONiC-WeekendWarriors.pdf)
 
-#### SONiC Robustness Monitor(RM) by team INV
-- [Slides (PDF)]()
+* [SONiC Robustness Monitor(RM) by team INV](https://github.com/Azure/SONiC/blob/master/doc/INV_robustness%20monitor%20Hackathon.pdf)
 
-#### SONiC Web-based Network Management System by team WebNMS
-- [Slides (PDF)]()
+* [SONiC Web-based Network Management System by team WebNMS](https://github.com/Azure/SONiC/blob/master/doc/SONiC_webnms%20Hackathon.pdf)
 
-#### FRR Route Reconciliation by team Cape-tain Johan
-- [Slides (PDF)]()
+* [FRR Route Reconciliation by team Cape-tain Johan](https://github.com/Azure/SONiC/blob/master/doc/Cape-tain%20Johan%20Hackathon.pdf)
