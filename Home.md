@@ -31,7 +31,7 @@ Report issues [**here**](https://github.com/Azure/SONiC/issues) and provide the 
 
 ### Presentations
  * [Community Meetings](https://github.com/Azure/SONiC/wiki/Community-Meetings)
- * [SONiC/SAI pre-Summit Workshop and Hackathon 2019]()
+ * [SONiC/SAI pre-Summit Workshop and Hackathon 2019](https://github.com/Azure/SONiC/wiki/SONiC-Pre-Summit-Workshop-and-Hackathon-2019)
  * [SONiC Workshop in Beijing 2018 October](https://github.com/Azure/SONiC/wiki/SONiC-Workshop-in-Beijing-Oct-2018)
  * [OCP Networking Workshop SONiC Session 2018 August](https://www.opencompute.org/events/past-events)
  * [OCP Summit 2018 and SONiC/SAI Workshop Slides](https://github.com/Azure/SONiC/wiki/OCP-Summit-2018--and-SONiC-SAI-Workshop-Slide-Collection)
