@@ -167,3 +167,4 @@ Daemon in Pmon (ssdmond) which will periodically query disk health (get_disk_hea
 2. Devices with HDD instead of SSD? (show platform diskhealth?)
 3. Daemon and monitoring?
 4. SNMP needed?
+5. Plan to integrate with new platform API (in lieu of ssdutil.py plugin)?
