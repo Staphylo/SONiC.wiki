@@ -1,4 +1,4 @@
-# SONiC SMMP Design on Management Ports #
+# SONiC SNMP Design on Management Ports #
 
 ### Rev 0.1 ###
 
@@ -9,7 +9,7 @@
 
 ## About This Manual ##
 
-This document is intended to provide general information about the SMMP Design on Management Ports
+This document is intended to provide general information about the SNMP Design on Management Ports
 
 ## 1. Functional Requirements ##
 
