@@ -3015,7 +3015,7 @@ This command displays the state of all the SONiC processes running inside a dock
 This command displays the system-wide memory utilization information – just a wrapper over linux native “free” command
 
   - Usage:  
-    sonic_installer remove <image_name>
+    show system-memory
 
 
 - Example:
