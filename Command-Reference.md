@@ -711,7 +711,7 @@ When this is disabled and if the authentication request fails on first server, a
 		   Allow AAA fail-through [enable | disable | default]
            enable - this allows the AAA module to process with local authentication if remote authentication fails.
 		   disbale - this disallows the AAA module to proceed further if remote authentication fails.
-		   default - this reconfigures the default value, which is "enable". 
+		   default - this re-configures the default value, which is "enable". 
 
 
 - Example:
@@ -806,7 +806,7 @@ Some of the parameters like authtype, passkey and timeout can be either configur
 This command is used to add a TACACS+ server to the tacacs server list.
 Note that more than one tacacs+ (maximum of seven) can be added in the device. 
 When user tries to login, tacacs client shall contact the servers one by one. 
-When any server times out, device will try the next server one by one.
+When any server times out, device will try the next server one by one based on the priority value configured for that server.
 When this command is executed, the configured tacacs+ server addresses are updated in /etc/pam.d/common-auth-sonic configuration file which is being used by tacacs service.
 
 - Usage:  
@@ -815,7 +815,7 @@ When this command is executed, the configured tacacs+ server addresses are updat
 	 **Arguments:**  
 	 
 	 ip_address - TACACS+ server IP address.
-	 timeout - Transmission timeout interval in seconds, range 1 to 1000, default 5
+	 timeout - Transmission timeout interval in seconds, range 1 to 60, default 5
 	 key - Shared secret
 	 type - Authentication type, "chap" or "pap" or "mschap" or "login", default is "pap".
 	 port - TCP port range is 1 to 65535, default 49
@@ -838,6 +838,8 @@ When this command is executed, the configured tacacs+ server addresses are updat
 	auth    [success=done new_authtok_reqd=done default=ignore]     pam_tacplus.so server=10.11.12.13:50 secret=testing789 login=mschap timeout=10  try_first_pass
 	auth    [success=1 default=ignore]      pam_unix.so nullok try_first_pass
   
+       NOTE: In the above example, the servers are stored (sorted) based on the priority value configured for the server.
+
   ```
 
 **config tacacs delete**  
@@ -905,11 +907,11 @@ When user has not configured server specific timeout, this global value shall be
 
    - Usage:  
      config tacacs timeout <timeout_value_in_seconds>
-
+     valid values for timeout is 1 to 60 seconds.
 
 - Example:
   ```
-  root@T1-2:~# config tacacs timeout 99
+  root@T1-2:~# config tacacs timeout 60
   root@T1-2:~#
   ```
 
