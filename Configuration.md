@@ -88,19 +88,24 @@ In this table the physical port configurations are defined. Each object will hav
 ```
 
 ### Port Channel
-Port channels are defined in **PORTCHANNEL** table with port channel name as object key and member list as attribute.
+Port channels are defined in **PORTCHANNEL** table with port channel name as object key.
 ```
     "PORTCHANNEL": {
         "PortChannel02": {
-            "members": [
-                "Ethernet116"
-            ]
-        }, 
-        "PortChannel01": {
-            "members": [
-                "Ethernet112"
-            ]
-        }, 
+            "admin_status": "up",
+            "min_links": "1",
+            "mtu": "9100"
+        }
+    },
+```
+
+### Port Channel Member
+Port channel members are defined in **PORTCHANNEL_MEMBER** table with port channel name plus port name as object key.
+```
+    "PORTCHANNEL_MEMBER": {
+        "PortChannel02|Ethernet1": {},
+        "PortChannel02|Ethernet2": {},
+        "PortChannel02|Ethernet3": {},
     },
 ```
 
