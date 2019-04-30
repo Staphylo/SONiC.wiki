@@ -2460,7 +2460,7 @@ For example: To change SDK sniffer status, swss service will be restarted, conti
 In order to avoid that confirmation the -y / --yes option should be used.
 
   - Usage:  
-    config platform mlnx sniffer sdk [OPTIONS] OPTION
+    config platform mlnx sniffer sdk [OPTIONS] OPTION  
     Options:
     -y, --yes
     --help     Show this message and exit.
