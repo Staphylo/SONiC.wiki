@@ -94,6 +94,7 @@ Port channels are defined in **PORTCHANNEL** table with port channel name as obj
         "PortChannel02": {
             "admin_status": "up",
             "min_links": "1",
+            "fallback": "true",
             "mtu": "9100"
         }
     },
