@@ -89,13 +89,13 @@ It will import device plugin `ssdutil.py` and print the output returned by diffe
 #### Plugins design
 ##### Class SsdBase
 Location: `sonic-buildimage/src/sonic-platform-common/build/lib/sonic_psu/ssd_base.py`  
-Implements basic functions using `smartctl` utility. Will work if no vendor implementation.
+Generic implementation of the API. Will use specific utilities for known disks or the `systemctl` utility for others. Since not all disk models are in smartctl's database, some information can be unavailable or incomplete.
 
     class SsdBase:
       ...
 
 ##### Class SsdUtil
-Inherited from SsdBase.  Can be implemented by vendors to provide detailed info about the disk installed.  
+Inherited from SsdBase. Can be implemented by vendors to provide detailed info about the disk installed.  
 Location: `sonic-buildimage/device/{{vendor}}/platform/plugins/ssdutil.py`  
                            
     class SsdUtil(SsdBase):
@@ -133,8 +133,6 @@ Location: `sonic-buildimage/device/{{vendor}}/platform/plugins/ssdutil.py`
 	* Returns:
 		* res:string - Human readable string. Output of vendor application. Empty if not available
 
-Base implementation of API in the `SsdBase` class will return information provided by the `systemctl` utility. Since not all disk models are in smartctl's database, some information can be unavailable.
-
 ## Utilities and packages
 #### smartctl
 Part of smartmontools package (1.9M)  
@@ -152,7 +150,5 @@ Utility for StorFly and Virtium (2.2M)
 Daemon in Pmon (ssdmond) which will periodically query disk health (get_health()) and raise alarm when value decides  to some critical value.  
 
 ## Open questions
-1. Devices with several physical disks?
-2. Devices with HDD instead of SSD? (show platform diskhealth?)
-3. Daemon and monitoring?
-4. SNMP needed?
+1. Daemon and monitoring?
+2. SNMP needed?
