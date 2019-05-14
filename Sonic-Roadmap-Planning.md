@@ -61,16 +61,15 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | [Routing Stack Graceful Restart](https://github.com/Azure/SONiC/blob/dcac72377f23521a394694214678ea4450f6f70a/doc/routing-warm-reboot/Routing_Warm_Reboot.md)|
 |              |              |             | [Basic VRF and L3 VXLAN](https://github.com/Azure/SONiC/blob/master/doc/vxlan/Vxlan_hld.md)             |
 | SONiC.201903 | 04/30/2019   |   1.4       |                                   |
-|              |              |             | FRR as default routing stack (OnTrack)      |
-|              |              |             | Upgrade each docker to stretch version (SNMPD, LLDPD, Teamd, DHCP left)   |
-|              |              |             | Upgrade docker engine to 18.09 (done)    |
-|              |              |             | Everflow enhancement (ETA:4/19)          |
-|              |              |             | RDMA CLI enhancement               |
-|              |              |             | Egress ACL bug fix and ACL CLI enhancement (done)|
+|              |              |             | FRR as default routing stack      |
+|              |              |             | Upgrade each docker to stretch version   |
+|              |              |             | Upgrade docker engine to 18.09    |
+|              |              |             | [Everflow enhancement](https://github.com/Azure/SONiC/blob/bb4f4a3a85935a38ec7f9625ef62cbe58c0998b4/doc/SONiC_EVERFLOW_IPv6.pdf)              |
+|              |              |             | [Egress ACL bug fix and ACL CLI enhancement](https://github.com/Azure/SONiC/blob/dfa7e58292deb4d7b10d1e0ca73f296cd206e9d2/doc/acl/egress-acl-bug-fix-description.md)|
 |              |              |             | [L3 RIF counter support](https://github.com/Azure/SONiC/pull/310 ) (done)  |
 |              |              |             | Transceiver parameter tuning (pending on CR) |
 |              |              |             | [PMon Refactoring](https://github.com/Azure/SONiC/tree/master/doc/pmon) (done)|
-|              |              |             | Performance enhancement on Redis DB (pending on CR)|
+|              |              |             | [Performance enhancement on Redis DB](https://github.com/Azure/SONiC/blob/ed69d427dcf358299b2c1b812e59a1e26a4ef4a5/doc/database/multi_database_instances.md)|
 |              |              |             | Virtual path for streaming telemetry (pushed off) |
 |              |              |             | BGP-EVPN support (type 5) (code in CR) |
 |              |              |             | Port and Vlan configuration and validation (TBD)|
@@ -82,6 +81,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | VRF (Taken)                        |
 |              |              |             | L3 MLAG (Taken)                    |
 |              |              |             | EVPN                               |
+|              |              |             | RDMA CLI enhancement               |
 
 
 
