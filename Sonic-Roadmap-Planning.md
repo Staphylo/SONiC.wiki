@@ -67,9 +67,8 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | [Everflow enhancement](https://github.com/Azure/SONiC/blob/bb4f4a3a85935a38ec7f9625ef62cbe58c0998b4/doc/SONiC_EVERFLOW_IPv6.pdf)              |
 |              |              |             | [Egress ACL bug fix and ACL CLI enhancement](https://github.com/Azure/SONiC/blob/dfa7e58292deb4d7b10d1e0ca73f296cd206e9d2/doc/acl/egress-acl-bug-fix-description.md)|
 |              |              |             | [L3 RIF counter support](https://github.com/Azure/SONiC/pull/310 ) |
-|              |              |             | [Transceiver parameter tuning](https://github.com/Azure/SONiC/pull/328/files) PR pending on CR sign off|
 |              |              |             | [PMon Refactoring](https://github.com/Azure/SONiC/tree/master/doc/pmon)|
-|              |              |             | BGP-EVPN support(type 5), related HLD [fpmsyncd](https://github.com/Azure/SONiC/pull/375),[Vxlanmgr](https://github.com/Azure/SONiC/pull/369),[template](https://github.com/Azure/sonic-buildimage/pull/2838/files)  |
+|              |              |             | BGP-EVPN support(type 5), (related HLD [Fpmsyncd](https://github.com/Azure/SONiC/pull/375),[Vxlanmgr](https://github.com/Azure/SONiC/pull/369),[template](https://github.com/Azure/sonic-buildimage/pull/2838/files))  |
 | Backlog      |              |             |                                    |
 |              |              |             | [CLI framework](https://github.com/Azure/SONiC/pull/205)|
 |              |              |             | Port breakout (more platform support) |                                
@@ -82,7 +81,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | Virtual path for streaming telemetry (pushed off) |
 |              |              |             | Management VRF (pushed off)|
 |              |              |             | Port and Vlan configuration and validation (TBD)|
-|              |              |             | Port and Vlan configuration and validation (TBD)|
+|              |              |             | [Transceiver parameter tuning](https://github.com/Azure/SONiC/pull/328/files) PR pending on CR sign off|
 
 
 
