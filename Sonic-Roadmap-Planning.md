@@ -60,7 +60,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | [PFC Watermark](https://github.com/Azure/SONiC/blob/master/doc/watermarks_HLD.md) |
 |              |              |             | [Routing Stack Graceful Restart](https://github.com/Azure/SONiC/blob/dcac72377f23521a394694214678ea4450f6f70a/doc/routing-warm-reboot/Routing_Warm_Reboot.md)|
 |              |              |             | [Basic VRF and L3 VXLAN](https://github.com/Azure/SONiC/blob/master/doc/vxlan/Vxlan_hld.md)             |
-| SONiC.201903 | 04/30/2019   |   1.4       |                                   |
+| SONiC.201903 | 04/30/2019   |   1.4       | [Release Note](https://github.com/Azure/SONiC/blob/master/doc/SONiC%20201904%20Release%20Notes.md )                                  |
 |              |              |             | FRR as default routing stack      |
 |              |              |             | Upgrade each docker to stretch version   |
 |              |              |             | Upgrade docker engine to 18.09    |
