@@ -121,12 +121,6 @@ This table is where VLANs are defined. VLAN name is used as object key, and memb
                 "192.0.0.3", 
                 "192.0.0.4" 
             ],
-            "members": [
-                "Ethernet0", 
-                "Ethernet4", 
-                "Ethernet8", 
-                "Ethernet12"
-            ], 
             "vlanid": "1000"
         }
     }, 
