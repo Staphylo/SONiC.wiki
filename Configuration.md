@@ -126,7 +126,7 @@ This table is where VLANs are defined. VLAN name is used as object key, and memb
     }, 
 ```
 
-### VLAN_MEMBER 
+### VLAN member
 VLAN member table has Vlan name together with physical port or port channel name as object key, and tagging mode as attributes.
 ```
     "VLAN_MEMBER": {
