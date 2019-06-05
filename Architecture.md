@@ -237,7 +237,7 @@ incoming state. This is precisely the case of the following daemons:
 
 -   Orchagent: The most critical component in the Swss subsystem.
     Orchagent contains logic to extract all the relevant state injected
-    by \*syncd daemons, process and massage this information
+    by \*syncd daemons, process and message this information
     accordingly, and finally push it towards its south-bound interface.
     This south-bound interface is yet again another database within the
     redis-engine (ASIC\_DB), so as we can see, Orchagent operates both
@@ -311,8 +311,8 @@ of an LLDP message carrying state changes.
 
 ![Sec4Img2](https://github.com/Azure/SONiC/blob/master/images/sonic_user_guide_images/section4_images/section4_pic2_lldp_state_interactions.png "LLDP State Interactions")
 
-(1) During lldp container initialization, lldpmgrd subscribes to
-    STATE\_DB to get a life-feed of the state of the physical ports in
+(1) During LLDP container initialization, lldpmgrd subscribes to
+    STATE\_DB to get a live-feed of the state of the physical ports in
     the system -- lldpmgrd's polling cycle runs every 5 seconds. Based
     on this information, Lldpd (and its network peers), will be kept
     aware of changes in the system's port-state and any configuration
@@ -389,10 +389,10 @@ this SONiC's architectural description.
 
 ![Sec4Img4](https://github.com/Azure/SONiC/blob/master/images/sonic_user_guide_images/section4_images/section4_pic4_routing_sonic_interactions.png "Route Processing Sequence")
 
-(1) During bgp's container initialization, zebra connects to fpmsyncd
-    through a regular TCP socket. In a stable/non-transient conditions,
-    the routing -tate held within zebra, the linux kernel, APPL\_DB and
-    ASIC\_DB is expected to be fully consistent/equivalent.
+(1) During BGP container initialization, zebra connects to fpmsyncd
+    through a regular TCP socket. In stable/non-transient conditions,
+    the routing tables held within zebra, the linux kernel, APPL\_DB and
+    ASIC\_DB are expected to be fully consistent/equivalent.
 
 (2) A new TCP packet arrives at bgp's socket in kernel space. Kernel's
     network-stack eventually delivers the associated payload to bgpd
@@ -491,7 +491,7 @@ their internal operations.
     and lldpmgr. We will cover all these components in subsequent
     sections -- lldpmgr has been already tackled above.
 
-Let's know iterate through the sequence of steps that take place when a
+Now, let's iterate through the sequence of steps that take place when a
 physical port goes down:
 
 ![Sec4Img6](https://github.com/Azure/SONiC/blob/master/images/sonic_user_guide_images/section4_images/section4_pic6_portdown_sequence.png "Port Down Sequence")
