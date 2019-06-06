@@ -27,7 +27,8 @@ Please find testlab setup instructions [here](https://github.com/Azure/sonic-mgm
    * [How to run tests](https://github.com/Azure/sonic-mgmt/blob/master/ansible/README.test.md)
 
 Here are some test design docs
-  * [[ ACL Test Plan ]]
+  * [[ ACL Test Plan ]] [deprecated]
+  * [ACL Ingress & Egress Test Plan](https://github.com/Azure/SONiC/blob/master/doc/acl/ACL-Ingress-Egress-test-plan.md)
   * [[ DHCP Relay Agent Test Plan ]]
   * [[ Everflow Test Plan ]]
   * [[ FIB Scale Test Plan ]]
