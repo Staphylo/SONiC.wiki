@@ -69,6 +69,27 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | [L3 RIF counter support](https://github.com/Azure/SONiC/pull/310 ) |
 |              |              |             | [PMon Refactoring](https://github.com/Azure/SONiC/tree/master/doc/pmon)|
 |              |              |             | BGP-EVPN support(type 5), (related HLD [Fpmsyncd](https://github.com/Azure/SONiC/pull/375),[Vxlanmgr](https://github.com/Azure/SONiC/pull/369),[template](https://github.com/Azure/sonic-buildimage/pull/2838/files))  |
+| SONiC.201908 | 08/30/2019   |   1.4       |                                   |
+|              |              |             | [ZTP - design review in progress](https://github.com/Azure/SONiC/blob/master/doc/ztp/ztp.md)      |
+|              |              |             | [BFD  - SW - 100ms interval from FRR](https://github.com/Azure/SONiC/pull/383)      |
+|              |              |             | [NAT](https://github.com/Azure/SONiC/pull/390)      |
+|              |              |             | [STP/PVST](https://github.com/Azure/SONiC/pull/386)      |
+|              |              |             | [Mgmt VRF](https://github.com/Azure/sonic-utilities/pull/463/commits/d6d14929ef1f1d27f92e4bb5db30fba8b39dcfd4)      |
+|              |              |             | Multi-DB optimization       |
+|              |              |             | Test to Pytest        |
+|              |              |             | [sFlow](https://github.com/Azure/SONiC/pull/389)      |
+|              |              |             | Management Framework (Tentative )      |
+|              |              |             | Platform Driver Development Framework      |
+|              |              |             | Build Improvements      |
+|              |              |             | Error handling enhancements      |
+|              |              |             | [L2 functional and performance enhancements](https://github.com/Azure/SONiC/pull/379)      |
+|              |              |             | [L3 perf enhancement](https://github.com/Azure/SONiC/pull/399)      |
+|              |              |             | BroadView BST      |
+|              |              |             | [VRF](https://github.com/Azure/SONiC/pull/392)       |
+|              |              |             | Configuration Validation 	      |
+|              |              |             | Dynamic Break Out      |
+|              |              |             | Platform APIs cut over to new APIs      |
+|              |              |             | Sub-port support      |
 | Backlog      |              |             |                                    |
 |              |              |             | [CLI framework](https://github.com/Azure/SONiC/pull/205)|
 |              |              |             | Port breakout (more platform support) |                                
