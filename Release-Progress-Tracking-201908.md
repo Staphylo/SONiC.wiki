@@ -14,4 +14,9 @@ We track the progress of 201908 release in detail here.
 |[L3 perf enhancement](https://github.com/Azure/SONiC/pull/399)|6/25/19|ETA:8/23/19|||
 |BroadView BST   |ETA:7/2/19|ETA:8/2/19|||
 |[VRF](https://github.com/Azure/SONiC/pull/392)|TBD|TBD|||
-|[Platform test/SSD diagnostic tolling] |Done|1st phase in review, 2nd phase ETA 7/2/19|||   
+|Platform test/SSD diagnostic tolling |Done|1st phase in review, 2nd phase ETA 7/2/19|||   
+| Management Framework |7/16/19|TBD|||
+| Platform Driver Development Framework      |7/2/19|8/14/19|||
+| Build Improvements      |N/A|7/10/19|||
+| Dynamic Break Out      |July |TBD|||
+| Sub-port support      |End of July|TBD|||
