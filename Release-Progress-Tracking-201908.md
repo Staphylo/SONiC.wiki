@@ -11,3 +11,5 @@ We track the progress of 201908 release in detail here.
 |[sFlow](https://github.com/Azure/SONiC/pull/389) |6/11/19|TBD|||
 |[Error handling enhancements](https://github.com/Azure/SONiC/pull/391)|6/18/19|ETA: 8/7/19|||
 |[L2 functional and performance enhancements](https://github.com/Azure/SONiC/pull/379) |5/21/19|ETA:8/3/19|||
+|[L3 perf enhancement](https://github.com/Azure/SONiC/pull/399)|6/25/19|ETA:8/23/19|||
+|BroadView BST   |ETA:7/2/19|ETA:8/2/19|||
