@@ -13,7 +13,7 @@ We track the progress of 201908 release in detail here.
 |[L2 functional and performance enhancements](https://github.com/Azure/SONiC/pull/379) |5/21/19|ETA:8/13/19||Broadcom|
 |[L3 perf enhancement](https://github.com/Azure/SONiC/pull/399)|6/25/19|ETA:8/30/19||Broadcom|
 |[VRF](https://github.com/Azure/SONiC/pull/392)|6/25|ETA: 8/30/19||Nephos/Broadcom|
-|Platform test/SSD diagnostic tolling |Done|1st phase in review, 2nd phase ETA 7/2/19|||Mellanox   
+|Platform test/SSD diagnostic tolling |Done|1st phase in review, 2nd phase ETA 7/2/19||Mellanox|   
 | Management Framework |7/16/19|8/30/19||Broadcom|
 | Platform Driver Development Framework      |7/2/19|8/14/19||Broadcom|
 | Build Improvements      |N/A|7/10/19||Broadcom|
