@@ -7,7 +7,7 @@ This tool is very fragile, and it assumes that object IDs between ASIC reinitial
 Here is possible scenario:
 
 1. bug is spotted, ASIC is not configured as expected
-2. Make sure the recording file does not have comment lines such as the ones which begin with ```|#|```
+2. Remove comment lines from the recording file such as the ones which begin with ```|#|```
 3. copy recording file ```sairedis.2017-04-27.02:47:15.674566.rec``` from ```swss``` docker to ```syncd``` docker
    ```
    docker cp swss:/sairedis.2017-04-27.02:47:15.674566.rec .
