@@ -14,7 +14,7 @@ We track the progress of 201908 release in detail here.
 |[L3 perf enhancement](https://github.com/Azure/SONiC/pull/399)|6/25/19|ETA:8/30/19|Broadcom|Alibaba, LinkedIn|
 |[VRF](https://github.com/Azure/SONiC/pull/392)|6/25|ETA: 8/30/19|Nephos/Broadcom | Dell, Mellanox|
 |Platform test |Done|6/30/19|Mellanox|Dell| 
-|SSD diagnostic tolling |Done|7/30/19|Mellanox|Dell|   
+|SSD diagnostic tolling |Done|7/30/19|Mellanox|Broadcom, Dell|   
 | Management Framework |7/16/19|8/30/19|Broadcom/Dell|Alibaba, Microsoft|
 | Platform Driver Development Framework      |7/2/19|8/14/19|Broadcom|Dell|
 | Build Improvements      |N/A|7/10/19|Broadcom|Dell|
@@ -22,8 +22,8 @@ We track the progress of 201908 release in detail here.
 | Sub-port support      |End of July|TBD|Alibaba|Mellanox, Dell|
 |Threshold(BST)|7/23|ETA: 8/9/19|Broadcom|Dell|
 |Debug Framework|7/2|ETA:8/22/19|Broadcom|Dell|
-|Platform Development Environment |7/9|TBD|Broadcom|Dell|
-|Build time improvements||7/30/19|Mellanox||
+|Platform Development Environment |7/9|7/26/19|Broadcom|Dell|
+|[Build time improvements](https://github.com/Azure/SONiC/pull/419)|7/16/19|7/30/19|Mellanox||
 |ONIE FW tools|7/2/19|7/30/19|Mellanox||
-|Egress mirroring and ACL action support check via SAI||7/30/19|Mellanox||
+|[Egress mirroring and ACL action support check via SAI](https://github.com/Azure/SONiC/pull/411)|7/16/19|7/30/19|Mellanox||
 |Egress mirroring support||8/30/19|Mellanox||
