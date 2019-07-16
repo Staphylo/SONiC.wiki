@@ -12,7 +12,7 @@ We track the progress of 201908 release in detail here.
 |[Error handling enhancements](https://github.com/Azure/SONiC/pull/391)|6/18/19|ETA: 8/14/19|Broadcom|Alibaba|
 |[L2 functional and performance enhancements](https://github.com/Azure/SONiC/pull/379) |5/21/19|ETA:8/13/19|Broadcom|Alibaba|
 |[L3 perf enhancement](https://github.com/Azure/SONiC/pull/399)|6/25/19|ETA:8/30/19|Broadcom|Alibaba, LinkedIn|
-|[VRF](https://github.com/Azure/SONiC/pull/392)|6/25|ETA: 8/30/19|Nephos/Broadcom | Dell, Mellanox|
+|[VRF](https://github.com/Azure/SONiC/pull/392)|6/25|ETA: 8/30/19|Nephos/Broadcom | Dell, Mellanox, Tencent|
 |Platform test |Done|6/30/19|Mellanox|Dell| 
 |SSD diagnostic tolling |Done|7/30/19|Mellanox|Broadcom, Dell|   
 | Management Framework |7/16/19|8/30/19|Broadcom/Dell|Alibaba, Microsoft|
