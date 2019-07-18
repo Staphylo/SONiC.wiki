@@ -5,7 +5,7 @@
   * [[Supported Devices and Platforms]]
   * [[SONiC P4 Software Switch]]
   * [[Configuration]]
-  * [[Command Reference]]
+  * [Command Reference](https://github.com/Azure/sonic-utilities/blob/master/doc/Command-Reference.md)
   * [[Troubleshooting Guide]]
 * For Developers
   * [[Becoming a Contributor]]
