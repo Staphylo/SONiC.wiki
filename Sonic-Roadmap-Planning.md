@@ -89,7 +89,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | [VRF](https://github.com/Azure/SONiC/pull/392)       |
 |              |              |             | Configuration Validation 	      |
 |              |              |             | Dynamic Break Out      |
-|              |              |             | Platform APIs move to new APIs      |
+|              |              |             | Platform APIs move to new APIs *      |
 |              |              |             | Sub-port support      |
 | Backlog      |              |             |                                    |
 |              |              |             | [CLI framework](https://github.com/Azure/SONiC/pull/205)|                             
@@ -105,4 +105,4 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 
 
 **NOTE**
-1. Not available on Broadcom platform
+* Platform APIs will be backward compatible in 201908, will be cut over to new APIs in the next release
