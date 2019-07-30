@@ -2,7 +2,7 @@ Sonic is equipped with saiplayer tool. When orchestration agent starts, it start
 
 This tool can be used to "replay" recording on ASCI without orchestration agent. There is no need for waiting for "event" to happen, each operation is already recorded and it will be replayed with maximum possible speed. This can be very helpful when reproducing bugs. One team can find a bug, and then send recording to vendor for investigation. 
 
-This tool is very fragile, and it assumes that object IDs between ASIC reinitialize are stable and don't change. Also it should be used on the same SAI vendor SDK version to work.
+This tool is assumes that object IDs between ASIC reinitialize are stable and don't change. Also it must also be used on the same ASIC with the same SAI version. Cross ASIC replaying is not supported.
 
 Here is possible scenario:
 
