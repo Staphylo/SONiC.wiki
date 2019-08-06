@@ -139,7 +139,7 @@ SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardwa
   - This script can be written in either Python or Bash; the choice is up to the vendor
   - Must be executable, and must be able to run without specifying an interpreter on the command line (i.e., it should execute by calling `./platform_reboot`)
   - Purpose is to write to appropriate hardware registers to cause the device to perform a hard reboot.
-  - Also note that this script should also take appropriate actions to ensure that this reboot is not detected as a hardware-caused reboot cause on the next boot; this should still be considered a user-initiated software reboot
+  - Also note that this script should also take appropriate actions to ensure that this reboot is not detected as a hardware-caused reboot on the next boot; this should still be considered a user-initiated software reboot
 
 --------------------------------------------------------------------------------
 
