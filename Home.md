@@ -7,7 +7,7 @@ SONiC is an open source project for network routers and switches.
 * [Quick Start And User Manual](https://github.com/Azure/SONiC/blob/master/doc/SONiC-User-Manual.md)
 * [[Supported Devices and Platforms]]
 * [[SONiC P4 Software Switch]]
-* [[Configuration]]
+* [Configuration](https://github.com/Azure/sonic-swss/blob/master/doc/Configuration.md)
 * [Command Reference](https://github.com/Azure/sonic-utilities/blob/master/doc/Command-Reference.md)
 * [[Troubleshooting Guide]]
 * [[SONiC Roadmap Planning]]
