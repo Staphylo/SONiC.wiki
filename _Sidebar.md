@@ -4,7 +4,7 @@
   * [[Quick Start]]
   * [[Supported Devices and Platforms]]
   * [[SONiC P4 Software Switch]]
-  * [[Configuration]]
+  * [Configuration](https://github.com/Azure/sonic-swss/blob/master/doc/Configuration.md)
   * [Command Reference](https://github.com/Azure/sonic-utilities/blob/master/doc/Command-Reference.md)
   * [[Troubleshooting Guide]]
 * For Developers
