@@ -1,5 +1,5 @@
 ### SONiC Introduction and Roadmap by Xin Liu
-* [Slides (PFD)](https://github.com/Azure/SONiC/blob/master/doc/SONiC%20Intro%20and%20Roadmap.pdf)
+* [Slides (PDF)](https://github.com/Azure/SONiC/blob/master/doc/SONiC%20Intro%20and%20Roadmap.pdf)
 
 ### SONiC Deployment by Yongfeng Liu
 - [Slides (PDF)](https://github.com/Azure/SONiC/blob/master/doc/SONiC%20Deployment%20-%20Alibaba.pdf)
