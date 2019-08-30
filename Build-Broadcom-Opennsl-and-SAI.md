@@ -1,7 +1,7 @@
 # Intended audience
 Almost all users could build SONiC image by following guide on [Building Guide](https://github.com/Azure/sonic-buildimage/blob/master/README.md), except those who has access to Broadcom Opennsl and SAI source code and are working on bringing up a new SAI version.
 
-# Relevant SAI version: Broadcom SAI 3.3 and above.
+# Relevant SAI version: Broadcom SAI 3.3 only.
 * NOTE: building opennsl is no longer needed for SAI 3.3
 
 # Prepare build environment
