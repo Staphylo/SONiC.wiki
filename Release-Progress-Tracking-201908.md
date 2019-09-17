@@ -1,8 +1,8 @@
 We track the progress of 201908 release in detail here. 
 
-| Feature      | HLD Review Date | Code PR ETA and Links  |Contributor   |Code Review Owner|
-|--------------|--------------------------|------------------------|-----------|-----|
-|[ZTP](https://github.com/Azure/SONiC/blob/master/doc/ztp/ztp.md) | 4/17/19         |ETA: 8/9/19 |Broadcom||
+| Feature      | HLD Review Date | Code PR ETA and Links  |Contributor   |Code Review Owner| PR Link|
+|--------------|-----------------|------------------------|--------------|-----------------|--------|
+|[ZTP](https://github.com/Azure/SONiC/blob/master/doc/ztp/ztp.md) | 4/17/19         |9/3/19 |Broadcom|Dell|https://github.com/Azure/sonic-buildimage/pull/3227,https://github.com/Azure/sonic-buildimage/pull/3298,https://github.com/Azure/sonic-swss/pull/1000,https://github.com/Azure/sonic-buildimage/pull/3299,https://github.com/Azure/sonic-ztp/pull/12,https://github.com/Azure/sonic-utilities/pull/599|
 |[BFD SW 100ms interval from FRR](https://github.com/Azure/SONiC/pull/383)|5/21/19|ETA: 8/22/19|Broadcom|Mellanox|
 |[NAT](https://github.com/Azure/SONiC/pull/390)|6/4/19|ETA:8/16/19|Broadcom|Mellanox|
 |[STP/PVST](https://github.com/Azure/SONiC/pull/386)|6/4/19|ETA: 8/23/19|Broadcom||
@@ -15,8 +15,8 @@ We track the progress of 201908 release in detail here.
 |[VRF](https://github.com/Azure/SONiC/pull/392)|6/25|ETA: 8/30/19|Nephos/Broadcom | Dell, Mellanox, Tencent|
 |Platform test |Done|6/30/19|Mellanox|Dell| 
 |SSD diagnostic tolling |Done|7/30/19|Mellanox|Broadcom, Dell|   
-| Management Framework |7/16/19|8/30/19|Broadcom/Dell|Alibaba, Microsoft|
-| Platform Driver Development Framework      |7/2/19|8/14/19|Broadcom|Dell|
+| Management Framework |8/13/19|9/27/19|Broadcom/Dell|Alibaba, Microsoft|
+| Platform Driver Development Framework      |7/9/19|8/27/19|Broadcom|Dell|
 | Build Improvements      |N/A|7/10/19|Broadcom|Dell|
 | Dynamic Break Out      |July |TBD|Linkedin|Mellanox, Dell|
 | Sub-port support      |End of July|TBD|Alibaba|Mellanox, Dell|
