@@ -26,7 +26,7 @@ https://github.com/Azure/sonic-utilities/pull/624 |
 |Threshold(BST)|7/30|ETA: 9/23/19|Broadcom|Dell||
 |Inband Flow Analyzer|7/30|ETA: 9/23/19|Broadcom|Dell||
 |Debug Framework|7/23|8/23/19|Broadcom|Dell| https://github.com/Azure/sonic-swss-common/pull/300; https://github.com/Azure/sonic-utilities/pull/618 |
-|Platform Development Environment |7/9|9/4/19|Broadcom|Dell| https://github.com/Azure/sonic-buildimage/pull/3408;  https://github.com/Azure/sonic-platform-pdk-pde/pull/27|
+|Platform Development Environment |7/9|9/4/19|Broadcom|Dell|https://github.com/Azure/sonic-buildimage/pull/3408; https://github.com/Azure/sonic-platform-pdk-pde/pull/27|
 |[Build time improvements](https://github.com/Azure/SONiC/pull/419)|7/16/19|7/30/19|Mellanox||
 |ONIE FW tools|7/2/19|7/30/19|Mellanox||
 |[Egress mirroring and ACL action support check via SAI](https://github.com/Azure/SONiC/pull/411)|7/16/19|7/30/19|Mellanox||
