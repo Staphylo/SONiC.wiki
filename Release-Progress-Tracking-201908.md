@@ -16,10 +16,7 @@ We track the progress of 201908 release in detail here.
 |Platform test |Done|6/30/19|Mellanox|Dell| 
 |SSD diagnostic tolling |Done|7/30/19|Mellanox|Broadcom, Dell|   
 | Management Framework |8/13/19|9/27/19|Broadcom/Dell|Alibaba, Microsoft|
-| Platform Driver Development Framework      |7/9/19|8/27/19|Broadcom|Dell|
-https://github.com/Azure/sonic-buildimage/pull/3387; 
-https://github.com/Azure/sonic-platform-common/pull/57; 
-https://github.com/Azure/sonic-utilities/pull/624 |
+| Platform Driver Development Framework      |7/9/19|8/27/19|Broadcom|Dell|https://github.com/Azure/sonic-buildimage/pull/3387; https://github.com/Azure/sonic-platform-common/pull/57; https://github.com/Azure/sonic-utilities/pull/624|
 | Build Improvements      |N/A|8/6/19|Broadcom|Dell|https://github.com/Azure/sonic-buildimage/pull/3292 |
 | Dynamic Break Out      |July |TBD|Linkedin|Mellanox, Dell|
 | Sub-port support      |End of July|TBD|Alibaba|Mellanox, Dell|
