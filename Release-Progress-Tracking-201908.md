@@ -2,7 +2,7 @@ We track the progress of 201908 release in detail here.
 
 | Feature      | HLD Review Date | Code PR ETA and Links  |Contributor   |Code Review Owner| PR Link|
 |--------------|-----------------|------------------------|--------------|-----------------|--------|
-|[ZTP](https://github.com/Azure/SONiC/blob/master/doc/ztp/ztp.md) | 4/17/19         |9/3/19 |Broadcom|Dell|https://github.com/Azure/sonic-buildimage/pull/3227,https://github.com/Azure/sonic-buildimage/pull/3298,https://github.com/Azure/sonic-swss/pull/1000,https://github.com/Azure/sonic-buildimage/pull/3299,https://github.com/Azure/sonic-ztp/pull/12,https://github.com/Azure/sonic-utilities/pull/599|
+|[ZTP](https://github.com/Azure/SONiC/blob/master/doc/ztp/ztp.md) | 4/17/19         |9/3/19 |Broadcom|Dell|https://github.com/Azure/sonic-buildimage/pull/3227;  https://github.com/Azure/sonic-buildimage/pull/3298;  https://github.com/Azure/sonic-swss/pull/1000,https://github.com/Azure/sonic-buildimage/pull/3299,https://github.com/Azure/sonic-ztp/pull/12,https://github.com/Azure/sonic-utilities/pull/599|
 |[BFD SW 100ms interval from FRR](https://github.com/Azure/SONiC/pull/383)|5/21/19|ETA: 8/22/19|Broadcom|Mellanox|
 |[NAT](https://github.com/Azure/SONiC/pull/390)|6/4/19|ETA:8/16/19|Broadcom|Mellanox|
 |[STP/PVST](https://github.com/Azure/SONiC/pull/386)|6/4/19|ETA: 8/23/19|Broadcom||
