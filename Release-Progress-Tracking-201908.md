@@ -10,15 +10,15 @@ We track the progress of 201908 release in detail here.
 |[Multi-DB optimization](https://github.com/Azure/SONiC/blob/ed69d427dcf358299b2c1b812e59a1e26a4ef4a5/doc/database/multi_database_instances.md) |Done| In Review|Alibaba|Broadcom, LinkedIn|
 |[sFlow](https://github.com/Azure/SONiC/pull/389) |6/11/19|TBD|Dell|Broadcom,Mellanox|
 |[Error handling enhancements](https://github.com/Azure/SONiC/pull/391)|9/8/19|ETA: 9/21/19|Broadcom|Alibaba||
-|[L2 functional and performance enhancements](https://github.com/Azure/SONiC/pull/379) |5/21/19|ETA:9/16/19|Broadcom|Alibaba||
+|[L2 functional and performance enhancements](https://github.com/Azure/SONiC/pull/379) |5/21/19|ETA:9/16/19|Broadcom|Alibaba, Aviz||
 |[L3 perf enhancement](https://github.com/Azure/SONiC/pull/399)|7/2/19|ETA:9/16/19|Broadcom|Alibaba, LinkedIn||
 |[VRF](https://github.com/Azure/SONiC/pull/392)|6/25|ETA: 9/14/19|Nephos/Broadcom | Dell, Mellanox, Tencent||
 |Platform test |Done|6/30/19|Mellanox|Dell| 
 |[SSD diagnostic tolling](https://github.com/Azure/SONiC/pull/378)|Done|7/30/19|Mellanox|Broadcom, Dell|   
-|[Management Framework](https://github.com/Azure/SONiC/pull/436) |8/13/19|9/27/19|Broadcom/Dell|Alibaba, Microsoft|
+|[Management Framework](https://github.com/Azure/SONiC/pull/436) |8/13/19|9/27/19|Broadcom/Dell|Alibaba, Microsoft Aviz|
 |[Platform Driver Development Framework](https://github.com/Azure/SONiC/pull/406)|7/9/19|8/27/19|Broadcom|Dell|https://github.com/Azure/sonic-buildimage/pull/3387; https://github.com/Azure/sonic-platform-common/pull/57; https://github.com/Azure/sonic-utilities/pull/624|
 | Build Improvements      |N/A|8/6/19|Broadcom|Dell|https://github.com/Azure/sonic-buildimage/pull/3292 |
-|[Dynamic Break Out](https://github.com/Azure/SONiC/pull/450)|July |TBD|Linkedin|Mellanox, Dell|
+|[Dynamic Break Out](https://github.com/Azure/SONiC/pull/450)|July |TBD|Linkedin|Mellanox, Dell, Aviz|
 |[Sub-port support](https://github.com/Azure/SONiC/pull/420)|End of July|TBD|Alibaba|Mellanox, Dell|
 |[Threshold(BST)](https://github.com/Azure/SONiC/pull/429)|7/30|ETA: 9/23/19|Broadcom|Dell||
 |[Inband Flow Analyzer](https://github.com/Azure/SONiC/pull/427)|7/30|ETA: 9/23/19|Broadcom|Dell||
@@ -28,4 +28,4 @@ We track the progress of 201908 release in detail here.
 |ONIE FW tools|7/2/19|7/30/19|Mellanox||
 |[Egress mirroring and ACL action support check via SAI](https://github.com/Azure/SONiC/pull/411)|7/16/19|7/30/19|Mellanox|||
 |Egress mirroring support||8/30/19|Mellanox|||
-|[Configurable drop counters](https://github.com/Azure/SONiC/pull/434)|9/3|ETA: 9/30||| 
+|[Configurable drop counters](https://github.com/Azure/SONiC/pull/434)|9/3|ETA: 9/30|Aviz|| 
