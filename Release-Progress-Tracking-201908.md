@@ -28,4 +28,4 @@ We track the progress of 201908 release in detail here.
 |ONIE FW tools|7/2/19|7/30/19|Mellanox||
 |[Egress mirroring and ACL action support check via SAI](https://github.com/Azure/SONiC/pull/411)|7/16/19|7/30/19|Mellanox|||
 |Egress mirroring support||8/30/19|Mellanox|||
-|[Configurable drop counters](https://github.com/Azure/SONiC/pull/434)|9/3|ETA: 9/30|Aviz|| 
+|[Configurable drop counters](https://github.com/Azure/SONiC/pull/434)|9/3|ETA: 9/30|Microsoft|Aviz| 
