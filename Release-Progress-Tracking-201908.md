@@ -13,8 +13,8 @@ We track the progress of 201908 release in detail here.
 |[L2 functional and performance enhancements](https://github.com/Azure/SONiC/pull/379) |5/21/19|9/07/19|Broadcom|Alibaba, Aviz|https://github.com/Azure/sonic-swss/pull/885; https://github.com/Azure/sonic-sairedis/pull/510; https://github.com/Azure/sonic-swss-common/pull/303; https://github.com/Azure/sonic-utilities/pull/529|
 |[L3 perf enhancement](https://github.com/Azure/SONiC/pull/399)|7/2/19|9/8/19|Broadcom|Alibaba, LinkedIn|https://github.com/Azure/sonic-swss/pull/1048|
 |[VRF](https://github.com/Azure/SONiC/pull/392)|6/25|ETA: 9/14/19|Nephos/Broadcom | Dell, Mellanox, Tencent||
-|Platform test |Done|6/30/19|Mellanox|Dell| 
-|[SSD diagnostic tolling](https://github.com/Azure/SONiC/pull/378)|Done|7/30/19|Mellanox|Broadcom, Dell|   
+|Platform test |Done|6/30/19|Mellanox|Dell|https://github.com/Azure/sonic-mgmt/pull/915; https://github.com/Azure/sonic-mgmt/pull/980; https://github.com/Azure/sonic-mgmt/pull/1079| 
+|[SSD diagnostic tolling](https://github.com/Azure/SONiC/pull/378)|Done|7/30/19|Mellanox|Broadcom, Dell|https://github.com/Azure/sonic-utilities/pull/587; https://github.com/Azure/sonic-buildimage/pull/47; https://github.com/Azure/sonic-buildimage/pull/3218|   
 |[Management Framework](https://github.com/Azure/SONiC/pull/436) |8/13/19|9/19/19|Broadcom/Dell|Alibaba, Microsoft, Aviz|https://github.com/Azure/sonic-mgmt-framework/pull/18; https://github.com/Azure/sonic-telemetry/pull/23; https://github.com/Azure/sonic-buildimage/pull/3488; https://github.com/Azure/sonic-utilities/pull/659|
 |[Platform Driver Development Framework](https://github.com/Azure/SONiC/pull/406)|7/9/19|8/27/19|Broadcom|Dell|https://github.com/Azure/sonic-buildimage/pull/3387; https://github.com/Azure/sonic-platform-common/pull/57; https://github.com/Azure/sonic-utilities/pull/624|
 | Build Improvements      |N/A|8/6/19|Broadcom|Dell|https://github.com/Azure/sonic-buildimage/pull/3292 |
