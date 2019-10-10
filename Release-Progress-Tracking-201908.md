@@ -1,4 +1,3 @@
-# Release Progress Tracking 201908
 
 We track the progress of 201908 release in detail here. 
 
