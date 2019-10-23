@@ -1,8 +1,8 @@
 ## Workshop
 
-* [Self Healing Networks - LinkedIn’s Journey to SONiC and Beyond by Zaid Ali Kahn, LinkedIn](https://github.com/Azure/SONiC/blob/master/doc/Self-Healing%20Network%20Linkedin%20Keynote.pdf)
+* [Self Healing Networks - LinkedIn’s Journey to SONiC and Beyond by Zaid Ali Kahn, LinkedIn](https://github.com/Azure/SONiC/blob/master/doc/ocp/201903-SONIC/workshop/Self-Healing%20Network%20Linkedin%20Keynote.pdf)
 
-* [SONiC OS Virtualization and Data Plane Emulation Work by Yongfeng Liu, Alibaba Group](https://github.com/Azure/SONiC/blob/master/doc/SONiC%20Dataplane%20Emulation%20Alibaba.pdf)
+* [SONiC OS Virtualization and Data Plane Emulation Work by Yongfeng Liu, Alibaba Group](https://github.com/Azure/SONiC/blob/master/doc/ocp/201903-SONIC/workshop/SONiC%20Dataplane%20Emulation%20Alibaba.pdf)
 
 * [SONiC in Microsoft Azure: Enabling Mission Critical Applications by Alberto Gonzalez Prieto 							and Weixi Chen,Microsoft](https://github.com/Azure/SONiC/blob/master/doc/ocp/201903-SONIC/workshop/SONiC%20in%20Azure%20Mission%20Critical%20Application%20-%20MSFT.pdf)
 
