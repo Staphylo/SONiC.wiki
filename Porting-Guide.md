@@ -255,42 +255,45 @@ SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardwa
     - **name**: SONiC port name (required - Naming convention is at your discretion)
     - **lanes**: Comma-delimited list of the ASIC lanes connected to port (required)
     - **alias**: Vendor's alias for port (optional - this is helpful if converting an active switch from OEM software to SONiC. If the device was previously responding to SNMP queries using vendor port names, adding this alias will allow the device to continue responding to the SNMP queries). If alias column is omitted, SONiC will use port name as alias.
+    - **speed**: Port speed in megabits per second (Mb/s). E.g., 1Gb/s: `1000`, 10Gb/s: `10000`, 40Gb/s = `40000`, 100Gb/s = `100000`, etc.
+    - **autoneg**: Auto-negotiation. Valid values include:`0` (disabled), `1` (enabled)
+    - **fec**: Forward Error Correction (FEC). Valid values include: `none` (no FEC), `rs` (Reed-Solomon error correction)
     - **index**: Physical index of port (optional - needed if ports do not begin with index zero or increment by one), When this column is missing the index starts from 0 and increase by 1 for each row. It is recommend to explicitly set this index column and make the index number match the labeling of the front panel ports. AKA: if the front panel ports are starting from 1, the index should start from 1. If the front panel ports start from 0, the index should start form 0. The break out ports from the same physical port should have same index.
   - Example:
     ```
-    # name          lanes             alias         index
-    Ethernet0       9,10,11,12        Ethernet5/1   5
-    Ethernet4       13,14,15,16       Ethernet6/1   6
-    Ethernet8       17,18,19,20       Ethernet7/1   7
-    Ethernet12      21,22,23,24       Ethernet8/1   8
-    Ethernet16      29,30,31,32       Ethernet9/1   9
-    Ethernet20      25,26,27,28       Ethernet10/1  10
-    Ethernet24      33,34,35,36       Ethernet11/1  11
-    Ethernet28      37,38,39,40       Ethernet12/1  12
-    Ethernet32      45,46,47,48       Ethernet13/1  13
-    Ethernet36      41,42,43,44       Ethernet14/1  14
-    Ethernet40      49,50,51,52       Ethernet15/1  15
-    Ethernet44      53,54,55,56       Ethernet16/1  16
-    Ethernet48      69,70,71,72       Ethernet17/1  17
-    Ethernet52      65,66,67,68       Ethernet18/1  18
-    Ethernet56      73,74,75,76       Ethernet19/1  19
-    Ethernet60      77,78,79,80       Ethernet20/1  20
-    Ethernet64      93,94,95,96       Ethernet21/1  21
-    Ethernet68      89,90,91,92       Ethernet22/1  22
-    Ethernet72      97,98,99,100      Ethernet23/1  23
-    Ethernet76      101,102,103,104   Ethernet24/1  24
-    Ethernet80      109,110,111,112   Ethernet25/1  25
-    Ethernet84      105,106,107,108   Ethernet26/1  26
-    Ethernet88      121,122,123,124   Ethernet27/1  27
-    Ethernet92      125,126,127,128   Ethernet28/1  28
-    Ethernet96      61,62,63,64       Ethernet29    29
-    Ethernet100     57,58,59,60       Ethernet30    30
-    Ethernet104     81,82,83,84       Ethernet31    31
-    Ethernet108     85,86,87,88       Ethernet32    32
-    Ethernet112     117,118,119,120   Ethernet33    33
-    Ethernet116     113,114,115,116   Ethernet34    34
-    Ethernet120     1,2,3,4           Ethernet35    35
-    Ethernet124     5,6,7,8           Ethernet36    36
+    # name          lanes             alias             speed     autoneg     fec       index
+    Ethernet0       0,1,2,3           Ethernet0         100000    0           none      0
+    Ethernet4       4,5,6,7           Ethernet4         100000    0           none      1
+    Ethernet8       8,9,10,11         Ethernet8         100000    0           none      2
+    Ethernet12      12,13,14,15       Ethernet12        100000    0           none      3
+    Ethernet16      16,17,18,19       Ethernet16        100000    0           none      4
+    Ethernet20      20,21,22,23       Ethernet20        100000    0           none      5
+    Ethernet24      24,25,26,27       Ethernet24        100000    0           none      6
+    Ethernet28      28,29,30,31       Ethernet28        100000    0           none      7
+    Ethernet32      32,33,34,35       Ethernet32        100000    0           none      8
+    Ethernet36      36,37,38,39       Ethernet36        100000    0           none      9
+    Ethernet40      40,41,42,43       Ethernet40        100000    0           none      10
+    Ethernet44      44,45,46,47       Ethernet44        100000    0           none      11
+    Ethernet48      48,49,50,51       Ethernet48        100000    0           none      12
+    Ethernet52      52,53,54,55       Ethernet52        100000    0           none      13
+    Ethernet56      56,57,58,59       Ethernet56        100000    0           none      14
+    Ethernet60      60,61,62,63       Ethernet60        100000    0           none      15
+    Ethernet64      64,65,66,67       Ethernet64        100000    0           none      16
+    Ethernet68      68,69,70,71       Ethernet68        100000    0           none      17
+    Ethernet72      72,73,74,75       Ethernet72        100000    0           none      18
+    Ethernet76      76,77,78,79       Ethernet76        100000    0           none      19
+    Ethernet80      80,81,82,83       Ethernet80        100000    0           none      20
+    Ethernet84      84,85,86,87       Ethernet84        100000    0           none      21
+    Ethernet88      88,89,90,91       Ethernet88        100000    0           none      22
+    Ethernet92      92,93,94,95       Ethernet92        100000    0           none      23
+    Ethernet96      96,97,98,99       Ethernet96        100000    0           none      24
+    Ethernet100     100,101,102,103   Ethernet100       100000    0           none      25
+    Ethernet104     104,105,106,107   Ethernet104       100000    0           none      26
+    Ethernet108     108,109,110,111   Ethernet108       100000    0           none      27
+    Ethernet112     112,113,114,115   Ethernet112       100000    0           none      28
+    Ethernet116     116,117,118,119   Ethernet116       100000    0           none      29
+    Ethernet120     120,121,122,123   Ethernet120       100000    0           none      30
+    Ethernet124     124,125,126,127   Ethernet124       100000    0           none      31
     ```
   - Testing: TODO
 
