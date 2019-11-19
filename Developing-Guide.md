@@ -1,4 +1,4 @@
-# Developing Guide
+# Development Guide
 
 ## Workflow
 
@@ -13,13 +13,12 @@ We're following basic GitHub Flow. If you have no idea what we're talking about,
 ## New Features
 
 If you are a developer who plans to develop new features for SONiC, you need to follow [[ Design Guidelines ]] to first write a design spec. Here are some examples:
-  * [[ Port Breakout and Speed ]]
+  * [Port Breakout and Speed](https://github.com/Azure/SONiC/wiki/Port-Breakout-and-Speed-Requirements)
   * [[ MMU Allocation ]]
   * [[ PFC Watchdog Design]]
   * [[ LogAnalyzer ]]
   * [[ SONiC to SONiC update ]]
   * [[ ECMP and LAG Hash Seed ]]
-  * [[ ACL Enhancements on SONiC ]]
   * [[ Enable ECN on lossless queues ]]
   * [ECMP Convergence Acceleration](https://github.com/Azure/SONiC/blob/gh-pages/doc/sonic-ecmp-acceleration.docx)
   * [TACACS](https://github.com/Azure/SONiC/blob/gh-pages/doc/AAA_with_SONiC_v2.docx)
