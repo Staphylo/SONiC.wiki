@@ -67,6 +67,7 @@ SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardwa
  |   |   |-- default_sku
  |   |   |-- fancontrol
  |   |   |-- installer.conf
+ |   |   |-- platform_env.conf
  |   |   |-- led_proc_init.soc
  |   |   |-- platform_reboot
  |   |   |-- pmon_daemon_control.json
@@ -122,6 +123,19 @@ SONiC distinguishes devices by a hierarchy of two levels, *Platform* and *Hardwa
     VAR_LOG_SIZE=100
     ```
   - Testing: Build and install a SONiC image to confirm the installer was configured as expected.
+
+--------------------------------------------------------------------------------
+
+- **platform_env.conf**
+  - Configuration file to specify the environment parameters for platform modules.
+    - NOTE: This file is optional. Needs to be present if platform needs to override default parameters for its modules.
+  - Format: Key/value pairs in the form `<key>=<value>`, one per line
+  - Example:
+    ```
+    dmasize=128M
+    usemsi=1
+    ```
+  - Testing: Build and install a SONiC image to confirm the platform modules were loaded with the values configured.
 
 --------------------------------------------------------------------------------
 
