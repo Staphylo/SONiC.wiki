@@ -12,7 +12,7 @@ Please find and sign the CLA [here](https://cla.microsoft.com). Thanks for your 
 5. The doc will be published on SONiC WiKi;
 
 ## File A Issue
-1. Issue should be filed under https://github.com/Azure/sonic-buildimage/issues;
+1. Issues should be filed under https://github.com/Azure/sonic-buildimage/issues;
 2. Please fill the template as 
 - Description
 - Steps to reproduce the issue:
