@@ -72,34 +72,31 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | [Transceiver parameter tuning](https://github.com/Azure/SONiC/pull/328/files) PR pending on CR sign off|
 | SONiC.201911 | 10/30/2019   |   1.5       |  [Progress Tracking](https://github.com/Azure/SONiC/wiki/Release-Progress-Tracking-201911)                            |
 |              |              |             | [ZTP - design review in progress](https://github.com/Azure/SONiC/blob/master/doc/ztp/ztp.md)      |
-|              |              |             | [BFD  - SW - 100ms interval from FRR](https://github.com/Azure/SONiC/pull/383)      |
 |              |              |             | [NAT](https://github.com/Azure/SONiC/pull/390)      |
-|              |              |             | [STP/PVST](https://github.com/Azure/SONiC/pull/386)      |
 |              |              |             | [Mgmt VRF](https://github.com/Azure/sonic-utilities/pull/463/commits/d6d14929ef1f1d27f92e4bb5db30fba8b39dcfd4)      |
-|              |              |             | [Multi-DB optimization](https://github.com/Azure/SONiC/blob/ed69d427dcf358299b2c1b812e59a1e26a4ef4a5/doc/database/multi_database_instances.md)     |
-|              |              |             | Test to Pytest        |
+|              |              |             | [Multi-DB optimization](https://github.com/Azure/SONiC/blob/ed69d427dcf358299b2c1b812e59a1e26a4ef4a5/doc/database/multi_database_instances.md)   |
 |              |              |             | [sFlow](https://github.com/Azure/SONiC/pull/389)      |
-|              |              |             | Management Framework (Tentative )      |
-|              |              |             | Platform Driver Development Framework      |
-|              |              |             | Build Improvements      |
-|              |              |             | Error handling enhancements      |
-|              |              |             | [L2 functional and performance enhancements](https://github.com/Azure/SONiC/pull/379)      |
+|              |              |             | Management Framework     |
+|              |              |             | Build Time Improvements      |
 |              |              |             | [L3 perf enhancement](https://github.com/Azure/SONiC/pull/399)      |
 |              |              |             | BroadView BST      |
 |              |              |             | [VRF](https://github.com/Azure/SONiC/pull/392)       |
-|              |              |             | Configuration Validation 	      |
-|              |              |             | Dynamic Break Out      |
-|              |              |             | Platform APIs move to new APIs *      |
 |              |              |             | Sub-port support      |
 |              |              |             | [Configurable drop counters](https://github.com/Azure/SONiC/blob/master/doc/drop_counters/drop_counters_HLD.md)
+| SONiC.202006 | 06/30/2020   |  TBD        |   Building the release plan        |
+|              |              |             | [BFD  - SW - 100ms interval from FRR](https://github.com/Azure/SONiC/pull/383)      |
+|              |              |             | [STP/PVST](https://github.com/Azure/SONiC/pull/386)      |
+|              |              |             | Test to Pytest        |
+|              |              |             | Platform Driver Development Framework      |
+|              |              |             | Error handling enhancements      |
+|              |              |             | [L2 functional and performance enhancements](https://github.com/Azure/SONiC/pull/379)      |
+|              |              |             | Dynamic Break Out      |
+|              |              |             | Platform APIs move to new APIs *      |
 | Backlog      |              |             |                                    |
-|              |              |             | [CLI framework](https://github.com/Azure/SONiC/pull/205)|                             
-|              |              |             | VRF (Taken)                        |
+|              |              |             | [CLI framework](https://github.com/Azure/SONiC/pull/205)| 
 |              |              |             | L3 MLAG (Taken)                    |
 |              |              |             | EVPN                               |
 |              |              |             | RDMA CLI enhancement               |
-|              |              |             | Virtual path for streaming telemetry (pushed off) |
-|              |              |             | Management VRF (pushed off)|
 |              |              |             | Port and Vlan configuration and validation (TBD)|
 
 
