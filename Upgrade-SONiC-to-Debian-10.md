@@ -70,3 +70,5 @@ What has been done so far
   - Platform vendors will need to port their platform drivers to 4.19 kernel
 
 - Management vrf needs refactor due to removal of cgexec kernel patch. (dell)
+
+- Arm build support (marvel)
