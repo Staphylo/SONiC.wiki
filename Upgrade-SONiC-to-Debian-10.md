@@ -38,7 +38,7 @@ These two branches will be periodically (per week) rebased to Azure:master to sy
 ## Source code and Image
 
 - Buster-based SONiC branch is at [here](https://github.com/lguohan/sonic-buildimage/tree/buster).
-- Buster-based SONiC image is at [here](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-buster-all/). (Broadcom-only)
+- Buster-based SONiC image is at [Broadcom](https://sonic-jenkins.westus2.cloudapp.azure.com/job/broadcom/job/buildimage-brcm-buster/), [vs](https://sonic-jenkins.westus2.cloudapp.azure.com/job/vs/job/buildimage-vs-image-buster/)
 
 # Timeline
 
