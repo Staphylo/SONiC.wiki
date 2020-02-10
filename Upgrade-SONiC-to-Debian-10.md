@@ -20,7 +20,7 @@ to upgrade SONiC to Debian 10.
   - Pros: Container is not changed.
   - Cons: Need to support two build environments.
 
-Both approach meet the above motivations. Approach 10 seems favorable since
+Both approach meet the above motivations. Approach 2 looks favorable since
 we only need to upgrade the base images and containers are not affected. 
 The upgrade work is mostly orthogonal to existing SONiC feature development.
 Later, we can then upgrade container one-by-one.
@@ -42,7 +42,7 @@ These two branches will be periodically (per week) rebased to Azure:master to sy
 
 # Timeline
 
-- Plan to merge Debian 10 based SONiC to master on April 30th, 2020.
+- Plan to merge Debian 10 based SONiC to master on ~April~ March 30th, 2020.
 - Plan to release Debian 10 based SONiC Jun 30th, 2020.
 
 # Progress
