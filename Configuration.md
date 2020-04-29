@@ -285,12 +285,17 @@ and migration plan
 ### BGP Sessions
 
 BGP session configuration is defined in **BGP_NEIGHBOR** table. BGP
-neighbor address is used as key of bgp neighbor objects. Object
-attributes include remote AS number, neighbor router name, and local
-peering address. Dynamic neighbor is also supported by defining peer
-group name and IP ranges in **BGP_PEER_RANGE** table.
-
-```
+neighbor address is used as a key of bgp neighbor objects.
+Supported object attributes include:
+ - "asn" - remote AS number;
+ - "name" - neighbor router name, 
+ - "local_addr" - local peering address;
+ - "holdtime" - BGP hold-timer value for the session;
+ - "keepalive" - BGP keepalive timer value for the session;
+ - "nhopself" - if true - next-hop-self attribute will be used for the session;
+ - "rrclient" - if true - this neighbor will be used as router-reflector client;
+ - "admin_status" - if false - this neighbor will put into "admin down" state.
+``` 
 {
 "BGP_NEIGHBOR": {
         "10.0.0.61": {
@@ -306,14 +311,22 @@ group name and IP ranges in **BGP_PEER_RANGE** table.
  
         "10.0.0.63": {
                 "rrclient": "0", 
-				"name": "ARISTA04T1", 
-				"local_addr": "10.0.0.62", 
-				"nhopself": "0", 
-				"holdtime": "10", 
-				"asn": "64600", 
-				"keepalive": "3"
+		"name": "ARISTA04T1", 
+		"local_addr": "10.0.0.62", 
+		"nhopself": "0", 
+		"holdtime": "10", 
+		"asn": "64600", 
+		"keepalive": "3"
         }
-		
+```
+Dynamic bgp neighbor configuration is defined in **BGP_PEER_RANGE** table.
+BGP peer group name is used as a key of bgp dynamic neighbor object. 
+Supported object attributes include:
+ - "name" - name of the dynamic session;
+ - "peer_asn" - ASN of the remote bgp neighbor. If not defined, the peer asn will be found in deployment_id_asn_map;
+ - "ip_range" - a remote bgp neighbor could connect from specified ip range;
+ - "src_address" - defines local ip address where SONiC listen to dynamic bgp connection. If not defined, Loopback0 ip address is used.
+```
 "BGP_PEER_RANGE": {
     "BGPSLBPassive": {
         "name": "BGPSLBPassive",
@@ -328,6 +341,20 @@ group name and IP ranges in **BGP_PEER_RANGE** table.
         ]
     }
   }
+}
+```
+Monitor bgp neighbor configuration is defined in **BGP_MONITORS** table.
+BGP neighbor address is used as a key of bgp monitor neighbor objects.
+BGP monitor is a regular IBGP neighbor which couldn't push anything into local bgp.
+Supported object attributes include:
+ - "name" - neighbor router name
+ 
+``` 
+{
+"BGP_MONITORS": {
+        "10.0.0.1": {
+                "name": "MON"
+        }
 }
 ```
 
