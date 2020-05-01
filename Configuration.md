@@ -6,7 +6,7 @@ Table of Contents
    * [Introduction](#introduction)  
    * [Configuration](#configuration)  
    * [Config Load and Save](#config-load-and-save)
-         * [Incremental Configuration](#incremental-configuration)  
+       * [Incremental Configuration](#incremental-configuration)  
    * [Redis and Json Schema](#redis-and-json-schema)
    * Schema  
        * [ACL and Mirroring](#acl-and-mirroring)  
