@@ -27,5 +27,8 @@
 * [Incremental Config (IP, LAG, Port shut/unshut)](https://github.com/Azure/SONiC/blob/7ae7106fd3106cfc9a6a60a81d3b8f5ebd9ebab5/doc/Incremental%20IP%20LAG%20Update.md)
 
 # Platform Related
-*[PMon Refactoring](https://github.com/Azure/SONiC/tree/master/doc/pmon)
+* [PMon Refactoring](https://github.com/Azure/SONiC/tree/master/doc/pmon)
+
+
+Please refer to [SONiC Roadmap page](https://github.com/Azure/SONiC/wiki/Sonic-Roadmap-Planning) for which release, a particular feature is in. 
  
