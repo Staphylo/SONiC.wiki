@@ -3,6 +3,7 @@
 * [Critical Resource Monitoring](https://github.com/Azure/SONiC/wiki/Critical-Resource-Monitoring-High-Level-Design) 
 * [gRPC](https://github.com/Azure/SONiC/pull/207)
 * [Dtel support](https://github.com/Azure/SONiC/pull/182)
+* [Sensor transceiver monitoring](https://github.com/Azure/SONiC/pull/202)
 
 
 # Routing Features
