@@ -1,1 +1,1 @@
-[SONiC co-branding guidelines for print and digital](https://github.com/Azure/SONiC/blob/master/Sonic%20cobranding_200213.pdf)
+Please click here for [SONiC co-branding guidelines for print and digital](https://github.com/Azure/SONiC/blob/master/Sonic%20cobranding_200213.pdf)
