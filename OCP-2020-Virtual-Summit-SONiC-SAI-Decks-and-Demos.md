@@ -12,6 +12,8 @@
 
 ## Demo-6: [Broadcom: High Scale NAT Demo](https://ent.box.com/s/f787fyse1kb5s7z9xa7w6dlizhezbgf5)
 
+## Demo-7: [Insidepacket : Load balancer, disaggregated firewall](https://www.youtube.com/watch?v=KZMyxmM8gCs)
+
 
 # SONiC Supported Platforms
 ## [Consolidated Deck](https://github.com/Azure/SONiC/blob/master/doc/ocp/SONiC%20Supported%20Platforms%20OCP%202020.pptx)
