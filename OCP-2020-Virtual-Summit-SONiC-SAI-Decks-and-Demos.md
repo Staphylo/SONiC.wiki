@@ -11,3 +11,7 @@
 ## Demo-5: [Broadcom: Congestion Visibility](https://ent.box.com/s/vrw36hh8usy4vqc70gmizjdevajwhd1e)
 
 ## Demo-6: [Broadcom: High Scale NAT Demo](https://ent.box.com/s/f787fyse1kb5s7z9xa7w6dlizhezbgf5)
+
+
+# SONiC Supported Platforms
+## [Consolidated Deck](https://github.com/Azure/SONiC/blob/master/doc/ocp/SONiC%20Supported%20Platforms%20OCP%202020.pptx)
