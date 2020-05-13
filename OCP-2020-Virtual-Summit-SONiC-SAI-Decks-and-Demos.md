@@ -14,9 +14,9 @@
 
 ## Demo-7: [Insidepacket : Load balancer, disaggregated firewall](https://www.youtube.com/watch?v=KZMyxmM8gCs)
 
-## Demo-8: [Aviz Networks AVB Demo](https://github.com/Azure/SONiC/blob/master/doc/ocp/Aviz%20Networks%20AVB%20Demo.mp4)
+## Demo-8: [Aviz Networks AVB Demo](https://www.youtube.com/watch?v=GMXuPKmfE60)
 
-## Demo-9: [Aviz Networks CLI Demo](https://github.com/Azure/SONiC/blob/master/doc/ocp/Aviz%20Networks%20CLI%20Demo.mp4)
+## Demo-9: [Aviz Networks CLI Demo](https://www.youtube.com/watch?v=S0mzqHkYPCo)
 
 
 # SONiC Supported Platforms
