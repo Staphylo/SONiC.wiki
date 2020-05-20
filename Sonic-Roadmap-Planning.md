@@ -79,32 +79,56 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 |              |              |             | Platform test                                                |
 |              |              |             | [SSD diagnostic<br/>tolling](https://github.com/Azure/SONiC/pull/378) |
 |              |              |             | [Management<br/>Framework](https://github.com/Azure/SONiC/pull/436) |
+|              |              |             | [Multi-DB optimization-Part 1](https://github.com/Azure/SONiC/blob/master/doc/database/multi_database_instances.md) |
 |              |              |  | [Sub-port support](https://github.com/Azure/SONiC/pull/420)  |
 |              |              |             | [Build time<br/>improvements](https://github.com/Azure/SONiC/pull/419) |
 |              |              |  | [Egress mirroring and<br/>ACL action support check via SAI](https://github.com/Azure/SONiC/pull/411) |
 |              |              |             | [Configurable<br/>drop counters](https://github.com/Azure/SONiC/pull/434) |
 |              |              |             | [Log analyzer to pytest](https://github.com/Azure/SONiC/pull/421) |
 |              |              |             | [HW resource monitor](https://github.com/Azure/SONiC/pull/439) |
-| SONiC.202006 | 06/30/2020   | TBD         | [Progress Tracking](https://github.com/Azure/SONiC/wiki/Release-Progress-Tracking-201911) |
-|            |            |            | [BFD - SW - 100ms interval from FRR](https://github.com/Azure/SONiC/pull/383) |
-|            |              |             | BroadView BST                                                |
-|           |              |             | Build Improvements |
-|           |           |           | Core File Manager |
-| | | | [Debug Framework](https://github.com/Azure/SONiC/pull/398) |
-|            |              |             | Dynamic Break Out                                            |
-|            |              |             | Error handling enhancements |
-| | | | [Inband Flow<br/>Analyzer](https://github.com/Azure/SONiC/pull/427) |
-|            |              |             | [L2 functional and performance enhancements](https://github.com/Azure/SONiC/pull/379) |
-|           |           |           | [MLAG](https://github.com/Azure/SONiC/pull/325) |
-|  |              |             | [Multi-DB optimization](https://github.com/Azure/SONiC/blob/ed69d427dcf358299b2c1b812e59a1e26a4ef4a5/doc/database/multi_database_instances.md) |
-|  |              |             | [NAT](https://github.com/Azure/SONiC/pull/390)               |
-|  |              |             | ONIE FW tools |
-|  |              |             | Platform APIs move to new APIs *                             |
-|  |              |             | [Platform Development<br/>Environment](https://github.com/Azure/SONiC/pull/407) |
-|  |              |             | Platform Driver Development Framework                        |
-| | | | [STP/PVST](https://github.com/Azure/SONiC/pull/386) |
-| | | | Test to Pytest |
-| | | | [Threshold(BST)](https://github.com/Azure/SONiC/pull/429) |
+| SONiC.202006 | 06/30/2020   | TBD         | [Progress Tracking](https://github.com/Azure/SONiC/wiki/Release-Progress-Tracking-202006) |
+|            |            |            | [AAA improvement ](https://github.com/Azure/SONiC/pull/541/files#diff-0fe927c97d0445fd919a2316bd0c5aa7) |
+|            |              |             | ACL-based rate limiting, Mirroring, L2                                                |
+|           |              |             | [BFD SW 100ms interval from FRR](https://github.com/Azure/SONiC/pull/383/files#diff-93861062eace24add663831081adefc8) |
+|           |           |           | Build Improvements |
+| | | | Bulk API for route |
+|            |              |             | Config Replace                                            |
+|            |              |             | Consistent ECMP support |
+| | | | Container warm restart (BGP/TeamD/SWSS/SyncD) |
+|            |              |             | [D-Bus to Host Communications](https://github.com/Azure/SONiC/pull/541/files#diff-0fe927c97d0445fd919a2316bd0c5aa7) |
+|           |           |           | Debian 10 upgrade, base image,driver |
+|  |              |             | Dynamic headroom calculation               |
+|  |              |             | Dynamic port break |
+|  |              |             | Egress shaping (port, queue)                             |
+|  |              |             | EVPN/VXLAN |
+|  |              |             | Flow-based Services (incl. packet DSCP remark)                        |
+| | | | FRR BGP NBI (Dell) |
+| | | | FW utils extension: SSD upgrade |
+| | | | Gearbox |
+| | | | IP Helper |
+| | | | IPv6 Link Local and BGP Unnumbered |
+| | | | Kernel programming performance enhancement |
+| | | | Kubernetes (docker to be controlled by Kubernetes) |
+| | | | L2 Dot1Q tunneling support |
+| | | | Management Framework (Phase 2) |
+| | | | Management Framework RBAC (Dell) |
+| | | | MC-LAG (L2) |
+| | | | Multi-ASIC 202006 |
+| | | | Multi-DB enhancement-Part 2 |
+| | | | ONIE FW tools |
+| | | | PDDF advance to SONiC Platform 2.0, BMC |
+| | | | PDK - Platform Development Environment |
+| | | | PDK - Platform Driver Development Framework |
+| | | | Platform APIs move to new APIs * - Continuation |
+| | | | Port Mirroring |
+| | | | [Proxy ARP](https://github.com/Azure/SONiC/pull/579/files#diff-27f0a7d1396a80ae9bb361e779f14e8c) |
+| | | | Pytest 100% moved from ansible to Pytest |
+| | | | RADIUS AAA |
+| | | | SPytest |
+| | | | Static Anycast Gateway |
+| | | | System health and system LED |
+| | | | Test to Pytest  |
+| | | | Thermal control |
 |  |              |             |                                                              |
 | Backlog      |              |             |                          |
 |              |              |             | CLI framework|
@@ -166,6 +190,8 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 | | | | SNMP Traps |
 | | | | SNMP IS-CLI |
 | | | | SNMP Bridge MIBs |
+| | | | BroadView BST |
+| | | | [Inband Flow Analyzer](https://github.com/Azure/SONiC/pull/427) |
 | | | |  |
 | | | | **Other** |
 | | | | LinuxPTP |
@@ -178,7 +204,7 @@ Pull requests for features that are not in the roadmap may not be accepted into 
 | | | | Kernel optimizations<br/>(smaller) |
 | | | | Kernel 4.9.189 |
 | | | | Erase System<br/>Configuration files |
-
+| | | | Core File Manager |
 
 
 
