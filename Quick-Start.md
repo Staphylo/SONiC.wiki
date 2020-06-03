@@ -97,30 +97,53 @@ All access and/or use are subject to monitoring.
 admin@sonic:~$ 
 ```
 
-### Install SONiC EOS Image
+### Install SONiC on Arista hardware
 
-- **This section is only applicable if you plan to install a SONiC image on Arista switches.**
+- **This section is only applicable if you plan to install SONiC on Arista switches.**
 
-Installing SONiC EOS uses the same steps you would use to upgrade a normal EOS image. You simply download a SONiC EOS image to an Arista box, select to boot from the image and reload the box. 
+Installing SONiC on Arista hardware uses the same steps you would use to upgrade a normal EOS image.
+Arista has its own bootloader called Aboot. It expects an image in the SWI format which is a different packaging mechanism than the one used by ONIE.
+The SWI image to use depends on the switching asic used. Refer to [this list](https://github.com/Azure/SONiC/wiki/Supported-Devices-and-Platforms).
+
+Download the appropriate SONiC SWI image on the box, select to boot from the image and then reload the box.
 
 ```
-localhost#copy http://192.168.2.10/sonic-aboot-broadcom.swi flash: 
-Copy completed successfully.                                                    
-localhost(config)#boot system flash:sonic-aboot-broadcom.swi  
-localhost(config)#reload 
-System configuration has been modified. Save? [yes/no/cancel/diff]:no 
-Proceed with reload? [confirm] [type enter] 
- 
-Broadcast message from root@localhost 
-        (unknown) at 8:22 ... 
+eos#copy http://192.168.2.10/sonic-aboot-broadcom.swi flash:
+Copy completed successfully.
+eos(config)#boot system flash:sonic-aboot-broadcom.swi
+eos(config)#reload
+System configuration has been modified. Save? [yes/no/cancel/diff]:no
+Proceed with reload? [confirm] [type enter]
+
+Broadcast message from root@eos
+        (unknown) at 8:22 ...
 
 ..... (boot messages)
 
- 
-Debian GNU/Linux 8 sonic ttyS0 
- 
+
+Debian GNU/Linux 8 sonic ttyS0
+
 sonic login:
 ```
+
+Alternatively this operation can be done from EOS bash shell.
+
+```
+eos#bash
+bash# cd /mnt/flash
+bash# wget http://192.168.2.10/sonic-aboot-broadcom.swi
+bash# sed -Ei 's/SWI=.*/SWI=flash:sonic-aboot-broadcom.swi/' boot-config
+bash# reboot
+
+... (boot messages)
+
+sonic login:
+```
+
+These same steps can be used to recover an Arista switch stuck in Aboot via
+the console. This can happen if the image was broken or the boot-config file
+inadvertently removed.
+For network configuration in Aboot either use `udhcpc` or add a static IP address.
 
 ## Configuration
 
